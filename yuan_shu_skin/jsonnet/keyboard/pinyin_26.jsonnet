@@ -340,31 +340,15 @@ local keyboard(theme, orientation) =
     shiftButton: createButton(
       params={
         key: 'shift',
-        action: { shortcut: '#中英切换' },
+        action: { keyboardType: 'alphabetic' },
         size: std.get(ButtonSize, 'shift键size'),
         isLetter: false,
       },
-    ) + {
-      states: [
-        {
-          when: { rimeOption: 'ascii_mode', value: true },
-          foregroundStyle: 'shiftButtonAsciiForegroundStyle',
-        },
-      ],
-    },
+    ),
 
     shiftButtonForegroundStyle: utils.makeTextStyle(
       params={
-        text: '中',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'],
-        center: center['功能键前景文字偏移'] { y: 0.5 },
-      }
-    ),
-    shiftButtonAsciiForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '英',
+        text: 'EN',
         normalColor: color[theme]['按键前景颜色'],
         highlightColor: color[theme]['按键前景颜色'],
         fontSize: fontSize['按键前景文字大小'],
@@ -442,7 +426,7 @@ local keyboard(theme, orientation) =
       params={
         key: '^_^',
         size: std.get(ButtonSize, '普通键size'),
-        action: { symbol: '……' },
+        action: { symbol: '^_^' },
       }
     ),
     '^_^ButtonHintStyle': {
@@ -452,7 +436,7 @@ local keyboard(theme, orientation) =
     },
     '^_^ButtonForegroundStyle': utils.makeTextStyle(
       params={
-        text: '……',
+        text: '^_^',
         normalColor: color[theme]['按键前景颜色'],
         highlightColor: color[theme]['按键前景颜色'],
         fontSize: fontSize['按键前景文字大小'] - 3,
@@ -549,9 +533,7 @@ local keyboard(theme, orientation) =
           ],
         },
       ],
-      preediting: {
-        foregroundStyle: 'spaceCommitForegroundStyle',
-      },
+
     },
 
     // spaceButtonBackgroundStyle: utils.makeGeometryStyle(
@@ -587,25 +569,18 @@ local keyboard(theme, orientation) =
       highlightColor: color[theme]['划动字符颜色'],
     }),
     spaceAsciiBadgeForegroundStyle: utils.makeTextStyle({
-      text: '中',
+      text: 'CN',
       fontSize: 8,
       center: { x: 0.83, y: 0.8 },
       normalColor: color[theme]['划动字符颜色'],
       highlightColor: color[theme]['划动字符颜色'],
     }),
     spaceAsciiBadgeEnForegroundStyle: utils.makeTextStyle({
-      text: '英',
+      text: 'EN',
       fontSize: 8,
       center: { x: 0.83, y: 0.8 },
       normalColor: color[theme]['划动字符颜色'],
       highlightColor: color[theme]['划动字符颜色'],
-    }),
-    spaceCommitForegroundStyle: utils.makeTextStyle({
-      text: '选定',
-      normalColor: color[theme]['按键前景颜色'],
-      highlightColor: color[theme]['按键前景颜色'],
-      fontSize: fontSize['按键前景文字大小'] - 3,
-      center: center['功能键前景文字偏移'],
     }),
 
     zButton: createButton(

@@ -28,6 +28,7 @@
     // 第一行{{{
     q: { action: { symbol: '！' }, label: { text: '！' }, processByRIME: 'false' },
     w: { action: { symbol: '@' }, label: { text: '@' }, processByRIME: 'false' },
+    e: { action: { symbol: '·' }, label: { text: '·' }, processByRIME: 'false' },
     // }}}
 
     // 右簇上划: 书名号, 破折号, 省略号 {{{
@@ -47,7 +48,6 @@
     v: { action: { symbol: '（' }, label: { text: '（' }, processByRIME: 'false' },
     b: { action: { symbol: '）' }, label: { text: '）' }, processByRIME: 'false' },
     n: { action: { symbol: '。' }, label: { text: '。' }, processByRIME: 'false' },
-    '^_^': { action: { symbol: '·' }, label: { text: '·' }, processByRIME: 'false' },
 
     // 第四行{{{
     '123': { action: { shortcut: '#RimeSwitcher' } },
@@ -65,6 +65,7 @@
     a: { action: 'tab', label: { text: 'tab' }, center: { x: 0.5, y: 0.8 }, processByRIME: 'false' },
     k: { action: { symbol: '；' }, label: { text: '；' }, processByRIME: 'false' },
     l: { action: { symbol: '’' }, label: { text: '‘' }, processByRIME: 'false' },
+    e: { action: { symbol: '～' }, label: { text: '～' }, processByRIME: 'false' },
     m: { action: { symbol: '/' }, label: { text: '/' }, processByRIME: 'false' },
     // }}}
 
@@ -74,7 +75,6 @@
     v: { action: { shortcut: '#paste' } },
     n: { action: { symbol: '，' }, label: { text: '，' }, processByRIME: 'false' },
     b: { action: { symbol: '、' }, label: { text: '、' }, processByRIME: 'false' },
-    '^_^': { action: { symbol: '～' }, label: { text: '～' }, processByRIME: 'false' },
 
     // 第四行 {{{
     '123': { action: { shortcut: '#方案切换' } },

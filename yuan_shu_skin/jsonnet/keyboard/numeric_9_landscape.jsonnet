@@ -1,5 +1,5 @@
 // 数字九键-横屏
-// 左半沿用竖屏数字键盘, 右半是常用字符和光标.
+// 左半沿用竖屏数字键盘, 右半是分类符号.
 
 local numeric_9_portrit = import 'numeric_9_portrait.jsonnet';
 local symbolic_portrait = import 'symbolic_portrait.jsonnet';
@@ -54,73 +54,6 @@ local landText(theme, text, delta) = utils.makeTextStyle(params={
   fontSize: fontSize['按键前景文字大小'] - delta,
 });
 
-// zhLabel/enLabel 只影响键面. 提交仍用 zh/en.
-local landSpecs = [
-  { id: 'landSymComma', zh: '，', en: ',' },
-  { id: 'landSymPeriod', zh: '。', en: '.' },
-  { id: 'landSymQuestion', zh: '？', en: '?' },
-  { id: 'landSymExclaim', zh: '！', en: '!' },
-  { id: 'landSymDun', zh: '、', en: '\\' },
-  { id: 'landSymColon', zh: '：', en: ':' },
-  { id: 'landSymSemicolon', zh: '；', en: ';' },
-  { id: 'landSymOpenQuote', zh: '“', en: '"' },
-  { id: 'landSymCloseQuote', zh: '”', en: "'" },
-  { id: 'landSymEllipsis', zh: '……', en: '^', zhLabel: '…', enLabel: '^' },
-  { id: 'landSymLParen', zh: '（', en: '(' },
-  { id: 'landSymRParen', zh: '）', en: ')' },
-  { id: 'landSymLBook', zh: '《', en: '<' },
-  { id: 'landSymRBook', zh: '》', en: '>' },
-  { id: 'landSymYuan', zh: '￥', en: '$' },
-  { id: 'landSymAt', zh: '@', en: '@' },
-  { id: 'landSymHash', zh: '#', en: '#' },
-  { id: 'landSymPercent', zh: '%', en: '%' },
-  { id: 'landSymStar', zh: '*', en: '*' },
-  { id: 'landSymSlash', zh: '/', en: '/' },
-];
-
-local landSymbolCells(theme) =
-  std.foldl(
-    function(acc, spec)
-      local zhLabel = std.get(spec, 'zhLabel', spec.zh);
-      local enLabel = std.get(spec, 'enLabel', spec.en);
-      local changed = spec.zh != spec.en;
-      acc + {
-        [spec.id + 'Button']: createButton(params={
-          key: spec.id,
-          isNumber: false,
-          backgroundStyle: 'symbolicBackgroundStyle',
-          foregroundStyle: spec.id + 'ForegroundStyle',
-          action: { symbol: spec.zh },
-          size: { width: { percentage: 0.2 } },
-        }) + (
-          if changed then {
-            states: [
-              {
-                when: { skinState: 'symbolLang' },
-                action: { symbol: spec.en },
-                foregroundStyle: spec.id + 'EnForegroundStyle',
-              },
-            ],
-          } else {}
-        ),
-        [spec.id + 'ForegroundStyle']: landText(theme, zhLabel, 3),
-        [if changed then spec.id + 'EnForegroundStyle']: landText(theme, enLabel, 3),
-      },
-    landSpecs,
-    {}
-  );
-
-local fnButton(theme, id, action, text) = {
-  [id]: createButton(params={
-    key: id,
-    isNumber: false,
-    backgroundStyle: 'systemButtonBackgroundStyle',
-    foregroundStyle: id + 'ForegroundStyle',
-    action: action,
-    size: { width: { percentage: 1 / 7 } },
-  }),
-  [id + 'ForegroundStyle']: landText(theme, text, 5),
-};
 
 local keyboard(theme) =
   {
@@ -139,7 +72,6 @@ local keyboard(theme) =
                 style: 'VStackStyle1',
                 subviews: [
                   { Cell: 'collection' },
-                  { Cell: 'symbolButton' },
                 ],
               },
             },
@@ -200,66 +132,22 @@ local keyboard(theme) =
           style: 'columnStyle3',
           subviews: [
             {
-              VStack: {
-                style: 'landSymbolGridStyle',
+              HStack: {
+                style: 'HStackStyle1',
                 subviews: [
-                  {
-                    HStack: {
-                      subviews: [
-                        { Cell: 'landSymCommaButton' },
-                        { Cell: 'landSymPeriodButton' },
-                        { Cell: 'landSymQuestionButton' },
-                        { Cell: 'landSymExclaimButton' },
-                        { Cell: 'landSymDunButton' },
-                      ],
-                    },
-                  },
-                  {
-                    HStack: {
-                      subviews: [
-                        { Cell: 'landSymColonButton' },
-                        { Cell: 'landSymSemicolonButton' },
-                        { Cell: 'landSymOpenQuoteButton' },
-                        { Cell: 'landSymCloseQuoteButton' },
-                        { Cell: 'landSymEllipsisButton' },
-                      ],
-                    },
-                  },
-                  {
-                    HStack: {
-                      subviews: [
-                        { Cell: 'landSymLParenButton' },
-                        { Cell: 'landSymRParenButton' },
-                        { Cell: 'landSymLBookButton' },
-                        { Cell: 'landSymRBookButton' },
-                        { Cell: 'landSymYuanButton' },
-                      ],
-                    },
-                  },
-                  {
-                    HStack: {
-                      subviews: [
-                        { Cell: 'landSymAtButton' },
-                        { Cell: 'landSymHashButton' },
-                        { Cell: 'landSymPercentButton' },
-                        { Cell: 'landSymStarButton' },
-                        { Cell: 'landSymSlashButton' },
-                      ],
-                    },
-                  },
+                  { Cell: 'categoryCollection' },
+                  { Cell: 'descriptionCollection' },
                 ],
               },
             },
             {
               HStack: {
-                style: 'landSymbolFnStyle',
+                style: 'HStackStyle2',
                 subviews: [
-                  { Cell: 'landSymbolLangButton' },
-                  { Cell: 'landCursorLeftButton' },
-                  { Cell: 'landCursorRightButton' },
-                  { Cell: 'landLineHeadButton' },
-                  { Cell: 'landLineTailButton' },
-                  { Cell: 'landBackButton' },
+                  { Cell: 'symbol_return_Button' },
+                  { Cell: 'pageUpButton' },
+                  { Cell: 'pageDownButton' },
+                  { Cell: 'lock_Button' },
                   { Cell: 'symbolbackspaceButton' },
                 ],
               },
@@ -296,14 +184,14 @@ local keyboard(theme) =
         width: '9/20',
       },
     },
-    landSymbolGridStyle: {
+    HStackStyle1: {
       size: {
-        height: '3/4',
+        height: '227/281',
       },
     },
-    landSymbolFnStyle: {
+    HStackStyle2: {
       size: {
-        height: '1/4',
+        height: '54/281',
       },
     },
     VStackStyle1: {
@@ -317,39 +205,85 @@ local keyboard(theme) =
       },
     },
 
-    // 横屏 symbolic 就是本页, #+= 不能再切回 symbolic.
-    symbolButton+: {
-      action: 'returnPrimaryKeyboard',
+    collection+: {
+      size: {
+        height: '4/4',
+      },
     },
-    symbolButtonForegroundStyle: landText(theme, '拼音', 3),
 
-    landSymbolLangButton: createButton(params={
-      key: 'landSymbolLang',
+    categoryCollection: {
+      type: 'classifiedSymbols',
+      dataSource: 'category',
+      cellStyle: 'categoryCollectionCellStyle',
+      backgroundStyle: 'collectionBackgroundStyle',
+      maximumRow: 5,
+      size: {
+        width: '1/5',
+      },
+    },
+    categoryCollectionCellStyle: {
+      backgroundStyle: 'collectionCellBackgroundStyle',
+      foregroundStyle: 'categoryCollectionCellForegroundStyle',
+    },
+    categoryCollectionCellForegroundStyle: {
+      buttonStyleType: 'text',
+      normalColor: color[theme]['collection前景颜色'],
+      fontSize: fontSize['符号键盘左侧collection前景字体大小'],
+      fontWeight: 0,
+    },
+
+    descriptionCollection: {
+      type: 'subClassifiedSymbols',
+      displaySeparatorLine: true,
+      maximumRow: 6,
+      maximumColumn: 6,
+      cellStyle: 'descriptionCollectionCellStyle',
+      backgroundStyle: 'collectionBackgroundStyle',
+      size: {
+        width: '4/5',
+      },
+    },
+    descriptionCollectionCellStyle: {
+      backgroundStyle: 'collectionCellBackgroundStyle',
+      foregroundStyle: 'descriptionCollectionCellForegroundStyle',
+    },
+    descriptionCollectionCellForegroundStyle: {
+      buttonStyleType: 'text',
+      normalColor: color[theme]['collection前景颜色'],
+      fontSize: fontSize['符号键盘右侧collection前景字体大小'],
+      fontWeight: 0,
+    },
+
+    pageUpButton: createButton(params={
+      key: 'pageUp',
       isNumber: false,
       backgroundStyle: 'systemButtonBackgroundStyle',
-      foregroundStyle: 'landSymbolLangButtonForegroundStyle',
-      action: { toggleSkinState: 'symbolLang' },
-      size: { width: { percentage: 1 / 7 } },
-    }) + {
-      states: [
-        {
-          when: { skinState: 'symbolLang' },
-          foregroundStyle: 'landSymbolLangButtonEnForegroundStyle',
-        },
-      ],
+      foregroundStyle: 'pageUpButtonForegroundStyle',
+      action: { shortcut: '#subCollectionPageUp' },
+      size: { width: { percentage: 0.2 } },
+    }),
+    pageUpButtonForegroundStyle: landText(theme, '↑', 5),
+    pageDownButton: createButton(params={
+      key: 'pageDown',
+      isNumber: false,
+      backgroundStyle: 'systemButtonBackgroundStyle',
+      foregroundStyle: 'pageDownButtonForegroundStyle',
+      action: { shortcut: '#subCollectionPageDown' },
+      size: { width: { percentage: 0.2 } },
+    }),
+    pageDownButtonForegroundStyle: landText(theme, '↓', 5),
+
+    // 底栏五键等分. 竖屏尺寸是按符号页整行算的.
+    symbol_return_Button+: {
+      size: { width: { percentage: 0.2 } },
     },
-    landSymbolLangButtonForegroundStyle: landText(theme, '中符', 5),
-    landSymbolLangButtonEnForegroundStyle: landText(theme, '英符', 5),
-    // 与底栏其余键等分. 竖屏符号页里这个键原来是 10% 宽.
+    lock_Button+: {
+      size: { width: { percentage: 0.2 } },
+    },
     symbolbackspaceButton+: {
-      size: { width: { percentage: 1 / 7 } },
+      size: { width: { percentage: 0.2 } },
     },
-  } + landSymbolCells(theme)
-  + fnButton(theme, 'landCursorLeftButton', 'moveCursorBackward', '←')
-  + fnButton(theme, 'landCursorRightButton', 'moveCursorForward', '→')
-  + fnButton(theme, 'landLineHeadButton', { shortcut: '#行首' }, '行首')
-  + fnButton(theme, 'landLineTailButton', { shortcut: '#行尾' }, '行尾')
-  + fnButton(theme, 'landBackButton', 'returnLastKeyboard', '返回');
+  };
 
 {
   new(theme):

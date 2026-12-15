@@ -7,6 +7,11 @@ local custom = {  // 同字母但是不同设置的，在这里加上，会覆�
     q: { action: { symbol: '!' }, label: { text: '!' }, processByRIME: 'false' },
     w: { action: { symbol: '@' }, label: { text: '@' }, processByRIME: 'false' },
     // }}}
+    e: { action: { symbol: '·' }, label: { text: '·' }, processByRIME: 'false' },
+    h: { action: { symbol: '<' }, label: { text: '<' }, processByRIME: 'false' },
+    j: { action: { symbol: '>' }, label: { text: '>' }, processByRIME: 'false' },
+    o: { action: { symbol: '—' }, label: { text: '—' }, processByRIME: 'false' },
+    p: { action: { symbol: '…' }, label: { text: '…' }, processByRIME: 'false' },
 
     // 第二行 {{{2
     k: { action: { symbol: ':' }, label: { text: ':' }, processByRIME: 'false' },
@@ -29,6 +34,8 @@ local custom = {  // 同字母但是不同设置的，在这里加上，会覆�
     k: { action: { symbol: ';' }, label: { text: ';' }, processByRIME: 'false' },
     l: { action: { symbol: "'" }, label: { text: "'" }, processByRIME: 'false' },
     m: { action: { symbol: '/' }, label: { text: '/' }, processByRIME: 'false' },
+    b: { action: { symbol: '\\' }, label: { text: '\\' }, processByRIME: 'false' },
+    e: { action: { symbol: '~' }, label: { text: '~' }, processByRIME: 'false' },
     // }}}
 
     // 第三行 {{{3
@@ -42,11 +49,11 @@ local custom = {  // 同字母但是不同设置的，在这里加上，会覆�
   },
 };
 
-// 中文专用划动不进英文层. 隐藏字段对 objectHas 不可见.
+// ^_^ 划动已迁到 e. 英文层只隐藏 ^_^ 本体.
 local hide(obj, keys) =
   std.foldl(function(acc, key) acc + { [key]:: null }, keys, obj);
 
 {
-  swipe_up: hide(swipeData.swipe_up + custom.swipe_up, ['h', 'j', 'o', 'p', '^_^']),
-  swipe_down: hide(swipeData.swipe_down + custom.swipe_down, ['b', '^_^']),
+  swipe_up: hide(swipeData.swipe_up + custom.swipe_up, ['^_^']),
+  swipe_down: hide(swipeData.swipe_down + custom.swipe_down, ['^_^']),
 }

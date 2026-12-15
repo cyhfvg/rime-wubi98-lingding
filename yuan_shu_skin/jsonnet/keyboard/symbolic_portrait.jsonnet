@@ -39,7 +39,7 @@ local createButton(params={}) =
     ],
   });
 
-// 默认中符, symbolLang 为真时切英符. 字形不变的键也走 symbol, 不再经 RIME.
+// 默认英符, symbolLang 为真时切中符. 字形不变的键也走 symbol, 不再经 RIME.
 local symbolSpecs = [
   { id: 'one', zh: '1', en: '1', isNumber: true },
   { id: 'two', zh: '2', en: '2', isNumber: true },
@@ -56,7 +56,7 @@ local symbolSpecs = [
   { id: 'pound_sign', zh: '#', en: '#' },
   { id: 'dollar_sign', zh: '￥', en: '$' },
   { id: 'percent_sign', zh: '%', en: '%' },
-  { id: 'caret', zh: '……', en: '^' },
+  { id: 'caret', zh: '……', en: '^', zhLabel: '…' },
   { id: 'ampersand', zh: '&', en: '&' },
   { id: 'star', zh: '*', en: '*' },
   { id: 'left_parentheses', zh: '（', en: '(' },
@@ -95,27 +95,29 @@ local symbolCells(theme, buttonSize) =
     function(acc, spec)
       local isNumber = std.get(spec, 'isNumber', false);
       local changed = spec.zh != spec.en;
+      local enLabel = std.get(spec, 'enLabel', spec.en);
+      local zhLabel = std.get(spec, 'zhLabel', spec.zh);
       acc + {
         [spec.id + '_Button']: createButton(params={
-          key: spec.zh,
+          key: spec.en,
           size: std.get(buttonSize, '普通键size'),
           isNumber: isNumber,
           isSymbolic: !isNumber,
           foregroundStyle: spec.id + '_ButtonForegroundStyle',
-          action: { symbol: spec.zh },
+          action: { symbol: spec.en },
         }) + (
           if changed then {
             states: [
               {
                 when: { skinState: 'symbolLang' },
-                action: { symbol: spec.en },
-                foregroundStyle: spec.id + '_ButtonEnForegroundStyle',
+                action: { symbol: spec.zh },
+                foregroundStyle: spec.id + '_ButtonCnForegroundStyle',
               },
             ],
           } else {}
         ),
-        [spec.id + '_ButtonForegroundStyle']: symbolText(theme, spec.zh),
-        [if changed then spec.id + '_ButtonEnForegroundStyle']: symbolText(theme, spec.en),
+        [spec.id + '_ButtonForegroundStyle']: symbolText(theme, enLabel),
+        [if changed then spec.id + '_ButtonCnForegroundStyle']: symbolText(theme, zhLabel),
       },
     symbolSpecs,
     {}
@@ -200,16 +202,6 @@ local keyboard(theme) =
         {
           HStack: {
             subviews: [
-              { Cell: 'symCursorLeftButton' },
-              { Cell: 'symCursorRightButton' },
-              { Cell: 'symLineHeadButton' },
-              { Cell: 'symLineTailButton' },
-            ],
-          },
-        },
-        {
-          HStack: {
-            subviews: [
               { Cell: 'symbol_return_Button' },
               { Cell: 'hyphen_Button' },
               { Cell: 'underscore_Button' },
@@ -287,12 +279,12 @@ local keyboard(theme) =
       states: [
         {
           when: { skinState: 'symbolLang' },
-          foregroundStyle: 'shiftButtonEnForegroundStyle',
+          foregroundStyle: 'shiftButtonCnForegroundStyle',
         },
       ],
     },
-    shiftButtonForegroundStyle: fnText(theme, '中符', 5),
-    shiftButtonEnForegroundStyle: fnText(theme, '英符', 5),
+    shiftButtonForegroundStyle: fnText(theme, 'EnCh', 5),
+    shiftButtonCnForegroundStyle: fnText(theme, 'CnCh', 5),
 
     lock_Button: createButton(
       params={
@@ -351,34 +343,6 @@ local keyboard(theme) =
       }
     ),
 
-    symCursorLeftButton: createButton(params={
-      key: 'symCursorLeft',
-      action: 'moveCursorBackward',
-      size: { width: { percentage: 0.25 } },
-      foregroundStyle: 'symCursorLeftButtonForegroundStyle',
-    }),
-    symCursorLeftButtonForegroundStyle: fnText(theme, '←', 3),
-    symCursorRightButton: createButton(params={
-      key: 'symCursorRight',
-      action: 'moveCursorForward',
-      size: { width: { percentage: 0.25 } },
-      foregroundStyle: 'symCursorRightButtonForegroundStyle',
-    }),
-    symCursorRightButtonForegroundStyle: fnText(theme, '→', 3),
-    symLineHeadButton: createButton(params={
-      key: 'symLineHead',
-      action: { shortcut: '#行首' },
-      size: { width: { percentage: 0.25 } },
-      foregroundStyle: 'symLineHeadButtonForegroundStyle',
-    }),
-    symLineHeadButtonForegroundStyle: fnText(theme, '行首', 5),
-    symLineTailButton: createButton(params={
-      key: 'symLineTail',
-      action: { shortcut: '#行尾' },
-      size: { width: { percentage: 0.25 } },
-      foregroundStyle: 'symLineTailButtonForegroundStyle',
-    }),
-    symLineTailButtonForegroundStyle: fnText(theme, '行尾', 5),
 
     symbol_return_Button: createButton(
       params={
