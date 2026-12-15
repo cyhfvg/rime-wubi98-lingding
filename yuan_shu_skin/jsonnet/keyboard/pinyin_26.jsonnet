@@ -67,11 +67,14 @@ local createButton(params={}) =
 local keyboard(theme, orientation) =
   {
     local ButtonSize = keyboardLayout.getButtonSize(theme, orientation),
+    local metrics = others[if orientation == 'portrait' then '竖屏' else '横屏'],
 
     [if std.objectHas(others, '中文键盘方案') then 'rimeSchema']: others['中文键盘方案'],
-    preeditHeight: others[if orientation == 'portrait' then '竖屏' else '横屏']['preedit高度'],
-    toolbarHeight: others[if orientation == 'portrait' then '竖屏' else '横屏']['toolbar高度'],
-    keyboardHeight: others[if orientation == 'portrait' then '竖屏' else '横屏']['keyboard高度'],
+    preeditHeight: metrics['preedit高度'],
+    toolbarHeight: metrics['toolbar高度'],
+    // keyboardHeight 只含按键区，工具栏另占 toolbarHeight。
+    // 符号页没有工具栏，横屏把总高都给了按键；这里对齐那个高度，避免按键被压矮。
+    keyboardHeight: if orientation == 'portrait' then metrics['keyboard高度'] else metrics['键盘总高度'],
 
     qButton: createButton(
       params={
@@ -564,7 +567,7 @@ local keyboard(theme, orientation) =
     spaceButtonForegroundStyle2: utils.makeTextStyle({
       text: '$rimeSchemaName',
       fontSize: 8,
-      center: { x: 0.17, y: 0.2 },
+      center: { x: if orientation == 'portrait' then 0.5 else 0.17, y: 0.2 },
       normalColor: color[theme]['划动字符颜色'],
       highlightColor: color[theme]['划动字符颜色'],
     }),

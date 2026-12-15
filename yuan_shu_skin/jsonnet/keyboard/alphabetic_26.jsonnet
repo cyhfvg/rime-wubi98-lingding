@@ -70,11 +70,14 @@ local createButton(params={}) =
 local keyboard(theme, orientation) =
   {
     local ButtonSize = keyboardLayout.getButtonSize(theme, orientation),
+    local metrics = others[if orientation == 'portrait' then '竖屏' else '横屏'],
 
     [if isBindSchema then 'rimeSchema']: others['英文键盘方案'],
-    preeditHeight: others[if orientation == 'portrait' then '竖屏' else '横屏']['preedit高度'],
-    toolbarHeight: others[if orientation == 'portrait' then '竖屏' else '横屏']['toolbar高度'],
-    keyboardHeight: others[if orientation == 'portrait' then '竖屏' else '横屏']['keyboard高度'],
+    preeditHeight: metrics['preedit高度'],
+    toolbarHeight: metrics['toolbar高度'],
+    // keyboardHeight 只含按键区，工具栏另占 toolbarHeight。
+    // 符号页没有工具栏，横屏把总高都给了按键；这里对齐那个高度，避免按键被压矮。
+    keyboardHeight: if orientation == 'portrait' then metrics['keyboard高度'] else metrics['键盘总高度'],
 
     qButton: createButton(
       params={
@@ -534,6 +537,7 @@ local keyboard(theme, orientation) =
         backgroundStyle: 'alphabeticBackgroundStyle',
         foregroundStyle: [
           'spaceButtonForegroundStyle',
+          'spaceEnglishLabelForegroundStyle',
           'spaceAsciiBadgeForegroundStyle',
         ],
         action: 'space',
@@ -541,7 +545,10 @@ local keyboard(theme, orientation) =
       }
     ) + {
       preediting: {
-        foregroundStyle: 'spaceCommitForegroundStyle',
+        foregroundStyle: [
+          'spaceCommitForegroundStyle',
+          'spaceEnglishLabelForegroundStyle',
+        ],
       },
     },
 
@@ -554,9 +561,17 @@ local keyboard(theme, orientation) =
         center: center['功能键前景文字偏移'],
       }
     ),
+    // 与中文空格上方的方案名对应. 竖屏水平居中, 横屏与五笔98同一位置.
+    spaceEnglishLabelForegroundStyle: utils.makeTextStyle({
+      text: 'ENGLISH',
+      fontSize: 8,
+      center: { x: if orientation == 'portrait' then 0.5 else 0.17, y: 0.2 },
+      normalColor: color[theme]['划动字符颜色'],
+      highlightColor: color[theme]['划动字符颜色'],
+    }),
     // 英文布局角标. 此页本身就是英文键盘, 不跟 ascii_mode 走.
     spaceAsciiBadgeForegroundStyle: utils.makeTextStyle({
-        text: 'EN',
+      text: 'EN',
       fontSize: 8,
       center: { x: 0.83, y: 0.8 },
       normalColor: color[theme]['划动字符颜色'],
