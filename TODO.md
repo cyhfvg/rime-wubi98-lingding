@@ -1,5 +1,9 @@
 # TODO
 
-- 将 translator 的 `reverse_lookup` 更改为 filters的 `reverse_lookup`
-- 将 单字/词语 模式设置为动态开关 可调整
-- 清理 `wubi98_dz.dict.yaml`, 先备份，后期确定不再使用后再删除
+- [x] 修复 Lua 组件接线、四码唯一上屏 / 空码清空 / 第五码顶字、`z` 反查与 `zz` 重复上屏、扩词字符集
+- [x] 用拼音词频重排主词库，补「不是」「不要」，去掉「对不对」错码 `cfdc`
+- [x] 扩展词库去重，并去掉非五笔编码
+- [x] 大写数字 `$` 的「四 / 肆」与模式对齐；简转繁改为 `s2t`
+- [ ] 将 translator 的 `reverse_lookup` 更改为 filters的 `reverse_lookup`
+- [ ] 将 单字/词语 模式设置为动态开关 可调整
+- [ ] 清理 `wubi98_dz.dict.yaml`, 先备份，后期确定不再使用后再删除

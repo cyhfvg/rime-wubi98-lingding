@@ -36,6 +36,7 @@ engine:
     - ascii_composer
     - recognizer
     - key_binder
+    - lua_processor@wubi98_speller # 四码唯一上屏、空码清空、第五码顶字；放行 z / coco / month / datetime
     - speller
     - punctuator
     - selector
@@ -45,7 +46,7 @@ engine:
     - ascii_segmentor
     - matcher
     - abc_segmentor
-    - lua_segmentor@gate_extra_dict
+    - lua_segmentor@*gate_extra_dict
     - punct_segmentor
     - fallback_segmentor
   translators:
@@ -53,9 +54,9 @@ engine:
     - reverse_lookup_translator
     - table_translator
     - table_translator@translator_extra_dict
-    - lua_translator@*wubi86_jidian_date_translator # 日期、时间、星期
-    - lua_translator@*wubi86_jidian_calculator # 计算器：二元运算，coco 开头，如 coco56*34 coco24/1024
-    - history_translator@repeat_last_input # 重复上一次输入，对应下面的 repeat_last_input
+    - lua_translator@wubi86_jidian_date_translator # 日期、时间、星期
+    - lua_translator@wubi86_jidian_calculator # 计算器：二元运算，coco 开头，如 coco56*34 coco24/1024
+    - history_translator@repeat_last_input # 重复上一次输入，zz
   filters:
     - simplifier@tradition
 #    - lua_filter@*wubi86_jidian_single_char_first_filter # 单字优先
@@ -66,18 +67,21 @@ engine:
 # 自动造词功能：参阅： https://github.com/KyleBing/rime-wubi86-jidian#6-%E5%BC%80%E5%90%AF%E8%87%AA%E5%8A%A8%E9%80%A0%E8%AF%8D
 
 speller:
-  max_code_length: 4                    # 四码上屏
-  auto_select: false                     # 四码唯一时，自动上屏
-#  auto_clear: max_length                # 空码时自动清空
+  # 四码上屏、空码清空和顶字在 lua/wubi98_speller.lua。
+  # 这里留出 zhang、datetime、coco 算式所需的长度，不用全局 4 码，
+  # 否则反查音节打不完，空码清空也会把 zhon 这类中间态清掉。
+  max_code_length: 32
+  auto_select: false
 
 translator:
   dictionary: wubi98             # 翻译器将调取此字典文件
   enable_charset_filter: true           # 开启字符集过滤
-  enable_completion: true               # 是否显示编码未输入完整的词条
+  enable_completion: false              # 精确匹配，简码和全码不重复出现
   enable_sentence: false                # 句子输入模式
   enable_user_dict: false               # 是否开启用户词典（用户词典记录动态字词频，用户词）
   enable_encoder: false
   encode_commit_history: false          # 是否对已上屏词自动成词（仅 table_translator 有效）
+  always_show_comments: true
   preedit_format:                       # 上屏码自定义
 #    - xform/.+//
   comment_format:                       # 提示码自定义
@@ -87,13 +91,11 @@ translator_extra_dict:
   dictionary: extra_dict
   tag: ext # 给额外词库打ext标签tag，rime只处理带 ext 标签的段
   enable_sentence: false
-  enable_completion: true
+  enable_completion: false
+  enable_charset_filter: false          # 扩词单独放出生僻字和 emoji
   enable_user_dict: false
   initial_quality: -2
   always_show_comments: true           # 强制显示候选注释
-
-patch:
-  translator/always_show_comments: true
 
 # 简入繁出 通过 OpenCC 支持 github地址：https://github.com/BYVoid/OpenCC
 # 已集成在输入法程序中，在输入法程序目录的 opencc 目录下
@@ -103,8 +105,8 @@ patch:
 # 3. 根据这个文件：https://github.com/BYVoid/OpenCC/blob/master/data/dictionary/TWVariants.txt 把台湾与正常繁体不同的地方转成台湾版本的字，比如 “床”
 
 tradition:
-  #  opencc_config: s2t.json  # 简 -> 繁
-  opencc_config: s2hk.json  # 繁 -> 香港
+  opencc_config: s2t.json  # 简体 -> 通用繁体
+  #  opencc_config: s2hk.json  # 简体 -> 香港繁体
   #  opencc_config: t2s.json   # 繁 -> 简
   #  opencc_config: t2tw.json  # 繁 -> 台湾
   #  opencc_config: t2hk.json  # 繁 -> 香港
@@ -135,11 +137,11 @@ recognizer:
   import_preset: default
   patterns:
 #    punct: "^/([0-9]+[a-z]*|[a-z]+)$" # 注意前方需要有4个空格，跟下面对齐
-    reverse_lookup: "^z[a-z]*'?$" # 反查词条的正则
+    reverse_lookup: "^z[a-y]*'?$" # z 加拼音反查；zz 留给重复上屏
     calculator: "^coco.*$" # 计算器
 
-# 重复上一次输入
+# 重复上一次输入。单独的 zz，不占用 z 反查。
 repeat_last_input:
-  input: z
+  input: zz
   size: 1
   initial_quality: 1

@@ -20,7 +20,7 @@ encoder:
       formula: "AaAbBaBb"       # 取第一字首二码、第二字首二码
     - length_equal: 3           # 对于三字词
       formula: "AaBaCaCb"       # 取第一字首码、第二字首码、第三字首码、第三字二笔码
-    - length_in_range: [4, 10]  # 对于四至十字词
-      formula: "AaBaCaZa"       # 取第一字首码，第二字尾码、第三字首码、最后一字尾码
+    - length_in_range: [4, 30]  # 对于四字及以上的词，上限三十字
+      formula: "AaBaCaZa"       # 取第一字首码、第二字首码、第三字首码、末字首码
 
 ...
