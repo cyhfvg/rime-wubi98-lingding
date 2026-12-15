@@ -4,7 +4,7 @@
     {
       animationType: 'scale',
       isAutoReverse: true,
-      scale: 0.87,
+      scale: 0.96,
       pressDuration: 60,
       releaseDuration: 80,
     },

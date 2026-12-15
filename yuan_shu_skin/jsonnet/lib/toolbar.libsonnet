@@ -39,8 +39,6 @@ local getToolBar(theme) = {
           // { Cell: 'toolbarEmojiButton' },
 
           // { Cell: 'toolbarScriptButton' },
-          // 主按钮，美化
-          { Cell: 'toolbarMainButton' },
           // 占位空按钮
           { Cell: 'toolbarPlaceholderButton' },
           // 方案选择
@@ -66,22 +64,6 @@ local getToolBar(theme) = {
     buttonStyleType: 'geometry',
     normalColor: '#00000001',
     highlightColor: '#00000001',
-  },
-
-  // 工具栏主按钮，无功能，仅做美化
-  toolbarMainButton: {
-    backgroundStyle: 'toolbarButtonBackgroundStyle',
-    foregroundStyle: 'toolbarMainButtonForegroundStyle',
-    // action: { shortcut: '#noop' },
-  },
-  toolbarMainButtonForegroundStyle: {
-    buttonStyleType: 'systemImage',
-    systemImageName: 'chevron.right.square',
-    normalColor: color[theme]['toolbar按键颜色'],
-    highlightColor: color[theme]['toolbar按键颜色'],
-    fontSize: fontSize['toolbar按键前景sf符号大小'],
-    center: center['toolbar按键文字偏移'],
-    alignment: 'left',
   },
 
   // 占位空按键

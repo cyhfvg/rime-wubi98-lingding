@@ -1,7 +1,7 @@
 {
   /*
   说明:
-    长按没有区分中英文，这里pinyin会作用到中英键盘上
+    长按没有区分中英文，这里pinyin会作用到中英键盘上。回车文案在英文键盘里改回 Return
     pinyin9为中文九键(不是九键的皮肤就不用管)的长按数据
     number为数字九键的长按数据
 
@@ -56,7 +56,7 @@
       size: { width: 70, height: 63 },
       selectedIndex: 0,
       list: [
-        { action: { shortcut: '#换行' }, label: { text: 'Return' }, fontSize: 16 },
+        { action: { shortcut: '#换行' }, label: { text: '换行' }, fontSize: 16 },
       ],
     },
     // }}}

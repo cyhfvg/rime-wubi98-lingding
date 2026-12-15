@@ -30,7 +30,7 @@ local custom = {  // 同字母但是不同设置的，在这里加上，会覆�
   swipe_down: {
 
     // 第二行 {{{2
-    a: { action: 'tab', label: { text: 'tab' }, center: { x: 0.5, y: 0.8 }, processByRIME: 'false' },
+    a: { action: { symbol: '*' }, label: { text: '*' }, processByRIME: 'false' },
     k: { action: { symbol: ';' }, label: { text: ';' }, processByRIME: 'false' },
     l: { action: { symbol: "'" }, label: { text: "'" }, processByRIME: 'false' },
     m: { action: { symbol: '/' }, label: { text: '/' }, processByRIME: 'false' },

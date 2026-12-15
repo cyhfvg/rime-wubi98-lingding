@@ -504,7 +504,7 @@ local keyboard(theme, orientation) =
 
     '123ButtonForegroundStyle': utils.makeTextStyle(
       params={
-        text: 'Nu/Ch',
+        text: '123',
         normalColor: color[theme]['按键前景颜色'],
         highlightColor: color[theme]['按键前景颜色'],
         fontSize: fontSize['按键前景文字大小'] - 3,
@@ -520,24 +520,11 @@ local keyboard(theme, orientation) =
         foregroundStyle: [
           'spaceButtonForegroundStyle',
           'spaceButtonForegroundStyle2',
-          'spaceAsciiBadgeForegroundStyle',
         ],
         action: 'space',
         isLetter: false,
       }
-    ) + {
-      states: [
-        {
-          when: { rimeOption: 'ascii_mode', value: true },
-          foregroundStyle: [
-            'spaceButtonForegroundStyle',
-            'spaceButtonForegroundStyle2',
-            'spaceAsciiBadgeEnForegroundStyle',
-          ],
-        },
-      ],
-
-    },
+    ),
 
     // spaceButtonBackgroundStyle: utils.makeGeometryStyle(
     //   params = {
@@ -566,22 +553,8 @@ local keyboard(theme, orientation) =
     // 显示方案名
     spaceButtonForegroundStyle2: utils.makeTextStyle({
       text: '$rimeSchemaName',
-      fontSize: 8,
-      center: { x: if orientation == 'portrait' then 0.5 else 0.17, y: 0.2 },
-      normalColor: color[theme]['划动字符颜色'],
-      highlightColor: color[theme]['划动字符颜色'],
-    }),
-    spaceAsciiBadgeForegroundStyle: utils.makeTextStyle({
-      text: 'CN',
-      fontSize: 8,
-      center: { x: 0.83, y: 0.8 },
-      normalColor: color[theme]['划动字符颜色'],
-      highlightColor: color[theme]['划动字符颜色'],
-    }),
-    spaceAsciiBadgeEnForegroundStyle: utils.makeTextStyle({
-      text: 'EN',
-      fontSize: 8,
-      center: { x: 0.83, y: 0.8 },
+      fontSize: 11,
+      center: { x: 0.5, y: 0.5 },
       normalColor: color[theme]['划动字符颜色'],
       highlightColor: color[theme]['划动字符颜色'],
     }),
@@ -627,7 +600,6 @@ local keyboard(theme, orientation) =
         },
         {
           when: { returnKeyType: [9] },
-          backgroundStyle: 'enterButtonBlueBackgroundStyle',
           foregroundStyle: 'enterButtonForegroundStyle9',
         },
       ],
@@ -635,7 +607,7 @@ local keyboard(theme, orientation) =
 
     enterButtonForegroundStyle0: utils.makeTextStyle(
       params={
-        text: 'Return',
+        text: '换行',
         normalColor: color[theme]['按键前景颜色'],
         highlightColor: color[theme]['按键前景颜色'],
         fontSize: fontSize['按键前景文字大小'] - 3,
@@ -644,7 +616,7 @@ local keyboard(theme, orientation) =
     ),
     enterButtonForegroundStyle6: utils.makeTextStyle(
       params={
-        text: 'Search',
+        text: '搜索',
         normalColor: color[theme]['长按选中字体颜色'],
         highlightColor: color[theme]['长按非选中字体颜色'],
         fontSize: fontSize['按键前景文字大小'] - 3,
@@ -654,7 +626,7 @@ local keyboard(theme, orientation) =
 
     enterButtonForegroundStyle7: utils.makeTextStyle(
       params={
-        text: 'Send',
+        text: '发送',
         normalColor: color[theme]['长按选中字体颜色'],
         highlightColor: color[theme]['长按非选中字体颜色'],
         fontSize: fontSize['按键前景文字大小'] - 3,
@@ -664,7 +636,7 @@ local keyboard(theme, orientation) =
 
     enterButtonForegroundStyle14: utils.makeTextStyle(
       params={
-        text: 'Goto',
+        text: '前往',
         normalColor: color[theme]['长按选中字体颜色'],
         highlightColor: color[theme]['长按非选中字体颜色'],
         fontSize: fontSize['按键前景文字大小'] - 3,
@@ -674,9 +646,9 @@ local keyboard(theme, orientation) =
 
     enterButtonForegroundStyle9: utils.makeTextStyle(
       params={
-        text: 'Finish',
-        normalColor: color[theme]['长按选中字体颜色'],
-        highlightColor: color[theme]['长按非选中字体颜色'],
+        text: '完成',
+        normalColor: color[theme]['按键前景颜色'],
+        highlightColor: color[theme]['按键前景颜色'],
         fontSize: fontSize['按键前景文字大小'] - 3,
         center: center['功能键前景文字偏移'],
       }
@@ -701,9 +673,7 @@ local keyboard(theme, orientation) =
         insets: { top: 5, left: 3, bottom: 5, right: 3 },
         normalColor: color[theme]['enter键背景(蓝色)'],
         highlightColor: color[theme]['功能键背景颜色-高亮'],
-        cornerRadius: 7,
-        normalLowerEdgeColor: color[theme]['底边缘颜色-普通'],
-        highlightLowerEdgeColor: color[theme]['底边缘颜色-高亮'],
+        cornerRadius: 9,
       }
     ),
     alphabeticBackgroundStyle: utils.makeGeometryStyle(
@@ -711,9 +681,7 @@ local keyboard(theme, orientation) =
         insets: { top: 5, left: 3, bottom: 5, right: 3 },
         normalColor: color[theme]['字母键背景颜色-普通'],
         highlightColor: color[theme]['字母键背景颜色-高亮'],
-        cornerRadius: 7,
-        normalLowerEdgeColor: color[theme]['底边缘颜色-普通'],
-        highlightLowerEdgeColor: color[theme]['底边缘颜色-高亮'],
+        cornerRadius: 9,
       }
     ),
 
@@ -722,9 +690,7 @@ local keyboard(theme, orientation) =
         insets: { top: 5, left: 3, bottom: 6, right: 3 },
         normalColor: color[theme]['功能键背景颜色-普通'],
         highlightColor: color[theme]['功能键背景颜色-高亮'],
-        cornerRadius: 7,
-        normalLowerEdgeColor: color[theme]['底边缘颜色-普通'],
-        highlightLowerEdgeColor: color[theme]['底边缘颜色-高亮'],
+        cornerRadius: 9,
       }
     ),
     alphabeticHintBackgroundStyle: utils.makeGeometryStyle(

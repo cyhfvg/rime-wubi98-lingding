@@ -62,7 +62,7 @@
 
   swipe_down: {
     // 第二行 {{{
-    a: { action: 'tab', label: { text: 'tab' }, center: { x: 0.5, y: 0.8 }, processByRIME: 'false' },
+    a: { action: { symbol: '、' }, label: { text: '、' }, processByRIME: 'false' },
     k: { action: { symbol: '；' }, label: { text: '；' }, processByRIME: 'false' },
     l: { action: { symbol: '’' }, label: { text: '‘' }, processByRIME: 'false' },
     e: { action: { symbol: '～' }, label: { text: '～' }, processByRIME: 'false' },

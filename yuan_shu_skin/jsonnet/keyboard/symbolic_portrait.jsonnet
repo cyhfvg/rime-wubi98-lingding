@@ -81,9 +81,9 @@ local legacyChrome(theme) = {
     action: 'returnLastKeyboard',
     animation: ['ButtonScaleAnimation'],
   },
-  // 不设 center，和原先数字横屏底栏的 Back 对齐。
+  // 不设 center，和原先数字横屏底栏的返回键对齐。
   symbolreturnButtonForegroundStyle: utils.makeTextStyle(params={
-    text: 'Back',
+    text: '中文',
     normalColor: color[theme]['按键前景颜色'],
     highlightColor: color[theme]['按键前景颜色'],
     fontSize: fontSize['按键前景文字大小'] - 3,
@@ -177,7 +177,7 @@ local keyboard(theme, orientation) =
       action: 'returnLastKeyboard',
       animation: ['ButtonScaleAnimation'],
     },
-    '123ButtonForegroundStyle': symbolText(theme, 'Back', 3),
+    '123ButtonForegroundStyle': symbolText(theme, '中文', 3),
 
     spaceButton: {
       size: ButtonSize['space键size'],
@@ -228,7 +228,6 @@ local keyboard(theme, orientation) =
         },
         {
           when: { returnKeyType: [9] },
-          backgroundStyle: 'enterButtonBlueBackgroundStyle',
           foregroundStyle: 'enterButtonForegroundStyle9',
         },
       ],
@@ -257,8 +256,8 @@ local keyboard(theme, orientation) =
     }),
     enterButtonForegroundStyle9: utils.makeTextStyle(params={
       text: 'Done',
-      normalColor: color[theme]['长按选中字体颜色'],
-      highlightColor: color[theme]['长按非选中字体颜色'],
+      normalColor: color[theme]['按键前景颜色'],
+      highlightColor: color[theme]['按键前景颜色'],
       fontSize: fontSize['按键前景文字大小'] - 3,
       center: center['功能键前景文字偏移'],
     }),
@@ -267,26 +266,20 @@ local keyboard(theme, orientation) =
       insets: { top: 5, left: 3, bottom: 5, right: 3 },
       normalColor: color[theme]['enter键背景(蓝色)'],
       highlightColor: color[theme]['功能键背景颜色-高亮'],
-      cornerRadius: 7,
-      normalLowerEdgeColor: color[theme]['底边缘颜色-普通'],
-      highlightLowerEdgeColor: color[theme]['底边缘颜色-高亮'],
+      cornerRadius: 9,
     }),
 
     alphabeticBackgroundStyle: utils.makeGeometryStyle(params={
       insets: { top: 5, left: 3, bottom: 5, right: 3 },
       normalColor: color[theme]['字母键背景颜色-普通'],
       highlightColor: color[theme]['字母键背景颜色-高亮'],
-      cornerRadius: 7,
-      normalLowerEdgeColor: color[theme]['底边缘颜色-普通'],
-      highlightLowerEdgeColor: color[theme]['底边缘颜色-高亮'],
+      cornerRadius: 9,
     }),
     systemButtonBackgroundStyle: utils.makeGeometryStyle(params={
       insets: { top: 4, left: 3, bottom: 4, right: 3 },
       normalColor: color[theme]['功能键背景颜色-普通'],
       highlightColor: color[theme]['功能键背景颜色-高亮'],
-      cornerRadius: 7,
-      normalLowerEdgeColor: color[theme]['底边缘颜色-普通'],
-      highlightLowerEdgeColor: color[theme]['底边缘颜色-高亮'],
+      cornerRadius: 9,
     }),
     ButtonScaleAnimation: animation['26键按键动画'],
   } + symbolButtons(theme, ButtonSize) + legacyChrome(theme);
