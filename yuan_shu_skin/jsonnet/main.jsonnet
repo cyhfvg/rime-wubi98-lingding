@@ -1,4 +1,7 @@
-// https://ihsiao.com/apps/hamster/docs/guides/keyboard_skins/
+// https://ihsiao.com/apps/hamster/v3/docs/guides/skins/v2/overview/
+
+// quote_keys=false 在大键盘对象上会让 jsonnet 0.22 的 YAML 导出卡住。
+local yaml(value) = std.manifestYamlDoc(value, indent_array_in_object=true);
 
 local config = {
   author: 'cyhfvg',
@@ -10,7 +13,7 @@ local config = {
       landscape: 'pinyin_26_landscape',
     },
     pad: {
-      portrait: 'pinyin_26_landscape',
+      portrait: 'pinyin_26_pad_portrait',
       landscape: 'pinyin_26_landscape',
       floating: 'pinyin_26_portrait',
     },
@@ -21,7 +24,7 @@ local config = {
       landscape: 'alphabetic_26_landscape',
     },
     pad: {
-      portrait: 'alphabetic_26_landscape',
+      portrait: 'alphabetic_26_pad_portrait',
       landscape: 'alphabetic_26_landscape',
       floating: 'alphabetic_26_portrait',
     },
@@ -32,7 +35,7 @@ local config = {
       landscape: 'numeric_9_landscape',
     },
     pad: {
-      portrait: 'numeric_9_portrait',
+      portrait: 'numeric_9_pad_portrait',
       landscape: 'numeric_9_landscape',
       floating: 'numeric_9_portrait',
     },
@@ -43,7 +46,7 @@ local config = {
       landscape: 'symbolic_landscape',
     },
     pad: {
-      portrait: 'symbolic_portrait',
+      portrait: 'symbolic_pad_portrait',
       landscape: 'symbolic_landscape',
       floating: 'symbolic_portrait',
     },
@@ -56,54 +59,36 @@ local numericPortrait = import 'keyboard/numeric_9_portrait.jsonnet';
 local numericLandscape = import 'keyboard/numeric_9_landscape.jsonnet';
 local symbolic = import 'keyboard/symbolic_portrait.jsonnet';
 
-// 拼音
-local lightPinyinPortrait = pinyin.new('light', 'portrait');
-local darkPinyinPortrait = pinyin.new('dark', 'portrait');
-local lightPinyinLandscape = pinyin.new('light', 'landscape');
-local darkPinyinLandscape = pinyin.new('dark', 'landscape');
-
-// 字母
-local lightAlphabeticPortrait = alphabetic.new('light', 'portrait');
-local darkAlphabeticPortrait = alphabetic.new('dark', 'portrait');
-local lightAlphabeticLandscape = alphabetic.new('light', 'landscape');
-local darkAlphabeticLandscape = alphabetic.new('dark', 'landscape');
-
-// 数字
-local lightNumericPortrait = numericPortrait.new('light');
-local darkNumericPortrait = numericPortrait.new('dark');
-local lightNumericLandscape = numericLandscape.new('light');
-local darkNumericLandscape = numericLandscape.new('dark');
-
-// 符号
-local lightSymbolicPortrait = symbolic.new('light', 'portrait');
-local darkSymbolicPortrait = symbolic.new('dark', 'portrait');
-local lightSymbolicLandscape = symbolic.new('light', 'landscape');
-local darkSymbolicLandscape = symbolic.new('dark', 'landscape');
+local themes = ['light', 'dark'];
+local boards = [
+  { dir: 'pinyin_26', build: function(theme, profile) pinyin.new(theme, profile) },
+  { dir: 'alphabetic_26', build: function(theme, profile) alphabetic.new(theme, profile) },
+  { dir: 'numeric_9', build: function(theme, profile) if profile == '横屏' then numericLandscape.new(theme) else numericPortrait.new(theme, profile) },
+  { dir: 'symbolic', build: function(theme, profile) symbolic.new(theme, profile) },
+];
+local variants = [
+  { suffix: 'portrait', profile: '竖屏' },
+  { suffix: 'landscape', profile: '横屏' },
+  { suffix: 'pad_portrait', profile: '平板竖屏' },
+];
 
 {
   'config.yaml': std.manifestYamlDoc(config, indent_array_in_object=true, quote_keys=false),
-  // 拼音
-  'light/pinyin_26_portrait.yaml': std.toString(lightPinyinPortrait),
-  'dark/pinyin_26_portrait.yaml': std.toString(darkPinyinPortrait),
-  'light/pinyin_26_landscape.yaml': std.toString(lightPinyinLandscape),
-  'dark/pinyin_26_landscape.yaml': std.toString(darkPinyinLandscape),
-
-  // 字母
-  'light/alphabetic_26_portrait.yaml': std.toString(lightAlphabeticPortrait),
-  'dark/alphabetic_26_portrait.yaml': std.toString(darkAlphabeticPortrait),
-  'light/alphabetic_26_landscape.yaml': std.toString(lightAlphabeticLandscape),
-  'dark/alphabetic_26_landscape.yaml': std.toString(darkAlphabeticLandscape),
-
-  // 数字
-  'light/numeric_9_portrait.yaml': std.toString(lightNumericPortrait),
-  'dark/numeric_9_portrait.yaml': std.toString(darkNumericPortrait),
-  'light/numeric_9_landscape.yaml': std.toString(lightNumericLandscape),
-  'dark/numeric_9_landscape.yaml': std.toString(darkNumericLandscape),
-
-  // 符号
-  'light/symbolic_portrait.yaml': std.toString(lightSymbolicPortrait),
-  'dark/symbolic_portrait.yaml': std.toString(darkSymbolicPortrait),
-  'light/symbolic_landscape.yaml': std.toString(lightSymbolicLandscape),
-  'dark/symbolic_landscape.yaml': std.toString(darkSymbolicLandscape),
-
-}
+} + std.foldl(
+  function(acc, theme)
+    std.foldl(
+      function(acc2, board)
+        std.foldl(
+          function(acc3, variant)
+            acc3 {
+              [theme + '/' + board.dir + '_' + variant.suffix + '.yaml']: yaml(board.build(theme, variant.profile)),
+            },
+          variants,
+          acc2
+        ),
+      boards,
+      acc
+    ),
+  themes,
+  {}
+)

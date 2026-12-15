@@ -80,32 +80,21 @@ local finalStyles(theme, hintSymbolsData) =
 {
   getStyle(theme, hintSymbolsData):
     finalStyles(theme, hintSymbolsData),
-  '长按背景样式': {
-    buttonStyleType: 'fileImage',
-    normalImage: {
-      file: 'hold_back',
-      image: 'IMG1',
-    },
-    targetScale: {
-      x: 1,
-      y: 1.1,
-    },
+  holdBackground(theme): {
+    buttonStyleType: 'geometry',
+    normalColor: color[theme]['长按背景颜色'],
+    cornerRadius: 10,
+    normalShadowColor: color[theme]['长按背景阴影颜色'],
+    highlightShadowColor: color[theme]['长按背景阴影颜色'],
+    shadowRadius: 6,
+    shadowOffset: { x: 0, y: 2 },
+    shadowOpacity: 1,
   },
-  '长按选中背景样式': {
-    buttonStyleType: 'fileImage',
-    insets: { left: 4, right: 3, top: 8, bottom: 8 },
-    normalImage: {
-      file: 'hint',
-      image: 'IMG1',
-    },
-    highlightImage: {
-      file: 'hint',
-      image: 'IMG1',
-    },
-    targetScale: {
-      x: 0.8,
-      y: 0.7,
-    },
+  holdSelected(theme): {
+    buttonStyleType: 'geometry',
+    insets: { left: 4, right: 4, top: 4, bottom: 4 },
+    normalColor: color[theme]['长按选中背景颜色'],
+    highlightColor: color[theme]['长按选中背景颜色'],
+    cornerRadius: 6,
   },
-
 }

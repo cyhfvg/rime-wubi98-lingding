@@ -34,10 +34,22 @@ local sumHeights(arr) = (
       self['keyboard高度'],
     ]),
   },
+  // 按键区与符号页同高。预编辑和工具栏在按键区之外，所以中英文横屏总高度高于符号页。
   '横屏': {
     'preedit高度': 14,
     'toolbar高度': 30,
-    'keyboard高度': 160,
+    'keyboard高度': 204,
+    '键盘总高度': sumHeights([
+      self['preedit高度'],
+      self['toolbar高度'],
+      self['keyboard高度'],
+    ]),
+  },
+  // 平板竖屏单独一档，不复用手机横屏的矮高度。
+  '平板竖屏': {
+    'preedit高度': 22,
+    'toolbar高度': 48,
+    'keyboard高度': 280,
     '键盘总高度': sumHeights([
       self['preedit高度'],
       self['toolbar高度'],

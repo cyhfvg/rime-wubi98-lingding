@@ -4,25 +4,25 @@ local custom = {  // 同字母但是不同设置的，在这里加上，会覆�
   swipe_up: {
     // action同仓皮肤定义，label可选text/systemImageName, 具体见仓皮肤文档，若不想显示，可设置为text: ""
     // 第一行 {{{1
-    q: { action: { symbol: '!' }, label: { text: '!' }, processByRIME: 'false' },
-    w: { action: { symbol: '@' }, label: { text: '@' }, processByRIME: 'false' },
+    q: { action: { symbol: '!' }, label: { text: '!' } },
+    w: { action: { symbol: '@' }, label: { text: '@' } },
     // }}}
-    e: { action: { symbol: '·' }, label: { text: '·' }, processByRIME: 'false' },
-    h: { action: { symbol: '<' }, label: { text: '<' }, processByRIME: 'false' },
-    j: { action: { symbol: '>' }, label: { text: '>' }, processByRIME: 'false' },
-    o: { action: { symbol: '—' }, label: { text: '—' }, processByRIME: 'false' },
-    p: { action: { symbol: '…' }, label: { text: '…' }, processByRIME: 'false' },
+    e: { action: { symbol: '·' }, label: { text: '·' } },
+    h: { action: { symbol: '<' }, label: { text: '<' } },
+    j: { action: { symbol: '>' }, label: { text: '>' } },
+    o: { action: { symbol: '—' }, label: { text: '—' } },
+    p: { action: { symbol: '…' }, label: { text: '…' } },
 
     // 第二行 {{{2
-    k: { action: { symbol: ':' }, label: { text: ':' }, processByRIME: 'false' },
-    l: { action: { symbol: '"' }, label: { text: '"' }, processByRIME: 'false' },
-    m: { action: { symbol: '?' }, label: { text: '?' }, processByRIME: 'false' },
+    k: { action: { symbol: ':' }, label: { text: ':' } },
+    l: { action: { symbol: '"' }, label: { text: '"' } },
+    m: { action: { symbol: '?' }, label: { text: '?' } },
     // }}}
 
     // 第三行 {{{3
-    v: { action: { symbol: '(' }, label: { text: '(' }, processByRIME: 'false' },
-    b: { action: { symbol: ')' }, label: { text: ')' }, processByRIME: 'false' },
-    n: { action: { symbol: '.' }, label: { text: '.' }, processByRIME: 'false' },
+    v: { action: { symbol: '(' }, label: { text: '(' } },
+    b: { action: { symbol: ')' }, label: { text: ')' } },
+    n: { action: { symbol: '.' }, label: { text: '.' } },
     // }}}
 
     space: { action: { keyboardType: 'pinyin' } },
@@ -30,12 +30,12 @@ local custom = {  // 同字母但是不同设置的，在这里加上，会覆�
   swipe_down: {
 
     // 第二行 {{{2
-    a: { action: { symbol: '*' }, label: { text: '*' }, processByRIME: 'false' },
-    k: { action: { symbol: ';' }, label: { text: ';' }, processByRIME: 'false' },
-    l: { action: { symbol: "'" }, label: { text: "'" }, processByRIME: 'false' },
-    m: { action: { symbol: '/' }, label: { text: '/' }, processByRIME: 'false' },
-    b: { action: { symbol: '\\' }, label: { text: '\\' }, processByRIME: 'false' },
-    e: { action: { symbol: '~' }, label: { text: '~' }, processByRIME: 'false' },
+    a: { action: { symbol: '*' }, label: { text: '*' } },
+    k: { action: { symbol: ';' }, label: { text: ';' } },
+    l: { action: { symbol: "'" }, label: { text: "'" } },
+    m: { action: { symbol: '/' }, label: { text: '/' } },
+    b: { action: { symbol: '\\' }, label: { text: '\\' } },
+    e: { action: { symbol: '~' }, label: { text: '~' } },
     // }}}
 
     // 第三行 {{{3
@@ -43,7 +43,7 @@ local custom = {  // 同字母但是不同设置的，在这里加上，会覆�
     c: { action: { shortcut: '#copy' } },
     v: { action: { shortcut: '#paste' } },
 
-    n: { action: { symbol: ',' }, label: { text: ',' }, processByRIME: 'false' },
+    n: { action: { symbol: ',' }, label: { text: ',' } },
     // }}}
 
   },

@@ -1,0 +1,1973 @@
+"123Button":
+  "action": "returnLastKeyboard"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "systemButtonBackgroundStyle"
+  "foregroundStyle": "123ButtonForegroundStyle"
+  "size":
+    "width": "1/5"
+"123ButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.46999999999999997
+  "fontSize": 15
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": "中文"
+"ButtonScaleAnimation":
+  "animationType": "scale"
+  "isAutoReverse": true
+  "pressDuration": 60
+  "releaseDuration": 80
+  "scale": 0.95999999999999996
+"^_^Button":
+  "action":
+    "symbol": "]"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "^_^ButtonForegroundStyle"
+    - "^_^ButtonUpForegroundStyle"
+    - "^_^ButtonDownForegroundStyle"
+  "hintStyle": "^_^ButtonHintStyle"
+  "size":
+    "width": "1/10"
+  "swipeDownAction":
+    "symbol": "}"
+  "swipeUpAction":
+    "symbol": "】"
+"^_^ButtonDownForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.78000000000000003
+    "y": 0.78000000000000003
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "}"
+"^_^ButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.5
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": "]"
+"^_^ButtonHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "]"
+"^_^ButtonHintStyle":
+  "backgroundStyle": "alphabeticHintBackgroundStyle"
+  "foregroundStyle": "^_^ButtonHintForegroundStyle"
+  "swipeDownForegroundStyle": "^_^ButtonSwipeDownHintForegroundStyle"
+  "swipeUpForegroundStyle": "^_^ButtonSwipeUpHintForegroundStyle"
+"^_^ButtonSwipeDownHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "}"
+"^_^ButtonSwipeUpHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "】"
+"^_^ButtonUpForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.22
+    "y": 0.22
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "】"
+"aButton":
+  "action":
+    "symbol": ","
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "aButtonForegroundStyle"
+    - "aButtonUpForegroundStyle"
+  "hintStyle": "aButtonHintStyle"
+  "size":
+    "width": "1/10"
+  "swipeUpAction":
+    "symbol": "，"
+"aButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.5
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": ","
+"aButtonHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": ","
+"aButtonHintStyle":
+  "backgroundStyle": "alphabeticHintBackgroundStyle"
+  "foregroundStyle": "aButtonHintForegroundStyle"
+  "swipeUpForegroundStyle": "aButtonSwipeUpHintForegroundStyle"
+"aButtonSwipeUpHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "，"
+"aButtonUpForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.22
+    "y": 0.22
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "，"
+"alphabeticBackgroundStyle":
+  "buttonStyleType": "geometry"
+  "cornerRadius": 9
+  "highlightColor": "#E5E5EA"
+  "insets":
+    "bottom": 5
+    "left": 3
+    "right": 3
+    "top": 5
+  "normalColor": "#FFFFFF"
+"alphabeticHintBackgroundStyle":
+  "buttonStyleType": "geometry"
+  "cornerRadius": 7
+  "highlightColor": "#0279FE"
+  "highlightShadowColor": "#797B7E"
+  "normalColor": "#ffffff"
+  "normalShadowColor": "#797B7E"
+  "shadowOffset":
+    "x": 0
+    "y": 5
+  "shadowOpacity": 1
+  "shadowRadius": 6
+"bButton":
+  "action":
+    "symbol": ">"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "bButtonForegroundStyle"
+    - "bButtonUpForegroundStyle"
+    - "bButtonDownForegroundStyle"
+  "hintStyle": "bButtonHintStyle"
+  "size":
+    "width": "1/10"
+  "swipeDownAction":
+    "symbol": "』"
+  "swipeUpAction":
+    "symbol": "》"
+"bButtonDownForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.78000000000000003
+    "y": 0.78000000000000003
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "』"
+"bButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.5
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": ">"
+"bButtonHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": ">"
+"bButtonHintStyle":
+  "backgroundStyle": "alphabeticHintBackgroundStyle"
+  "foregroundStyle": "bButtonHintForegroundStyle"
+  "swipeDownForegroundStyle": "bButtonSwipeDownHintForegroundStyle"
+  "swipeUpForegroundStyle": "bButtonSwipeUpHintForegroundStyle"
+"bButtonSwipeDownHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "』"
+"bButtonSwipeUpHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "》"
+"bButtonUpForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.22
+    "y": 0.22
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "》"
+"backspaceButton":
+  "action": "backspace"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "systemButtonBackgroundStyle"
+  "foregroundStyle": "backspaceButtonForegroundStyle"
+  "repeatAction": "backspace"
+  "size":
+    "width": "1/5"
+"backspaceButtonForegroundStyle":
+  "buttonStyleType": "systemImage"
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "systemImageName": "delete.left"
+"cButton":
+  "action":
+    "symbol": ")"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "cButtonForegroundStyle"
+    - "cButtonUpForegroundStyle"
+  "hintStyle": "cButtonHintStyle"
+  "size":
+    "width": "1/10"
+  "swipeUpAction":
+    "symbol": "）"
+"cButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.5
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": ")"
+"cButtonHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": ")"
+"cButtonHintStyle":
+  "backgroundStyle": "alphabeticHintBackgroundStyle"
+  "foregroundStyle": "cButtonHintForegroundStyle"
+  "swipeUpForegroundStyle": "cButtonSwipeUpHintForegroundStyle"
+"cButtonSwipeUpHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "）"
+"cButtonUpForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.22
+    "y": 0.22
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "）"
+"dButton":
+  "action":
+    "symbol": "\\"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "dButtonForegroundStyle"
+    - "dButtonUpForegroundStyle"
+    - "dButtonDownForegroundStyle"
+  "hintStyle": "dButtonHintStyle"
+  "size":
+    "width": "1/10"
+  "swipeDownAction":
+    "symbol": "|"
+  "swipeUpAction":
+    "symbol": "、"
+"dButtonDownForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.78000000000000003
+    "y": 0.78000000000000003
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "|"
+"dButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.5
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": "\\"
+"dButtonHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "\\"
+"dButtonHintStyle":
+  "backgroundStyle": "alphabeticHintBackgroundStyle"
+  "foregroundStyle": "dButtonHintForegroundStyle"
+  "swipeDownForegroundStyle": "dButtonSwipeDownHintForegroundStyle"
+  "swipeUpForegroundStyle": "dButtonSwipeUpHintForegroundStyle"
+"dButtonSwipeDownHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "|"
+"dButtonSwipeUpHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "、"
+"dButtonUpForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.22
+    "y": 0.22
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "、"
+"eButton":
+  "action":
+    "symbol": "3"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "eButtonForegroundStyle"
+    - "eButtonUpForegroundStyle"
+  "hintStyle": "eButtonHintStyle"
+  "size":
+    "width": "1/10"
+  "swipeUpAction":
+    "symbol": "#"
+"eButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.5
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": "3"
+"eButtonHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "3"
+"eButtonHintStyle":
+  "backgroundStyle": "alphabeticHintBackgroundStyle"
+  "foregroundStyle": "eButtonHintForegroundStyle"
+  "swipeUpForegroundStyle": "eButtonSwipeUpHintForegroundStyle"
+"eButtonSwipeUpHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "#"
+"eButtonUpForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.22
+    "y": 0.22
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "#"
+"enterButton":
+  "action": "enter"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "systemButtonBackgroundStyle"
+  "foregroundStyle": "enterButtonForegroundStyle0"
+  "size":
+    "width": "1/5"
+  "states":
+    - "backgroundStyle": "enterButtonBlueBackgroundStyle"
+      "foregroundStyle": "enterButtonForegroundStyleEmphasized"
+      "when":
+        "returnKeyType":
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          - 6
+          - 7
+          - 8
+          - 9
+          - 10
+          - 11
+"enterButtonBlueBackgroundStyle":
+  "buttonStyleType": "geometry"
+  "cornerRadius": 9
+  "highlightColor": "#005ECB"
+  "insets":
+    "bottom": 5
+    "left": 3
+    "right": 3
+    "top": 5
+  "normalColor": "#007AFF"
+"enterButtonForegroundStyle0":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.46999999999999997
+  "fontSize": 15
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": "$returnKeyType"
+"enterButtonForegroundStyleEmphasized":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.46999999999999997
+  "fontSize": 15
+  "highlightColor": "#FFFFFF"
+  "normalColor": "#FFFFFF"
+  "text": "$returnKeyType"
+"fButton":
+  "action":
+    "symbol": "?"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "fButtonForegroundStyle"
+    - "fButtonUpForegroundStyle"
+  "hintStyle": "fButtonHintStyle"
+  "size":
+    "width": "1/10"
+  "swipeUpAction":
+    "symbol": "？"
+"fButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.5
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": "?"
+"fButtonHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "?"
+"fButtonHintStyle":
+  "backgroundStyle": "alphabeticHintBackgroundStyle"
+  "foregroundStyle": "fButtonHintForegroundStyle"
+  "swipeUpForegroundStyle": "fButtonSwipeUpHintForegroundStyle"
+"fButtonSwipeUpHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "？"
+"fButtonUpForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.22
+    "y": 0.22
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "？"
+"gButton":
+  "action":
+    "symbol": "!"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "gButtonForegroundStyle"
+    - "gButtonUpForegroundStyle"
+  "hintStyle": "gButtonHintStyle"
+  "size":
+    "width": "1/10"
+  "swipeUpAction":
+    "symbol": "！"
+"gButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.5
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": "!"
+"gButtonHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "!"
+"gButtonHintStyle":
+  "backgroundStyle": "alphabeticHintBackgroundStyle"
+  "foregroundStyle": "gButtonHintForegroundStyle"
+  "swipeUpForegroundStyle": "gButtonSwipeUpHintForegroundStyle"
+"gButtonSwipeUpHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "！"
+"gButtonUpForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.22
+    "y": 0.22
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "！"
+"hButton":
+  "action":
+    "symbol": ":"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "hButtonForegroundStyle"
+    - "hButtonUpForegroundStyle"
+  "hintStyle": "hButtonHintStyle"
+  "size":
+    "width": "1/10"
+  "swipeUpAction":
+    "symbol": "："
+"hButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.5
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": ":"
+"hButtonHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": ":"
+"hButtonHintStyle":
+  "backgroundStyle": "alphabeticHintBackgroundStyle"
+  "foregroundStyle": "hButtonHintForegroundStyle"
+  "swipeUpForegroundStyle": "hButtonSwipeUpHintForegroundStyle"
+"hButtonSwipeUpHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "："
+"hButtonUpForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.22
+    "y": 0.22
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "："
+"iButton":
+  "action":
+    "symbol": "8"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "iButtonForegroundStyle"
+    - "iButtonUpForegroundStyle"
+  "hintStyle": "iButtonHintStyle"
+  "size":
+    "width": "1/10"
+  "swipeUpAction":
+    "symbol": "*"
+"iButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.5
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": "8"
+"iButtonHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "8"
+"iButtonHintStyle":
+  "backgroundStyle": "alphabeticHintBackgroundStyle"
+  "foregroundStyle": "iButtonHintForegroundStyle"
+  "swipeUpForegroundStyle": "iButtonSwipeUpHintForegroundStyle"
+"iButtonSwipeUpHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "*"
+"iButtonUpForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.22
+    "y": 0.22
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "*"
+"jButton":
+  "action":
+    "symbol": ";"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "jButtonForegroundStyle"
+    - "jButtonUpForegroundStyle"
+  "hintStyle": "jButtonHintStyle"
+  "size":
+    "width": "1/10"
+  "swipeUpAction":
+    "symbol": "；"
+"jButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.5
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": ";"
+"jButtonHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": ";"
+"jButtonHintStyle":
+  "backgroundStyle": "alphabeticHintBackgroundStyle"
+  "foregroundStyle": "jButtonHintForegroundStyle"
+  "swipeUpForegroundStyle": "jButtonSwipeUpHintForegroundStyle"
+"jButtonSwipeUpHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "；"
+"jButtonUpForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.22
+    "y": 0.22
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "；"
+"kButton":
+  "action":
+    "symbol": "\""
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "kButtonForegroundStyle"
+    - "kButtonUpForegroundStyle"
+    - "kButtonDownForegroundStyle"
+  "hintStyle": "kButtonHintStyle"
+  "size":
+    "width": "1/10"
+  "swipeDownAction":
+    "symbol": "‘"
+  "swipeUpAction":
+    "symbol": "“"
+"kButtonDownForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.78000000000000003
+    "y": 0.78000000000000003
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "‘"
+"kButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.5
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": "\""
+"kButtonHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "\""
+"kButtonHintStyle":
+  "backgroundStyle": "alphabeticHintBackgroundStyle"
+  "foregroundStyle": "kButtonHintForegroundStyle"
+  "swipeDownForegroundStyle": "kButtonSwipeDownHintForegroundStyle"
+  "swipeUpForegroundStyle": "kButtonSwipeUpHintForegroundStyle"
+"kButtonSwipeDownHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "‘"
+"kButtonSwipeUpHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "“"
+"kButtonUpForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.22
+    "y": 0.22
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "“"
+"keyboardBackgroundStyle":
+  "buttonStyleType": "geometry"
+  "normalColor": "#D1D4D9"
+"keyboardHeight": 350
+"keyboardLayout":
+  - "HStack":
+      "subviews":
+        - "Cell": "qButton"
+        - "Cell": "wButton"
+        - "Cell": "eButton"
+        - "Cell": "rButton"
+        - "Cell": "tButton"
+        - "Cell": "yButton"
+        - "Cell": "uButton"
+        - "Cell": "iButton"
+        - "Cell": "oButton"
+        - "Cell": "pButton"
+  - "HStack":
+      "subviews":
+        - "Cell": "aButton"
+        - "Cell": "sButton"
+        - "Cell": "dButton"
+        - "Cell": "fButton"
+        - "Cell": "gButton"
+        - "Cell": "hButton"
+        - "Cell": "jButton"
+        - "Cell": "kButton"
+        - "Cell": "lButton"
+        - "Cell": "mButton"
+  - "HStack":
+      "subviews":
+        - "Cell": "shiftButton"
+        - "Cell": "xButton"
+        - "Cell": "cButton"
+        - "Cell": "vButton"
+        - "Cell": "bButton"
+        - "Cell": "nButton"
+        - "Cell": "^_^Button"
+        - "Cell": "backspaceButton"
+  - "HStack":
+      "subviews":
+        - "Cell": "123Button"
+        - "Cell": "spaceButton"
+        - "Cell": "zButton"
+        - "Cell": "enterButton"
+"keyboardStyle":
+  "backgroundStyle": "keyboardBackgroundStyle"
+  "insets":
+    "bottom": 3
+    "left": 4
+    "right": 4
+    "top": 3
+"lButton":
+  "action":
+    "symbol": "'"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "lButtonForegroundStyle"
+    - "lButtonUpForegroundStyle"
+    - "lButtonDownForegroundStyle"
+  "hintStyle": "lButtonHintStyle"
+  "size":
+    "width": "1/10"
+  "swipeDownAction":
+    "symbol": "’"
+  "swipeUpAction":
+    "symbol": "”"
+"lButtonDownForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.78000000000000003
+    "y": 0.78000000000000003
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "’"
+"lButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.5
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": "'"
+"lButtonHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "'"
+"lButtonHintStyle":
+  "backgroundStyle": "alphabeticHintBackgroundStyle"
+  "foregroundStyle": "lButtonHintForegroundStyle"
+  "swipeDownForegroundStyle": "lButtonSwipeDownHintForegroundStyle"
+  "swipeUpForegroundStyle": "lButtonSwipeUpHintForegroundStyle"
+"lButtonSwipeDownHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "’"
+"lButtonSwipeUpHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "”"
+"lButtonUpForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.22
+    "y": 0.22
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "”"
+"lock_Button":
+  "action": "symbolicKeyboardLockStateToggle"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "systemButtonBackgroundStyle"
+  "foregroundStyle": "unlock_ButtonForegroundStyle"
+  "size":
+    "width": "1/10"
+  "states":
+    - "foregroundStyle": "lock_ButtonForegroundStyle"
+      "when":
+        "symbolicKeyboardLocked": true
+"lock_ButtonForegroundStyle":
+  "buttonStyleType": "systemImage"
+  "center":
+    "y": 0.53000000000000003
+  "fontSize": 15
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "systemImageName": "lock"
+"mButton":
+  "action":
+    "symbol": "-"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "mButtonForegroundStyle"
+    - "mButtonUpForegroundStyle"
+    - "mButtonDownForegroundStyle"
+  "hintStyle": "mButtonHintStyle"
+  "size":
+    "width": "1/10"
+  "swipeDownAction":
+    "symbol": "——"
+  "swipeUpAction":
+    "symbol": "—"
+"mButtonDownForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.78000000000000003
+    "y": 0.78000000000000003
+  "fontSize": 8
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "——"
+"mButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.5
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": "-"
+"mButtonHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "-"
+"mButtonHintStyle":
+  "backgroundStyle": "alphabeticHintBackgroundStyle"
+  "foregroundStyle": "mButtonHintForegroundStyle"
+  "swipeDownForegroundStyle": "mButtonSwipeDownHintForegroundStyle"
+  "swipeUpForegroundStyle": "mButtonSwipeUpHintForegroundStyle"
+"mButtonSwipeDownHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "——"
+"mButtonSwipeUpHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "—"
+"mButtonUpForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.22
+    "y": 0.22
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "—"
+"nButton":
+  "action":
+    "symbol": "["
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "nButtonForegroundStyle"
+    - "nButtonUpForegroundStyle"
+    - "nButtonDownForegroundStyle"
+  "hintStyle": "nButtonHintStyle"
+  "size":
+    "width": "1/10"
+  "swipeDownAction":
+    "symbol": "{"
+  "swipeUpAction":
+    "symbol": "【"
+"nButtonDownForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.78000000000000003
+    "y": 0.78000000000000003
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "{"
+"nButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.5
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": "["
+"nButtonHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "["
+"nButtonHintStyle":
+  "backgroundStyle": "alphabeticHintBackgroundStyle"
+  "foregroundStyle": "nButtonHintForegroundStyle"
+  "swipeDownForegroundStyle": "nButtonSwipeDownHintForegroundStyle"
+  "swipeUpForegroundStyle": "nButtonSwipeUpHintForegroundStyle"
+"nButtonSwipeDownHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "{"
+"nButtonSwipeUpHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "【"
+"nButtonUpForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.22
+    "y": 0.22
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "【"
+"oButton":
+  "action":
+    "symbol": "9"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "oButtonForegroundStyle"
+    - "oButtonUpForegroundStyle"
+  "hintStyle": "oButtonHintStyle"
+  "size":
+    "width": "1/10"
+  "swipeUpAction":
+    "symbol": "("
+"oButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.5
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": "9"
+"oButtonHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "9"
+"oButtonHintStyle":
+  "backgroundStyle": "alphabeticHintBackgroundStyle"
+  "foregroundStyle": "oButtonHintForegroundStyle"
+  "swipeUpForegroundStyle": "oButtonSwipeUpHintForegroundStyle"
+"oButtonSwipeUpHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "("
+"oButtonUpForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.22
+    "y": 0.22
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "("
+"pButton":
+  "action":
+    "symbol": "0"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "pButtonForegroundStyle"
+    - "pButtonUpForegroundStyle"
+  "hintStyle": "pButtonHintStyle"
+  "size":
+    "width": "1/10"
+  "swipeUpAction":
+    "symbol": ")"
+"pButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.5
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": "0"
+"pButtonHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "0"
+"pButtonHintStyle":
+  "backgroundStyle": "alphabeticHintBackgroundStyle"
+  "foregroundStyle": "pButtonHintForegroundStyle"
+  "swipeUpForegroundStyle": "pButtonSwipeUpHintForegroundStyle"
+"pButtonSwipeUpHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": ")"
+"pButtonUpForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.22
+    "y": 0.22
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": ")"
+"qButton":
+  "action":
+    "symbol": "1"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "qButtonForegroundStyle"
+    - "qButtonUpForegroundStyle"
+    - "qButtonDownForegroundStyle"
+  "hintStyle": "qButtonHintStyle"
+  "size":
+    "width": "1/10"
+  "swipeDownAction":
+    "symbol": "+"
+  "swipeUpAction":
+    "symbol": "!"
+"qButtonDownForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.78000000000000003
+    "y": 0.78000000000000003
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "+"
+"qButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.5
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": "1"
+"qButtonHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "1"
+"qButtonHintStyle":
+  "backgroundStyle": "alphabeticHintBackgroundStyle"
+  "foregroundStyle": "qButtonHintForegroundStyle"
+  "swipeDownForegroundStyle": "qButtonSwipeDownHintForegroundStyle"
+  "swipeUpForegroundStyle": "qButtonSwipeUpHintForegroundStyle"
+"qButtonSwipeDownHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "+"
+"qButtonSwipeUpHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "!"
+"qButtonUpForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.22
+    "y": 0.22
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "!"
+"rButton":
+  "action":
+    "symbol": "4"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "rButtonForegroundStyle"
+    - "rButtonUpForegroundStyle"
+    - "rButtonDownForegroundStyle"
+  "hintStyle": "rButtonHintStyle"
+  "size":
+    "width": "1/10"
+  "swipeDownAction":
+    "symbol": "￥"
+  "swipeUpAction":
+    "symbol": "$"
+"rButtonDownForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.78000000000000003
+    "y": 0.78000000000000003
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "￥"
+"rButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.5
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": "4"
+"rButtonHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "4"
+"rButtonHintStyle":
+  "backgroundStyle": "alphabeticHintBackgroundStyle"
+  "foregroundStyle": "rButtonHintForegroundStyle"
+  "swipeDownForegroundStyle": "rButtonSwipeDownHintForegroundStyle"
+  "swipeUpForegroundStyle": "rButtonSwipeUpHintForegroundStyle"
+"rButtonSwipeDownHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "￥"
+"rButtonSwipeUpHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "$"
+"rButtonUpForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.22
+    "y": 0.22
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "$"
+"sButton":
+  "action":
+    "symbol": "."
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "sButtonForegroundStyle"
+    - "sButtonUpForegroundStyle"
+  "hintStyle": "sButtonHintStyle"
+  "size":
+    "width": "1/10"
+  "swipeUpAction":
+    "symbol": "。"
+"sButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.5
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": "."
+"sButtonHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "."
+"sButtonHintStyle":
+  "backgroundStyle": "alphabeticHintBackgroundStyle"
+  "foregroundStyle": "sButtonHintForegroundStyle"
+  "swipeUpForegroundStyle": "sButtonSwipeUpHintForegroundStyle"
+"sButtonSwipeUpHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "。"
+"sButtonUpForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.22
+    "y": 0.22
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "。"
+"shiftButton":
+  "action": "symbolicKeyboardLockStateToggle"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "systemButtonBackgroundStyle"
+  "foregroundStyle": "unlock_ButtonForegroundStyle"
+  "size":
+    "width": "1/5"
+  "states":
+    - "foregroundStyle": "lock_ButtonForegroundStyle"
+      "when":
+        "symbolicKeyboardLocked": true
+"spaceButton":
+  "action": "space"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "spaceButtonForegroundStyle"
+    - "spaceButtonForegroundStyle2"
+  "size":
+    "width": "1/2"
+"spaceButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.46999999999999997
+  "fontSize": 15
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": "space"
+"spaceButtonForegroundStyle2":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.17000000000000001
+    "y": 0.20000000000000001
+  "fontSize": 8
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "char"
+"symbol_return_Button":
+  "action": "returnLastKeyboard"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "systemButtonBackgroundStyle"
+  "foregroundStyle": "symbolreturnButtonForegroundStyle"
+  "size":
+    "width": "1/5"
+"symbolbackspaceButton":
+  "action": "backspace"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "systemButtonBackgroundStyle"
+  "foregroundStyle": "symbolbackspaceButtonForegroundStyle"
+  "repeatAction": "backspace"
+  "size":
+    "width": "1/10"
+"symbolbackspaceButtonForegroundStyle":
+  "buttonStyleType": "systemImage"
+  "center":
+    "y": 0.53000000000000003
+  "fontSize": 17
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "systemImageName": "delete.left"
+"symbolreturnButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "fontSize": 15
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": "中文"
+"systemButtonBackgroundStyle":
+  "buttonStyleType": "geometry"
+  "cornerRadius": 9
+  "highlightColor": "#98A0AC"
+  "insets":
+    "bottom": 4
+    "left": 3
+    "right": 3
+    "top": 4
+  "normalColor": "#ACB3BF"
+"tButton":
+  "action":
+    "symbol": "5"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "tButtonForegroundStyle"
+    - "tButtonUpForegroundStyle"
+  "hintStyle": "tButtonHintStyle"
+  "size":
+    "width": "1/10"
+  "swipeUpAction":
+    "symbol": "%"
+"tButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.5
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": "5"
+"tButtonHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "5"
+"tButtonHintStyle":
+  "backgroundStyle": "alphabeticHintBackgroundStyle"
+  "foregroundStyle": "tButtonHintForegroundStyle"
+  "swipeUpForegroundStyle": "tButtonSwipeUpHintForegroundStyle"
+"tButtonSwipeUpHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "%"
+"tButtonUpForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.22
+    "y": 0.22
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "%"
+"uButton":
+  "action":
+    "symbol": "7"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "uButtonForegroundStyle"
+    - "uButtonUpForegroundStyle"
+  "hintStyle": "uButtonHintStyle"
+  "size":
+    "width": "1/10"
+  "swipeUpAction":
+    "symbol": "&"
+"uButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.5
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": "7"
+"uButtonHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "7"
+"uButtonHintStyle":
+  "backgroundStyle": "alphabeticHintBackgroundStyle"
+  "foregroundStyle": "uButtonHintForegroundStyle"
+  "swipeUpForegroundStyle": "uButtonSwipeUpHintForegroundStyle"
+"uButtonSwipeUpHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "&"
+"uButtonUpForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.22
+    "y": 0.22
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "&"
+"unlock_ButtonForegroundStyle":
+  "buttonStyleType": "systemImage"
+  "center":
+    "y": 0.53000000000000003
+  "fontSize": 15
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "systemImageName": "lock.open"
+"vButton":
+  "action":
+    "symbol": "<"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "vButtonForegroundStyle"
+    - "vButtonUpForegroundStyle"
+    - "vButtonDownForegroundStyle"
+  "hintStyle": "vButtonHintStyle"
+  "size":
+    "width": "1/10"
+  "swipeDownAction":
+    "symbol": "『"
+  "swipeUpAction":
+    "symbol": "《"
+"vButtonDownForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.78000000000000003
+    "y": 0.78000000000000003
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "『"
+"vButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.5
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": "<"
+"vButtonHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "<"
+"vButtonHintStyle":
+  "backgroundStyle": "alphabeticHintBackgroundStyle"
+  "foregroundStyle": "vButtonHintForegroundStyle"
+  "swipeDownForegroundStyle": "vButtonSwipeDownHintForegroundStyle"
+  "swipeUpForegroundStyle": "vButtonSwipeUpHintForegroundStyle"
+"vButtonSwipeDownHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "『"
+"vButtonSwipeUpHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "《"
+"vButtonUpForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.22
+    "y": 0.22
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "《"
+"wButton":
+  "action":
+    "symbol": "2"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "wButtonForegroundStyle"
+    - "wButtonUpForegroundStyle"
+    - "wButtonDownForegroundStyle"
+  "hintStyle": "wButtonHintStyle"
+  "size":
+    "width": "1/10"
+  "swipeDownAction":
+    "symbol": "="
+  "swipeUpAction":
+    "symbol": "@"
+"wButtonDownForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.78000000000000003
+    "y": 0.78000000000000003
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "="
+"wButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.5
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": "2"
+"wButtonHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "2"
+"wButtonHintStyle":
+  "backgroundStyle": "alphabeticHintBackgroundStyle"
+  "foregroundStyle": "wButtonHintForegroundStyle"
+  "swipeDownForegroundStyle": "wButtonSwipeDownHintForegroundStyle"
+  "swipeUpForegroundStyle": "wButtonSwipeUpHintForegroundStyle"
+"wButtonSwipeDownHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "="
+"wButtonSwipeUpHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "@"
+"wButtonUpForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.22
+    "y": 0.22
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "@"
+"xButton":
+  "action":
+    "symbol": "("
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "xButtonForegroundStyle"
+    - "xButtonUpForegroundStyle"
+  "hintStyle": "xButtonHintStyle"
+  "size":
+    "width": "1/10"
+  "swipeUpAction":
+    "symbol": "（"
+"xButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.5
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": "("
+"xButtonHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "("
+"xButtonHintStyle":
+  "backgroundStyle": "alphabeticHintBackgroundStyle"
+  "foregroundStyle": "xButtonHintForegroundStyle"
+  "swipeUpForegroundStyle": "xButtonSwipeUpHintForegroundStyle"
+"xButtonSwipeUpHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "（"
+"xButtonUpForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.22
+    "y": 0.22
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "（"
+"yButton":
+  "action":
+    "symbol": "6"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "yButtonForegroundStyle"
+    - "yButtonUpForegroundStyle"
+    - "yButtonDownForegroundStyle"
+  "hintStyle": "yButtonHintStyle"
+  "size":
+    "width": "1/10"
+  "swipeDownAction":
+    "symbol": "……"
+  "swipeUpAction":
+    "symbol": "^"
+"yButtonDownForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.78000000000000003
+    "y": 0.78000000000000003
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "…"
+"yButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.5
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": "6"
+"yButtonHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "6"
+"yButtonHintStyle":
+  "backgroundStyle": "alphabeticHintBackgroundStyle"
+  "foregroundStyle": "yButtonHintForegroundStyle"
+  "swipeDownForegroundStyle": "yButtonSwipeDownHintForegroundStyle"
+  "swipeUpForegroundStyle": "yButtonSwipeUpHintForegroundStyle"
+"yButtonSwipeDownHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "…"
+"yButtonSwipeUpHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "^"
+"yButtonUpForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.22
+    "y": 0.22
+  "fontSize": 7
+  "highlightColor": "#8E8E93"
+  "normalColor": "#8E8E93"
+  "text": "^"
+"zButton":
+  "action":
+    "symbol": "/"
+  "animation":
+    - "ButtonScaleAnimation"
+  "backgroundStyle": "alphabeticBackgroundStyle"
+  "foregroundStyle":
+    - "zButtonForegroundStyle"
+  "hintStyle": "zButtonHintStyle"
+  "size":
+    "width": "1/10"
+"zButtonForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.5
+  "fontSize": 18
+  "highlightColor": "#000000"
+  "normalColor": "#000000"
+  "text": "/"
+"zButtonHintForegroundStyle":
+  "buttonStyleType": "text"
+  "center":
+    "x": 0.5
+    "y": 0.59999999999999998
+  "fontSize": 28
+  "highlightColor": "#2E2E2E"
+  "normalColor": "#2E2E2E"
+  "text": "/"
+"zButtonHintStyle":
+  "backgroundStyle": "alphabeticHintBackgroundStyle"
+  "foregroundStyle": "zButtonHintForegroundStyle"

@@ -2,7 +2,7 @@ alphabetic:
   pad:
     floating: "alphabetic_26_portrait"
     landscape: "alphabetic_26_landscape"
-    portrait: "alphabetic_26_landscape"
+    portrait: "alphabetic_26_pad_portrait"
   phone:
     landscape: "alphabetic_26_landscape"
     portrait: "alphabetic_26_portrait"
@@ -12,7 +12,7 @@ numeric:
   pad:
     floating: "numeric_9_portrait"
     landscape: "numeric_9_landscape"
-    portrait: "numeric_9_portrait"
+    portrait: "numeric_9_pad_portrait"
   phone:
     landscape: "numeric_9_landscape"
     portrait: "numeric_9_portrait"
@@ -20,7 +20,7 @@ pinyin:
   pad:
     floating: "pinyin_26_portrait"
     landscape: "pinyin_26_landscape"
-    portrait: "pinyin_26_landscape"
+    portrait: "pinyin_26_pad_portrait"
   phone:
     landscape: "pinyin_26_landscape"
     portrait: "pinyin_26_portrait"
@@ -29,7 +29,7 @@ symbolic:
   pad:
     floating: "symbolic_portrait"
     landscape: "symbolic_landscape"
-    portrait: "symbolic_portrait"
+    portrait: "symbolic_pad_portrait"
   phone:
     landscape: "symbolic_landscape"
     portrait: "symbolic_portrait"

@@ -52,12 +52,12 @@ local createButton(params={}) =
     ],
   });
 
-local keyboard(theme) =
+local keyboard(theme, profile='竖屏') =
   {
     [if std.objectHas(others, '中文键盘方案') then 'rimeSchema']: others['中文键盘方案'],
-    preeditHeight: others['竖屏']['preedit高度'],
-    toolbarHeight: others['竖屏']['toolbar高度'],
-    keyboardHeight: others['竖屏']['keyboard高度'],
+    preeditHeight: others[profile]['preedit高度'],
+    toolbarHeight: others[profile]['toolbar高度'],
+    keyboardHeight: others[profile]['keyboard高度'],
 
 
     keyboardLayout: [
@@ -122,13 +122,11 @@ local keyboard(theme) =
         left: 4,
         right: 4,
       },
-      // "backgroundStyle": "keyboardBackgroundStyle"
+      backgroundStyle: 'keyboardBackgroundStyle',
     },
     keyboardBackgroundStyle: {
-      normalImage: {
-        file: 'bg',
-        image: 'IMG1',
-      },
+      buttonStyleType: 'geometry',
+      normalColor: color[theme]['键盘背景颜色'],
     },
     VStackStyle1: {
       size: {
@@ -165,8 +163,8 @@ local keyboard(theme) =
     collectionCellBackgroundStyle: {
       buttonStyleType: 'geometry',
       insets: { top: 6, left: 3, bottom: 6, right: 3 },
-      highlightColor: 'ffffff',
-      normalColor: 'ffffff00',
+      highlightColor: '#FFFFFF',
+      normalColor: '#FFFFFF00',
       cornerRadius: 7,
     },
     collectionCellForegroundStyle: {
@@ -355,16 +353,16 @@ local keyboard(theme) =
     ),
 
     ButtonScaleAnimation: animation['26键按键动画'],
-    alphabeticHintSymbolsBackgroundStyle: hintSymbolsStyles['长按背景样式'],
-    alphabeticHintSymbolsSelectedStyle: hintSymbolsStyles['长按选中背景样式'],
+    alphabeticHintSymbolsBackgroundStyle: hintSymbolsStyles.holdBackground(theme),
+    alphabeticHintSymbolsSelectedStyle: hintSymbolsStyles.holdSelected(theme),
 
     // 左侧符号列表数据来源
     symbols: collectionData.numericSymbols,
   };
 
 {
-  new(theme):
-    keyboard(theme) +
+  new(theme, profile='竖屏'):
+    keyboard(theme, profile) +
     swipeStyles.makeSwipeStyles(theme, {
       swipe_up: swipe_up,
       swipe_down: swipe_down,

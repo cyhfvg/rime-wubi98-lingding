@@ -198,14 +198,14 @@ local getToolBar(theme) = {
   },
   // 横向候选文字样式
   candidateStyle: {
-    highlightBackgroundColor: 0,
+    highlightBackgroundColor: color[theme]['候选按下背景颜色'],
     preferredBackgroundColor: color[theme]['选中候选背景颜色'],
     preferredIndexColor: color[theme]['候选字体选中字体颜色'],
     preferredTextColor: color[theme]['候选字体选中字体颜色'],
-    preferredCommentColor: color[theme]['候选字体选中字体颜色'],
+    preferredCommentColor: color[theme]['候选注释颜色'],
     indexColor: color[theme]['候选字体未选中字体颜色'],
     textColor: color[theme]['候选字体未选中字体颜色'],
-    commentColor: color[theme]['候选字体未选中字体颜色'],
+    commentColor: color[theme]['候选注释颜色'],
     indexFontSize: fontSize['未展开候选字体选中字体大小'],
     textFontSize: fontSize['未展开候选字体选中字体大小'],
     commentFontSize: fontSize['未展开comment字体大小'],
@@ -232,11 +232,8 @@ local getToolBar(theme) = {
   },
   // 纵向候选背景
   verticalCandidateBackgroundStyle: {
-    buttonStyleType: 'fileImage',
-    normalImage: {
-      file: 'bg',
-      image: 'IMG1',
-    },
+    buttonStyleType: 'geometry',
+    normalColor: color[theme]['键盘背景颜色'],
   },
   // 纵向候选布局
   verticalCandidatesLayout: [
@@ -259,11 +256,6 @@ local getToolBar(theme) = {
       },
     },
   ],
-  HStackStyle: {
-    size: {
-      height: '1/5',
-    },
-  },
   VStackStyle: {
     size: {
       width: '29/183',
@@ -294,17 +286,17 @@ local getToolBar(theme) = {
       left: 8,
       right: 8,
     },
-    highlightBackgroundColor: 0,
+    highlightBackgroundColor: color[theme]['候选按下背景颜色'],
     preferredBackgroundColor: color[theme]['选中候选背景颜色'],
     preferredIndexColor: color[theme]['候选字体选中字体颜色'],
     preferredTextColor: color[theme]['候选字体选中字体颜色'],
-    preferredCommentColor: color[theme]['候选字体选中字体颜色'],
-    indexColor: color[theme]['长按非选中字体颜色'],
-    textColor: color[theme]['长按非选中字体颜色'],
-    commentColor: color[theme]['长按非选中字体颜色'],
+    preferredCommentColor: color[theme]['候选注释颜色'],
+    indexColor: color[theme]['候选字体未选中字体颜色'],
+    textColor: color[theme]['候选字体未选中字体颜色'],
+    commentColor: color[theme]['候选注释颜色'],
     indexFontSize: fontSize['展开候选字体选中字体大小'],
     textFontSize: fontSize['展开候选字体选中字体大小'],
-    commentFontSize: fontSize['未展开候选字体选中字体大小'],
+    commentFontSize: fontSize['展开comment字体大小'],
   },
 
   // verticalCandidateOfCandidateStyle: {

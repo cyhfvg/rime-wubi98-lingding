@@ -26,27 +26,27 @@
     v: {
       selectedIndex: 1,
       list: [
-        { action: { symbol: '(' }, label: { text: '(' }, processByRIME: 'true' },
-        { action: { symbol: '[' }, label: { text: '[' }, processByRIME: 'true' },
-        { action: { symbol: '{' }, label: { text: '{' }, processByRIME: 'true' },
-        { action: { symbol: '<' }, label: { text: '<' }, processByRIME: 'true' },
+        { action: { symbol: '(' }, label: { text: '(' } },
+        { action: { symbol: '[' }, label: { text: '[' } },
+        { action: { symbol: '{' }, label: { text: '{' } },
+        { action: { symbol: '<' }, label: { text: '<' } },
       ],
     },
     b: {
       selectedIndex: 1,
       list: [
-        { action: { symbol: ')' }, label: { text: ')' }, processByRIME: 'true' },
-        { action: { symbol: ']' }, label: { text: ']' }, processByRIME: 'true' },
-        { action: { symbol: '}' }, label: { text: '}' }, processByRIME: 'true' },
-        { action: { symbol: '>' }, label: { text: '>' }, processByRIME: 'true' },
+        { action: { symbol: ')' }, label: { text: ')' } },
+        { action: { symbol: ']' }, label: { text: ']' } },
+        { action: { symbol: '}' }, label: { text: '}' } },
+        { action: { symbol: '>' }, label: { text: '>' } },
       ],
     },
 
     '^_^': {
       selectedIndex: 0,
       list: [
-        { action: { symbol: '~' }, label: { text: '~' }, processByRIME: 'true' },
-        { action: { symbol: '`' }, label: { text: '`' }, processByRIME: 'true' },
+        { action: { symbol: '~' }, label: { text: '~' } },
+        { action: { symbol: '`' }, label: { text: '`' } },
       ],
     },
     // }}}

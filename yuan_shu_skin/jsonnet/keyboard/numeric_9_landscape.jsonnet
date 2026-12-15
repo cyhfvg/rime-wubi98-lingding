@@ -1,6 +1,7 @@
 // 数字九键-横屏
 // 左半沿用竖屏数字键盘, 右半是分类符号.
 
+local collectionData = import '../lib/collectionData.libsonnet';
 local numeric_9_portrit = import 'numeric_9_portrait.jsonnet';
 local symbolic_portrait = import 'symbolic_portrait.jsonnet';
 
@@ -260,7 +261,7 @@ local keyboard(theme) =
       backgroundStyle: 'systemButtonBackgroundStyle',
       foregroundStyle: 'pageUpButtonForegroundStyle',
       action: { shortcut: '#subCollectionPageUp' },
-      size: { width: { percentage: 0.2 } },
+      size: { width: '1/5' },
     }),
     pageUpButtonForegroundStyle: landText(theme, '↑', 5),
     pageDownButton: createButton(params={
@@ -269,19 +270,19 @@ local keyboard(theme) =
       backgroundStyle: 'systemButtonBackgroundStyle',
       foregroundStyle: 'pageDownButtonForegroundStyle',
       action: { shortcut: '#subCollectionPageDown' },
-      size: { width: { percentage: 0.2 } },
+      size: { width: '1/5' },
     }),
     pageDownButtonForegroundStyle: landText(theme, '↓', 5),
 
     // 底栏五键等分. 竖屏尺寸是按符号页整行算的.
     symbol_return_Button+: {
-      size: { width: { percentage: 0.2 } },
+      size: { width: '1/5' },
     },
     lock_Button+: {
-      size: { width: { percentage: 0.2 } },
+      size: { width: '1/5' },
     },
     symbolbackspaceButton+: {
-      size: { width: { percentage: 0.2 } },
+      size: { width: '1/5' },
     },
   };
 
@@ -289,6 +290,7 @@ local keyboard(theme) =
   new(theme):
     numeric_9_portrit.keyboard(theme) +
     symbolic_portrait.legacy(theme) +
+    collectionData.symbolicDataSource +
     keyboard(theme) +
     swipeStyles.makeSwipeStyles(theme, {
       swipe_up: swipe_up,

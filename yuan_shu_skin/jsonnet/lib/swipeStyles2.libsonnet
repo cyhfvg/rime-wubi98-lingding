@@ -75,26 +75,43 @@ local makeForegroundStyle = function(key, direction, theme, type, data)
     { [styleName(type, key, direction)]: makeSystemImageStyle(theme, label, direction, type, data) }
   else {};
 
-local makeSwipeUpHintForegroundStyle = function(key, direction, theme, type, data)
+local makeBubbleStyle = function(theme, label)
+  local common = {
+    fontSize: fontSize['划动气泡前景文字大小'],
+    normalColor: color[theme]['按下气泡文字颜色'],
+    highlightColor: color[theme]['按下气泡文字颜色'],
+  };
+  if std.objectHas(label, 'systemImageName') then
+    common {
+      buttonStyleType: 'systemImage',
+      systemImageName: label.systemImageName,
+      center: center['划动气泡sf符号偏移'],
+    }
+  else
+    common {
+      buttonStyleType: 'text',
+      text: label.text,
+      center: center['划动气泡文字偏移'],
+    };
+
+local hintStyleName = function(key, direction)
+  key + 'ButtonSwipe' + (if direction == 'up' then 'Up' else 'Down') + 'HintForegroundStyle';
+
+local makeSwipeHintForegroundStyle = function(key, theme, direction, data)
   local label = std.get(data, 'label', {});
-  // 为单字符键生成特殊的上滑提示样式
-  if std.length(key) == 1 && std.objectHas(data, 'label') then
-  {
-    [key+'ButtonSwipeUpHintForegroundStyle']: makeTextStyle(theme, label, direction, type, data)
+  if std.objectHas(label, 'text') || std.objectHas(label, 'systemImageName') then {
+    [hintStyleName(key, direction)]: makeBubbleStyle(theme, label),
   } else {};
 
-
 local processDirection = function(dirData, direction, theme, type)
-  // 生成基本前景样式
   std.foldl(
     function(acc, k) acc + makeForegroundStyle(k, direction, theme, type, dirData[k]),
     std.objectFields(dirData),
     {}
-  )+
-  // 上滑气泡显示，原先的按下气泡移到utils中集中生成
-  if direction == 'up' && type == "pinyin" then
+  ) +
+  if type == 'pinyin' then
     std.foldl(
-      function(acc, k) acc + makeSwipeUpHintForegroundStyle(k, direction, theme, type, dirData[k]),
+      function(acc, k) acc + makeSwipeHintForegroundStyle(k, theme, direction, dirData[k]),
       std.objectFields(dirData),
       {}
     )

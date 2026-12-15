@@ -26,28 +26,28 @@
     // }}}
 
     // 第一行{{{
-    q: { action: { symbol: '！' }, label: { text: '！' }, processByRIME: 'false' },
-    w: { action: { symbol: '@' }, label: { text: '@' }, processByRIME: 'false' },
-    e: { action: { symbol: '·' }, label: { text: '·' }, processByRIME: 'false' },
+    q: { action: { symbol: '！' }, label: { text: '！' } },
+    w: { action: { symbol: '@' }, label: { text: '@' } },
+    e: { action: { symbol: '·' }, label: { text: '·' } },
     // }}}
 
     // 右簇上划: 书名号, 破折号, 省略号 {{{
-    h: { action: { symbol: '《' }, label: { text: '《' }, processByRIME: 'false' },
-    j: { action: { symbol: '》' }, label: { text: '》' }, processByRIME: 'false' },
-    o: { action: { symbol: '——' }, label: { text: '—' }, processByRIME: 'false' },
-    p: { action: { symbol: '……' }, label: { text: '…' }, processByRIME: 'false' },
+    h: { action: { symbol: '《' }, label: { text: '《' } },
+    j: { action: { symbol: '》' }, label: { text: '》' } },
+    o: { action: { symbol: '——' }, label: { text: '——' } },
+    p: { action: { symbol: '……' }, label: { text: '……' } },
     // }}}
 
     // 第二行 {{{
-    k: { action: { symbol: '：' }, label: { text: '：' }, processByRIME: 'false' },
-    l: { action: { symbol: '”' }, label: { text: '“' }, processByRIME: 'false' },
-    m: { action: { symbol: '？' }, label: { text: '？' }, processByRIME: 'false' },
+    k: { action: { symbol: '：' }, label: { text: '：' } },
+    l: { action: { symbol: '”' }, label: { text: '”' } },
+    m: { action: { symbol: '？' }, label: { text: '？' } },
     // }}}
 
     // 第三行 {{{
-    v: { action: { symbol: '（' }, label: { text: '（' }, processByRIME: 'false' },
-    b: { action: { symbol: '）' }, label: { text: '）' }, processByRIME: 'false' },
-    n: { action: { symbol: '。' }, label: { text: '。' }, processByRIME: 'false' },
+    v: { action: { symbol: '（' }, label: { text: '（' } },
+    b: { action: { symbol: '）' }, label: { text: '）' } },
+    n: { action: { symbol: '。' }, label: { text: '。' } },
 
     // 第四行{{{
     '123': { action: { shortcut: '#RimeSwitcher' } },
@@ -62,19 +62,18 @@
 
   swipe_down: {
     // 第二行 {{{
-    a: { action: { symbol: '、' }, label: { text: '、' }, processByRIME: 'false' },
-    k: { action: { symbol: '；' }, label: { text: '；' }, processByRIME: 'false' },
-    l: { action: { symbol: '’' }, label: { text: '‘' }, processByRIME: 'false' },
-    e: { action: { symbol: '～' }, label: { text: '～' }, processByRIME: 'false' },
-    m: { action: { symbol: '/' }, label: { text: '/' }, processByRIME: 'false' },
+    a: { action: { symbol: '、' }, label: { text: '、' } },
+    k: { action: { symbol: '；' }, label: { text: '；' } },
+    l: { action: { symbol: '’' }, label: { text: '’' } },
+    e: { action: { symbol: '～' }, label: { text: '～' } },
+    m: { action: { symbol: '/' }, label: { text: '/' } },
     // }}}
 
     // 第三行 {{{
     x: { action: { shortcut: '#cut' } },
     c: { action: { shortcut: '#copy' } },
     v: { action: { shortcut: '#paste' } },
-    n: { action: { symbol: '，' }, label: { text: '，' }, processByRIME: 'false' },
-    b: { action: { symbol: '、' }, label: { text: '、' }, processByRIME: 'false' },
+    n: { action: { symbol: '，' }, label: { text: '，' } },
 
     // 第四行 {{{
     '123': { action: { shortcut: '#方案切换' } },
@@ -83,19 +82,19 @@
 
   // 格式和上面一致
   number_swipe_up: {
-    '1': { action: { symbol: '-' }, label: { text: '-' }, processByRIME: 'false' },
-    '2': { action: { symbol: '/' }, label: { text: '/' }, processByRIME: 'false' },
-    '3': { action: { symbol: ':' }, label: { text: ':' }, processByRIME: 'false' },
-    '4': { action: { symbol: '+' }, label: { text: '+' }, processByRIME: 'false' },
-    '5': { action: { symbol: '=' }, label: { text: '=' }, processByRIME: 'false' },
-    '6': { action: { symbol: '*' }, label: { text: '*' }, processByRIME: 'false' },
-    '7': { action: { symbol: '(' }, label: { text: '(' }, processByRIME: 'false' },
-    '8': { action: { symbol: ')' }, label: { text: ')' }, processByRIME: 'false' },
-    '9': { action: { symbol: '%' }, label: { text: '%' }, processByRIME: 'false' },
-    '0': { action: { symbol: '.' }, label: { text: '.' }, processByRIME: 'false' },
+    '1': { action: { symbol: '-' }, label: { text: '-' } },
+    '2': { action: { symbol: '/' }, label: { text: '/' } },
+    '3': { action: { symbol: ':' }, label: { text: ':' } },
+    '4': { action: { symbol: '+' }, label: { text: '+' } },
+    '5': { action: { symbol: '=' }, label: { text: '=' } },
+    '6': { action: { symbol: '*' }, label: { text: '*' } },
+    '7': { action: { symbol: '(' }, label: { text: '(' } },
+    '8': { action: { symbol: ')' }, label: { text: ')' } },
+    '9': { action: { symbol: '%' }, label: { text: '%' } },
+    '0': { action: { symbol: '.' }, label: { text: '.' } },
   },
   number_swipe_down: {
-    '1': { action: { symbol: ',' }, label: { text: ',' }, processByRIME: 'false' },
-    '3': { action: { symbol: ';' }, label: { text: ';' }, processByRIME: 'false' },
+    '1': { action: { symbol: ',' }, label: { text: ',' } },
+    '3': { action: { symbol: ';' }, label: { text: ';' } },
   },
 }

@@ -1,67 +1,38 @@
 # 元书输入法皮肤
 
-# 简单说明
+灵定是元书输入法的自定义键盘皮肤。布局、颜色和划动都写在 `jsonnet/`，再生成 `light/`、`dark/` 里的 YAML。
 
-[元书输入法官方文档](https://ihsiao.com/apps/hamster/v3/docs/guides/intro/)
+[元书输入法皮肤 v2 文档](https://ihsiao.com/apps/hamster/v3/docs/guides/skins/v2/overview/)
 
-## 如何修改按键上的划动功能？
+## 如何修改
 
-打开 `jsonnet/lib/swipeData.libsonnet` 文件，按照里面的格式说明来增加、删除或修改滑动功能。英文键盘的配置单独放在同目录下的 `swipeData-en.libsonnet` 中。符号页的字符和划动在 `swipeData-symbol.libsonnet`，键位 id 与中文 26 键的格子相同。
+划动：编辑 `jsonnet/lib/swipeData.libsonnet`。英文键盘的覆盖在 `swipeData-en.libsonnet`，符号页在 `swipeData-symbol.libsonnet`。
 
-修改完成后，记得在软件的皮肤选择界面，长按当前皮肤，然后选择「运行 `main.jsonnet`」来生效。
+长按：编辑 `jsonnet/lib/hintSymbolsData.libsonnet`。
 
-## 如何修改按键上的长按功能？
+改完后在 `yuan_shu_skin` 目录生成配置：
 
-打开 `jsonnet/lib/hintSymbolsData.libsonnet` 文件，按照里面的格式说明来调整长按功能。
+```bash
+jsonnet -S -m . jsonnet/main.jsonnet
+```
 
-修改完成后，同样需要在皮肤选择界面长按皮肤，选择「运行 `main.jsonnet`」。
+手机上也可以在皮肤选择界面长按当前皮肤，选择「运行 `main.jsonnet`」。
 
----
+## 目录
 
-# 详细说明
+- `jsonnet/keyboard/`：中英文 26 键共用 `letter_26.jsonnet`，另外有数字页和符号页
+- `jsonnet/lib/`：颜色、字号、划动、长按、工具栏和高度
+- `light/`、`dark/`：生成出的亮色和暗色键盘
+- `config.yaml`：皮肤名称，以及手机、平板各方向使用哪一份键盘
 
-## 目录结构
+高度在 `jsonnet/lib/others.libsonnet`。手机竖屏、手机横屏、平板竖屏各有一档。平板横屏和浮动键盘沿用手机横屏、手机竖屏的高度。
 
-一个皮肤文件夹通常包含以下内容：
+## 打包
 
-- `light/` – 存放亮色主题的配置文件和图片
-- `dark/` – 存放暗色主题的配置文件和图片
-- `jsonnet/` – 存放核心配置文件
-- `demo.png` – 皮肤预览图
+在任意目录执行：
 
-## Jsonnet 目录配置文件说明
+```bash
+yuan_shu_skin/create_cskin.sh
+```
 
-### keyboard/ 目录下的文件：
-
-- `alphabetic_26` – 英文键盘（同时生成竖屏和横屏配置）
-- `pinyin_26` – 中文拼音键盘
-- `numeric_9` – 数字键盘
-- `symbolic` – 符号键盘
-- `emoji` – 表情键盘(元书已内置有 emoji 键盘，这个就没什么用了)
-- `panel` – 键盘面板配置
-
-### lib/ 目录下的文件：
-
-- `color` – 颜色设置
-- `fontSize` – 字体大小
-- `toolbar` – 工具栏配置
-- `swipeData` – 按键滑动功能
-- `hintSymbolsData` – 按键长按功能
-- `others` – 键盘高度、方案绑定等
-- `center` – 偏移和缩放设置
-- `collectionData` – 符号和表情集合
-- `keyboardLayout` – 键盘布局（仅中英文）
-- `utils` – 实用工具函数
-
-## 功能说明
-
-- 键盘上的符号可以通过上滑或滑动按键触发。部分按键（如 z 到 m）上的功能可能需要开启“完全访问”权限才能使用。
-- 在中文主键盘上，123 键上划触发 `#RimeSwitcher`，下划触发 `#方案切换`。正在输入编码时，123 键下划改为 `#重输`。
-
-## 修改说明
-
-- **在手机上修改**：编辑 `jsonnet/` 目录下的文件后，在皮肤选择界面长按当前皮肤，选择「运行 `main.jsonnet`」即可应用修改。
-- **在电脑上修改**：配置好 Jsonnet 工具后，在皮肤目录打开终端，执行以下命令生成配置文件：
-  ```bash
-  jsonnet -S -m .\jsonnet\main.jsonnet
-  ```
+脚本会在仓库根目录生成 `lingding.cskin`，包内只有 `config.yaml` 和亮暗色键盘 YAML。

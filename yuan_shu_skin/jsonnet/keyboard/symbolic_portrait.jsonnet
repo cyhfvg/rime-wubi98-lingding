@@ -3,7 +3,6 @@
 
 local animation = import '../lib/animation.libsonnet';
 local center = import '../lib/center.libsonnet';
-local collectionData = import '../lib/collectionData.libsonnet';
 local color = import '../lib/color.libsonnet';
 local fontSize = import '../lib/fontSize.libsonnet';
 local keyboardLayout = import '../lib/keyboardLayout.libsonnet';
@@ -48,17 +47,23 @@ local symbolButtons(theme, buttonSize) =
       acc + {
         [id + 'Button']: std.prune({
           size: std.get(buttonSize, '普通键size'),
-          bounds: if id == 't' || id == 'y' then std.get(buttonSize, id + '键bounds') else null,
           backgroundStyle: 'alphabeticBackgroundStyle',
           foregroundStyle: std.prune([
             id + 'ButtonForegroundStyle',
             if std.objectHas(swipe_up, id) then id + 'ButtonUpForegroundStyle' else null,
             if std.objectHas(swipe_down, id) then id + 'ButtonDownForegroundStyle' else null,
           ]),
+          hintStyle: id + 'ButtonHintStyle',
           action: { symbol: spec.symbol },
           swipeUpAction: if std.objectHas(swipe_up, id) then swipe_up[id].action else null,
           swipeDownAction: if std.objectHas(swipe_down, id) then swipe_down[id].action else null,
           animation: ['ButtonScaleAnimation'],
+        }),
+        [id + 'ButtonHintStyle']: std.prune({
+          backgroundStyle: 'alphabeticHintBackgroundStyle',
+          foregroundStyle: id + 'ButtonHintForegroundStyle',
+          [if std.objectHas(swipe_up, id) then 'swipeUpForegroundStyle']: id + 'ButtonSwipeUpHintForegroundStyle',
+          [if std.objectHas(swipe_down, id) then 'swipeDownForegroundStyle']: id + 'ButtonSwipeDownHintForegroundStyle',
         }),
         [id + 'ButtonForegroundStyle']: utils.makeTextStyle(params={
           text: spec.text,
@@ -66,6 +71,13 @@ local symbolButtons(theme, buttonSize) =
           highlightColor: color[theme]['按键前景颜色'],
           fontSize: fontSize['按键前景文字大小'],
           center: center['26键中文前景偏移'],
+        }),
+        [id + 'ButtonHintForegroundStyle']: utils.makeTextStyle(params={
+          text: spec.text,
+          fontSize: fontSize['划动气泡前景文字大小'],
+          normalColor: color[theme]['按下气泡文字颜色'],
+          highlightColor: color[theme]['按下气泡文字颜色'],
+          center: center['按下气泡文字偏移'],
         }),
       },
     std.objectFields(specs),
@@ -75,7 +87,7 @@ local symbolButtons(theme, buttonSize) =
 // 数字横屏右侧仍引用这三枚键，和符号页自己的格子分开，避免互相改尺寸。
 local legacyChrome(theme) = {
   symbol_return_Button: {
-    size: { width: { percentage: 0.2 } },
+    size: { width: '1/5' },
     backgroundStyle: 'systemButtonBackgroundStyle',
     foregroundStyle: 'symbolreturnButtonForegroundStyle',
     action: 'returnLastKeyboard',
@@ -90,7 +102,7 @@ local legacyChrome(theme) = {
   }),
 
   lock_Button: {
-    size: { width: { percentage: 0.1 } },
+    size: { width: '1/10' },
     backgroundStyle: 'systemButtonBackgroundStyle',
     foregroundStyle: 'unlock_ButtonForegroundStyle',
     action: 'symbolicKeyboardLockStateToggle',
@@ -118,7 +130,7 @@ local legacyChrome(theme) = {
   }),
 
   symbolbackspaceButton: {
-    size: { width: { percentage: 0.1 } },
+    size: { width: '1/10' },
     backgroundStyle: 'systemButtonBackgroundStyle',
     foregroundStyle: 'symbolbackspaceButtonForegroundStyle',
     action: 'backspace',
@@ -134,11 +146,11 @@ local legacyChrome(theme) = {
   }),
 };
 
-local keyboard(theme, orientation) =
-  local ButtonSize = keyboardLayout.getButtonSize(theme, orientation);
-  local side = if orientation == 'portrait' then '竖屏' else '横屏';
+local keyboard(theme, profile) =
+  local ButtonSize = keyboardLayout.getButtonSize();
   {
-    keyboardHeight: others[side]['键盘总高度'],
+    // 横屏符号页没有预编辑和工具栏，高度只用按键区，避免把中英文的总高度再加到符号页上。
+    keyboardHeight: if profile == '横屏' then others[profile]['keyboard高度'] else others[profile]['键盘总高度'],
 
     shiftButton: {
       size: std.get(ButtonSize, 'shift键size'),
@@ -210,64 +222,8 @@ local keyboard(theme, orientation) =
       foregroundStyle: 'enterButtonForegroundStyle0',
       action: 'enter',
       animation: ['ButtonScaleAnimation'],
-      states: [
-        {
-          when: { returnKeyType: [1, 4] },
-          backgroundStyle: 'enterButtonBlueBackgroundStyle',
-          foregroundStyle: 'enterButtonForegroundStyle14',
-        },
-        {
-          when: { returnKeyType: [6] },
-          backgroundStyle: 'enterButtonBlueBackgroundStyle',
-          foregroundStyle: 'enterButtonForegroundStyle6',
-        },
-        {
-          when: { returnKeyType: [7] },
-          backgroundStyle: 'enterButtonBlueBackgroundStyle',
-          foregroundStyle: 'enterButtonForegroundStyle7',
-        },
-        {
-          when: { returnKeyType: [9] },
-          foregroundStyle: 'enterButtonForegroundStyle9',
-        },
-      ],
+      states: utils.enterStates('system'),
     },
-    enterButtonForegroundStyle0: symbolText(theme, 'Return', 3),
-    enterButtonForegroundStyle6: utils.makeTextStyle(params={
-      text: 'Search',
-      normalColor: color[theme]['长按选中字体颜色'],
-      highlightColor: color[theme]['长按非选中字体颜色'],
-      fontSize: fontSize['按键前景文字大小'] - 3,
-      center: center['功能键前景文字偏移'],
-    }),
-    enterButtonForegroundStyle7: utils.makeTextStyle(params={
-      text: 'Send',
-      normalColor: color[theme]['长按选中字体颜色'],
-      highlightColor: color[theme]['长按非选中字体颜色'],
-      fontSize: fontSize['按键前景文字大小'] - 3,
-      center: center['功能键前景文字偏移'],
-    }),
-    enterButtonForegroundStyle14: utils.makeTextStyle(params={
-      text: 'Go',
-      normalColor: color[theme]['长按选中字体颜色'],
-      highlightColor: color[theme]['长按非选中字体颜色'],
-      fontSize: fontSize['按键前景文字大小'] - 3,
-      center: center['功能键前景文字偏移'],
-    }),
-    enterButtonForegroundStyle9: utils.makeTextStyle(params={
-      text: 'Done',
-      normalColor: color[theme]['按键前景颜色'],
-      highlightColor: color[theme]['按键前景颜色'],
-      fontSize: fontSize['按键前景文字大小'] - 3,
-      center: center['功能键前景文字偏移'],
-    }),
-    enterButtonBlueBackgroundStyle: utils.makeGeometryStyle(params={
-      buttonStyleType: 'geometry',
-      insets: { top: 5, left: 3, bottom: 5, right: 3 },
-      normalColor: color[theme]['enter键背景(蓝色)'],
-      highlightColor: color[theme]['功能键背景颜色-高亮'],
-      cornerRadius: 9,
-    }),
 
     alphabeticBackgroundStyle: utils.makeGeometryStyle(params={
       insets: { top: 5, left: 3, bottom: 5, right: 3 },
@@ -281,19 +237,18 @@ local keyboard(theme, orientation) =
       highlightColor: color[theme]['功能键背景颜色-高亮'],
       cornerRadius: 9,
     }),
+    alphabeticHintBackgroundStyle: utils.hintBackground(theme),
     ButtonScaleAnimation: animation['26键按键动画'],
-  } + symbolButtons(theme, ButtonSize) + legacyChrome(theme);
+  } + symbolButtons(theme, ButtonSize) + legacyChrome(theme) + utils.enterChrome(theme, 'system');
 
 {
-  new(theme, orientation='portrait'):
-    keyboard(theme, orientation) +
-    keyboardLayout.getPinyinLayout(theme, orientation) +
+  new(theme, profile):
+    keyboard(theme, profile) +
+    keyboardLayout.getPinyinLayout(theme, profile) +
     swipeStyles.makeSwipeStyles(theme, {
       swipe_up: swipe_up,
       swipe_down: swipe_down,
       type: 'pinyin',
-    }) +
-    collectionData.symbolicDataSource,
-  getKeyboard(theme): keyboard(theme, 'portrait'),
-  legacy(theme): legacyChrome(theme) + collectionData.symbolicDataSource,
+    }),
+  legacy(theme): legacyChrome(theme),
 }
