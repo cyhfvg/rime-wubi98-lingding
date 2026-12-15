@@ -340,7 +340,7 @@ local keyboard(theme, orientation) =
     shiftButton: createButton(
       params={
         key: 'shift',
-        action: { keyboardType: 'alphabetic' },
+        action: 'tab',
         size: std.get(ButtonSize, 'shift键size'),
         isLetter: false,
       },
@@ -348,7 +348,7 @@ local keyboard(theme, orientation) =
 
     shiftButtonForegroundStyle: utils.makeTextStyle(
       params={
-        text: 'EN',
+        text: 'TAB',
         normalColor: color[theme]['按键前景颜色'],
         highlightColor: color[theme]['按键前景颜色'],
         fontSize: fontSize['按键前景文字大小'],

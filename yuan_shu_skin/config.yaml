@@ -28,8 +28,8 @@ schemaVersion: 2
 symbolic:
   pad:
     floating: "symbolic_portrait"
-    landscape: "numeric_9_landscape"
+    landscape: "symbolic_landscape"
     portrait: "symbolic_portrait"
   phone:
-    landscape: "numeric_9_landscape"
+    landscape: "symbolic_landscape"
     portrait: "symbolic_portrait"

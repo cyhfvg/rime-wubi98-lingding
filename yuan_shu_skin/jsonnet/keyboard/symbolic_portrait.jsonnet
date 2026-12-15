@@ -1,5 +1,6 @@
-// 符号-竖屏
+// 符号页。行列和键宽与中文 26 键相同，字符见 swipeData-symbol.libsonnet。
 //
+
 local animation = import '../lib/animation.libsonnet';
 local center = import '../lib/center.libsonnet';
 local collectionData = import '../lib/collectionData.libsonnet';
@@ -7,296 +8,144 @@ local color = import '../lib/color.libsonnet';
 local fontSize = import '../lib/fontSize.libsonnet';
 local keyboardLayout = import '../lib/keyboardLayout.libsonnet';
 local others = import '../lib/others.libsonnet';
+local specs = import '../lib/swipeData-symbol.libsonnet';
 local utils = import '../lib/utils.libsonnet';
 
-local createButton(params={}) =
-  local isNumber = std.get(params, 'isNumber', false);
-  local isLetter = std.get(params, 'isLetter', false);
-  local isSymbolic = std.get(params, 'isSymbolic', false);
+local swipeStyles = import '../lib/swipeStyles2.libsonnet';
 
-  std.prune({
-    size: std.get(params, 'size'),
-    bounds: std.get(params, 'bounds'),
-
-    backgroundStyle:
-      if isLetter then
-        'alphabeticBackgroundStyle'
-      else if isNumber then
-        'numericBackgroundStyle'
-      else if isSymbolic then
-        'symbolicBackgroundStyle'
-      else
-        std.get(params, 'backgroundStyle', 'systemButtonBackgroundStyle'),
-
-    foregroundStyle: std.get(params, 'foregroundStyle', params.key + 'ButtonForegroundStyle'),
-
-    action: std.get(params, 'action', { character: params.key }),
-    repeatAction: std.get(params, 'repeatAction'),
-
-    // 动画
-    animation: [
-      'ButtonScaleAnimation',
-    ],
-  });
-
-// 默认英符, symbolLang 为真时切中符. 字形不变的键也走 symbol, 不再经 RIME.
-local symbolSpecs = [
-  { id: 'one', zh: '1', en: '1', isNumber: true },
-  { id: 'two', zh: '2', en: '2', isNumber: true },
-  { id: 'three', zh: '3', en: '3', isNumber: true },
-  { id: 'four', zh: '4', en: '4', isNumber: true },
-  { id: 'five', zh: '5', en: '5', isNumber: true },
-  { id: 'six', zh: '6', en: '6', isNumber: true },
-  { id: 'seven', zh: '7', en: '7', isNumber: true },
-  { id: 'eight', zh: '8', en: '8', isNumber: true },
-  { id: 'nine', zh: '9', en: '9', isNumber: true },
-  { id: 'zero', zh: '0', en: '0', isNumber: true },
-  { id: 'exclamation', zh: '！', en: '!' },
-  { id: 'at_sign', zh: '@', en: '@' },
-  { id: 'pound_sign', zh: '#', en: '#' },
-  { id: 'dollar_sign', zh: '￥', en: '$' },
-  { id: 'percent_sign', zh: '%', en: '%' },
-  { id: 'caret', zh: '……', en: '^', zhLabel: '…' },
-  { id: 'ampersand', zh: '&', en: '&' },
-  { id: 'star', zh: '*', en: '*' },
-  { id: 'left_parentheses', zh: '（', en: '(' },
-  { id: 'right_parentheses', zh: '）', en: ')' },
-  { id: 'left_brackets', zh: '【', en: '[' },
-  { id: 'right_brackets', zh: '】', en: ']' },
-  { id: 'left_braces', zh: '『', en: '{' },
-  { id: 'right_braces', zh: '』', en: '}' },
-  { id: 'backslash', zh: '、', en: '\\' },
-  { id: 'vertical_bar', zh: '｜', en: '|' },
-  { id: 'colon', zh: '：', en: ':' },
-  { id: 'semicolon', zh: '；', en: ';' },
-  { id: 'single_quote', zh: '’', en: "'" },
-  { id: 'double_quote', zh: '”', en: '"' },
-  { id: 'less_than_sign', zh: '《', en: '<' },
-  { id: 'greater_than_sign', zh: '》', en: '>' },
-  { id: 'comma', zh: '，', en: ',' },
-  { id: 'period', zh: '。', en: '.' },
-  { id: 'question_mark', zh: '？', en: '?' },
-  { id: 'forward_slash', zh: '/', en: '/' },
-  { id: 'hyphen', zh: '—', en: '-' },
-  { id: 'underscore', zh: '——', en: '_' },
-  { id: 'plus', zh: '+', en: '+' },
-  { id: 'equals_sign', zh: '=', en: '=' },
-];
-
-local symbolText(theme, text) = utils.makeTextStyle(params={
-  text: text,
-  normalColor: color[theme]['按键前景颜色'],
-  highlightColor: color[theme]['按键前景颜色'],
-  fontSize: fontSize['按键前景文字大小'] - 3,
-});
-
-local symbolCells(theme, buttonSize) =
+local swipeMap(dir) =
   std.foldl(
-    function(acc, spec)
-      local isNumber = std.get(spec, 'isNumber', false);
-      local changed = spec.zh != spec.en;
-      local enLabel = std.get(spec, 'enLabel', spec.en);
-      local zhLabel = std.get(spec, 'zhLabel', spec.zh);
-      acc + {
-        [spec.id + '_Button']: createButton(params={
-          key: spec.en,
-          size: std.get(buttonSize, '普通键size'),
-          isNumber: isNumber,
-          isSymbolic: !isNumber,
-          foregroundStyle: spec.id + '_ButtonForegroundStyle',
-          action: { symbol: spec.en },
-        }) + (
-          if changed then {
-            states: [
-              {
-                when: { skinState: 'symbolLang' },
-                action: { symbol: spec.zh },
-                foregroundStyle: spec.id + '_ButtonCnForegroundStyle',
-              },
-            ],
-          } else {}
-        ),
-        [spec.id + '_ButtonForegroundStyle']: symbolText(theme, enLabel),
-        [if changed then spec.id + '_ButtonCnForegroundStyle']: symbolText(theme, zhLabel),
-      },
-    symbolSpecs,
-    {}
+    function(acc, id)
+      local spec = specs[id];
+      if std.objectHas(spec, dir) then
+        acc + {
+          [id]: std.prune({
+            action: { symbol: spec[dir].symbol },
+            label: { text: spec[dir].text },
+            fontSize: std.get(spec[dir], 'fontSize'),
+          }),
+        }
+      else acc,
+    std.objectFields(specs),
+    {},
   );
 
-local fnText(theme, text, delta) = utils.makeTextStyle(params={
+local swipe_up = swipeMap('up');
+local swipe_down = swipeMap('down');
+
+local symbolText(theme, text, delta) = utils.makeTextStyle(params={
   text: text,
   normalColor: color[theme]['按键前景颜色'],
   highlightColor: color[theme]['按键前景颜色'],
   fontSize: fontSize['按键前景文字大小'] - delta,
+  center: center['功能键前景文字偏移'],
 });
 
-local keyboard(theme) =
-  local ButtonSize = keyboardLayout.getSymbolicButtonSize(theme);
+local symbolButtons(theme, buttonSize) =
+  std.foldl(
+    function(acc, id)
+      local spec = specs[id];
+      acc + {
+        [id + 'Button']: std.prune({
+          size: std.get(buttonSize, '普通键size'),
+          bounds: if id == 't' || id == 'y' then std.get(buttonSize, id + '键bounds') else null,
+          backgroundStyle: 'alphabeticBackgroundStyle',
+          foregroundStyle: std.prune([
+            id + 'ButtonForegroundStyle',
+            if std.objectHas(swipe_up, id) then id + 'ButtonUpForegroundStyle' else null,
+            if std.objectHas(swipe_down, id) then id + 'ButtonDownForegroundStyle' else null,
+          ]),
+          action: { symbol: spec.symbol },
+          swipeUpAction: if std.objectHas(swipe_up, id) then swipe_up[id].action else null,
+          swipeDownAction: if std.objectHas(swipe_down, id) then swipe_down[id].action else null,
+          animation: ['ButtonScaleAnimation'],
+        }),
+        [id + 'ButtonForegroundStyle']: utils.makeTextStyle(params={
+          text: spec.text,
+          normalColor: color[theme]['按键前景颜色'],
+          highlightColor: color[theme]['按键前景颜色'],
+          fontSize: fontSize['按键前景文字大小'],
+          center: center['26键中文前景偏移'],
+        }),
+      },
+    std.objectFields(specs),
+    {},
+  );
+
+// 数字横屏右侧仍引用这三枚键，和符号页自己的格子分开，避免互相改尺寸。
+local legacyChrome(theme) = {
+  symbol_return_Button: {
+    size: { width: { percentage: 0.2 } },
+    backgroundStyle: 'systemButtonBackgroundStyle',
+    foregroundStyle: 'symbolreturnButtonForegroundStyle',
+    action: 'returnLastKeyboard',
+    animation: ['ButtonScaleAnimation'],
+  },
+  // 不设 center，和原先数字横屏底栏的 Back 对齐。
+  symbolreturnButtonForegroundStyle: utils.makeTextStyle(params={
+    text: 'Back',
+    normalColor: color[theme]['按键前景颜色'],
+    highlightColor: color[theme]['按键前景颜色'],
+    fontSize: fontSize['按键前景文字大小'] - 3,
+  }),
+
+  lock_Button: {
+    size: { width: { percentage: 0.1 } },
+    backgroundStyle: 'systemButtonBackgroundStyle',
+    foregroundStyle: 'unlock_ButtonForegroundStyle',
+    action: 'symbolicKeyboardLockStateToggle',
+    animation: ['ButtonScaleAnimation'],
+    states: [
+      {
+        when: { symbolicKeyboardLocked: true },
+        foregroundStyle: 'lock_ButtonForegroundStyle',
+      },
+    ],
+  },
+  lock_ButtonForegroundStyle: utils.makeSystemImageStyle(params={
+    systemImageName: 'lock',
+    normalColor: color[theme]['按键前景颜色'],
+    highlightColor: color[theme]['按键前景颜色'],
+    fontSize: fontSize['按键前景sf符号大小'],
+    center: { y: 0.53 },
+  }),
+  unlock_ButtonForegroundStyle: utils.makeSystemImageStyle(params={
+    systemImageName: 'lock.open',
+    normalColor: color[theme]['按键前景颜色'],
+    highlightColor: color[theme]['按键前景颜色'],
+    fontSize: fontSize['按键前景sf符号大小'],
+    center: { y: 0.53 },
+  }),
+
+  symbolbackspaceButton: {
+    size: { width: { percentage: 0.1 } },
+    backgroundStyle: 'systemButtonBackgroundStyle',
+    foregroundStyle: 'symbolbackspaceButtonForegroundStyle',
+    action: 'backspace',
+    repeatAction: 'backspace',
+    animation: ['ButtonScaleAnimation'],
+  },
+  symbolbackspaceButtonForegroundStyle: utils.makeSystemImageStyle(params={
+    systemImageName: 'delete.left',
+    normalColor: color[theme]['按键前景颜色'],
+    highlightColor: color[theme]['按键前景颜色'],
+    fontSize: fontSize['数字键盘数字前景字体大小'] - 3,
+    center: { y: 0.53 },
+  }),
+};
+
+local keyboard(theme, orientation) =
+  local ButtonSize = keyboardLayout.getButtonSize(theme, orientation);
+  local side = if orientation == 'portrait' then '竖屏' else '横屏';
   {
-    keyboardHeight: others['竖屏']['键盘总高度'],
-    keyboardLayout:
-      [
-        {
-          HStack: {
-            subviews: [
-              { Cell: 'one_Button' },
-              { Cell: 'two_Button' },
-              { Cell: 'three_Button' },
-              { Cell: 'four_Button' },
-              { Cell: 'five_Button' },
-              { Cell: 'six_Button' },
-              { Cell: 'seven_Button' },
-              { Cell: 'eight_Button' },
-              { Cell: 'nine_Button' },
-              { Cell: 'zero_Button' },
-            ],
-          },
-        },
-        {
-          HStack: {
-            subviews: [
-              { Cell: 'exclamation_Button' },
-              { Cell: 'at_sign_Button' },
-              { Cell: 'pound_sign_Button' },
-              { Cell: 'dollar_sign_Button' },
-              { Cell: 'percent_sign_Button' },
-              { Cell: 'caret_Button' },
-              { Cell: 'ampersand_Button' },
-              { Cell: 'star_Button' },
-              { Cell: 'left_parentheses_Button' },
-              { Cell: 'right_parentheses_Button' },
-            ],
-          },
-        },
-        {
-          HStack: {
-            subviews: [
-              { Cell: 'left_brackets_Button' },
-              { Cell: 'right_brackets_Button' },
-              { Cell: 'left_braces_Button' },
-              { Cell: 'right_braces_Button' },
-              { Cell: 'backslash_Button' },
-              { Cell: 'vertical_bar_Button' },
-              { Cell: 'colon_Button' },
-              { Cell: 'semicolon_Button' },
-              { Cell: 'single_quote_Button' },
-              { Cell: 'double_quote_Button' },
-            ],
-          },
-        },
-        {
-          HStack: {
-            subviews: [
-              { Cell: 'shift_Button' },
-              { Cell: 'lock_Button' },
-              { Cell: 'less_than_sign_Button' },
-              { Cell: 'greater_than_sign_Button' },
-              { Cell: 'comma_Button' },
-              { Cell: 'period_Button' },
-              { Cell: 'question_mark_Button' },
-              { Cell: 'forward_slash_Button' },
-              { Cell: 'symbolbackspaceButton' },
-            ],
-          },
-        },
-        {
-          HStack: {
-            subviews: [
-              { Cell: 'symbol_return_Button' },
-              { Cell: 'hyphen_Button' },
-              { Cell: 'underscore_Button' },
-              { Cell: 'plus_Button' },
-              { Cell: 'equals_sign_Button' },
-              { Cell: 'spaceButton' },
-              { Cell: 'enterButton' },
-            ],
-          },
-        },
-      ],
-    keyboardStyle: {
-      insets: {
-        top: 3,
-        bottom: 3,
-        left: 4,
-        right: 4,
-      },
-      backgroundStyle: 'keyboardBackgroundStyle',
-    },
-    keyboardBackgroundStyle: {
-      buttonStyleType: 'geometry',
-      normalColor: color[theme]['键盘背景颜色'],
-    },
+    keyboardHeight: others[side]['键盘总高度'],
 
-    alphabeticBackgroundStyle: utils.makeGeometryStyle(
-      params={
-        insets: { top: 5, left: 3, bottom: 5, right: 3 },
-        normalColor: color[theme]['字母键背景颜色-普通'],
-        highlightColor: color[theme]['字母键背景颜色-高亮'],
-        cornerRadius: 7,
-        normalLowerEdgeColor: color[theme]['底边缘颜色-普通'],
-        highlightLowerEdgeColor: color[theme]['底边缘颜色-高亮'],
-      }
-    ),
-    numericBackgroundStyle: utils.makeGeometryStyle(
-      params={
-        insets: { top: 4, left: 3, bottom: 4, right: 3 },
-        normalColor: color[theme]['字母键背景颜色-普通'],
-        highlightColor: color[theme]['字母键背景颜色-高亮'],
-        cornerRadius: 7,
-        normalLowerEdgeColor: color[theme]['底边缘颜色-普通'],
-        highlightLowerEdgeColor: color[theme]['底边缘颜色-高亮'],
-      }
-    ),
-    symbolicBackgroundStyle: utils.makeGeometryStyle(
-      params={
-        insets: { top: 5, left: 3, bottom: 5, right: 3 },
-        normalColor: color[theme]['字母键背景颜色-普通'],
-        highlightColor: color[theme]['字母键背景颜色-高亮'],
-        cornerRadius: 7,
-        normalLowerEdgeColor: color[theme]['底边缘颜色-普通'],
-        highlightLowerEdgeColor: color[theme]['底边缘颜色-高亮'],
-      }
-    ),
-    systemButtonBackgroundStyle: utils.makeGeometryStyle(
-      params={
-        insets: { top: 4, left: 3, bottom: 4, right: 3 },
-        normalColor: color[theme]['功能键背景颜色-普通'],
-        highlightColor: color[theme]['功能键背景颜色-高亮'],
-        cornerRadius: 7,
-        normalLowerEdgeColor: color[theme]['底边缘颜色-普通'],
-        highlightLowerEdgeColor: color[theme]['底边缘颜色-高亮'],
-      }
-    ),
-
-    shift_Button: createButton(
-      params={
-        key: 'shift',
-        action: { toggleSkinState: 'symbolLang' },
-        size: std.get(ButtonSize, 'shift键size'),
-        isLetter: false,
-      },
-    ) + {
-      states: [
-        {
-          when: { skinState: 'symbolLang' },
-          foregroundStyle: 'shiftButtonCnForegroundStyle',
-        },
-      ],
-    },
-    shiftButtonForegroundStyle: fnText(theme, 'EnCh', 5),
-    shiftButtonCnForegroundStyle: fnText(theme, 'CnCh', 5),
-
-    lock_Button: createButton(
-      params={
-        key: 'lock',
-        size: std.get(ButtonSize, 'lock键size'),
-        foregroundStyle: 'unlock_ButtonForegroundStyle',
-        action: 'symbolicKeyboardLockStateToggle',
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: false,
-      }
-    ) + {
+    shiftButton: {
+      size: std.get(ButtonSize, 'shift键size'),
+      backgroundStyle: 'systemButtonBackgroundStyle',
+      foregroundStyle: 'unlock_ButtonForegroundStyle',
+      action: 'symbolicKeyboardLockStateToggle',
+      animation: ['ButtonScaleAnimation'],
       states: [
         {
           when: { symbolicKeyboardLocked: true },
@@ -304,79 +153,49 @@ local keyboard(theme) =
         },
       ],
     },
-    lock_ButtonForegroundStyle: utils.makeSystemImageStyle(
-      params={
-        systemImageName: 'lock',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景sf符号大小'],
-        center: { y: 0.53 },
-      }
-    ),
-    unlock_ButtonForegroundStyle: utils.makeSystemImageStyle(
-      params={
-        systemImageName: 'lock.open',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景sf符号大小'],
-        center: { y: 0.53 },
-      }
-    ),
 
-    symbolbackspaceButton: createButton(
-      params={
-        key: 'symbolbackspace',
-        size: std.get(ButtonSize, 'backspace键size'),
-        action: 'backspace',
-        repeatAction: 'backspace',
-        isNumber: false,
-        isLetter: false,
-      }
-    ),
-    symbolbackspaceButtonForegroundStyle: utils.makeSystemImageStyle(
-      params={
-        systemImageName: 'delete.left',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['数字键盘数字前景字体大小'] - 3,
-        center: { y: 0.53 },
-      }
-    ),
+    backspaceButton: {
+      size: ButtonSize['backspace键size'],
+      backgroundStyle: 'systemButtonBackgroundStyle',
+      foregroundStyle: 'backspaceButtonForegroundStyle',
+      action: 'backspace',
+      repeatAction: 'backspace',
+      animation: ['ButtonScaleAnimation'],
+    },
+    backspaceButtonForegroundStyle: utils.makeSystemImageStyle(params={
+      systemImageName: 'delete.left',
+      normalColor: color[theme]['按键前景颜色'],
+      highlightColor: color[theme]['按键前景颜色'],
+      fontSize: fontSize['按键前景文字大小'],
+      targetScale: 0.7,
+    }),
 
+    '123Button': {
+      size: ButtonSize['123键size'],
+      backgroundStyle: 'systemButtonBackgroundStyle',
+      foregroundStyle: '123ButtonForegroundStyle',
+      action: 'returnLastKeyboard',
+      animation: ['ButtonScaleAnimation'],
+    },
+    '123ButtonForegroundStyle': symbolText(theme, 'Back', 3),
 
-    symbol_return_Button: createButton(
-      params={
-        key: 'symbolreturn',
-        size: std.get(ButtonSize, '返回键size'),
-        action: 'returnLastKeyboard',
-        isNumber: false,
-      }
-    ),
-    symbolreturnButtonForegroundStyle: fnText(theme, 'Back', 3),
-
-    spaceButton: createButton(
-      params={
-        key: 'space',
-        size: std.get(ButtonSize, 'space键size'),
-        backgroundStyle: 'alphabeticBackgroundStyle',
-        foregroundStyle: [
-          'spaceButtonForegroundStyle',
-          'spaceButtonForegroundStyle2',
-        ],
-        action: 'space',
-        isLetter: false,
-        isSymbolic: true,
-      }
-    ),
-    spaceButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: 'space',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-        center: center['功能键前景文字偏移'],
-      }
-    ),
+    spaceButton: {
+      size: ButtonSize['space键size'],
+      backgroundStyle: 'alphabeticBackgroundStyle',
+      foregroundStyle: [
+        'spaceButtonForegroundStyle',
+        'spaceButtonForegroundStyle2',
+      ],
+      action: 'space',
+      animation: ['ButtonScaleAnimation'],
+    },
+    spaceButtonForegroundStyle: utils.makeTextStyle(params={
+      text: 'space',
+      normalColor: color[theme]['按键前景颜色'],
+      highlightColor: color[theme]['按键前景颜色'],
+      fontSize: fontSize['按键前景文字大小'] - 3,
+      center: center['功能键前景文字偏移'],
+    }),
     spaceButtonForegroundStyle2: utils.makeTextStyle({
       text: 'char',
       fontSize: 8,
@@ -385,16 +204,12 @@ local keyboard(theme) =
       highlightColor: color[theme]['划动字符颜色'],
     }),
 
-    enterButton: createButton(
-      params={
-        key: 'enter',
-        size: std.get(ButtonSize, 'enter键size'),
-        action: 'enter',
-        isLetter: false,
-      }
-    ) + {
+    enterButton: {
+      size: ButtonSize['enter键size'],
       backgroundStyle: 'systemButtonBackgroundStyle',
       foregroundStyle: 'enterButtonForegroundStyle0',
+      action: 'enter',
+      animation: ['ButtonScaleAnimation'],
       states: [
         {
           when: { returnKeyType: [1, 4] },
@@ -418,68 +233,74 @@ local keyboard(theme) =
         },
       ],
     },
+    enterButtonForegroundStyle0: symbolText(theme, 'Return', 3),
+    enterButtonForegroundStyle6: utils.makeTextStyle(params={
+      text: 'Search',
+      normalColor: color[theme]['长按选中字体颜色'],
+      highlightColor: color[theme]['长按非选中字体颜色'],
+      fontSize: fontSize['按键前景文字大小'] - 3,
+      center: center['功能键前景文字偏移'],
+    }),
+    enterButtonForegroundStyle7: utils.makeTextStyle(params={
+      text: 'Send',
+      normalColor: color[theme]['长按选中字体颜色'],
+      highlightColor: color[theme]['长按非选中字体颜色'],
+      fontSize: fontSize['按键前景文字大小'] - 3,
+      center: center['功能键前景文字偏移'],
+    }),
+    enterButtonForegroundStyle14: utils.makeTextStyle(params={
+      text: 'Go',
+      normalColor: color[theme]['长按选中字体颜色'],
+      highlightColor: color[theme]['长按非选中字体颜色'],
+      fontSize: fontSize['按键前景文字大小'] - 3,
+      center: center['功能键前景文字偏移'],
+    }),
+    enterButtonForegroundStyle9: utils.makeTextStyle(params={
+      text: 'Done',
+      normalColor: color[theme]['长按选中字体颜色'],
+      highlightColor: color[theme]['长按非选中字体颜色'],
+      fontSize: fontSize['按键前景文字大小'] - 3,
+      center: center['功能键前景文字偏移'],
+    }),
+    enterButtonBlueBackgroundStyle: utils.makeGeometryStyle(params={
+      buttonStyleType: 'geometry',
+      insets: { top: 5, left: 3, bottom: 5, right: 3 },
+      normalColor: color[theme]['enter键背景(蓝色)'],
+      highlightColor: color[theme]['功能键背景颜色-高亮'],
+      cornerRadius: 7,
+      normalLowerEdgeColor: color[theme]['底边缘颜色-普通'],
+      highlightLowerEdgeColor: color[theme]['底边缘颜色-高亮'],
+    }),
 
-    enterButtonForegroundStyle0: utils.makeTextStyle(
-      params={
-        text: 'Return',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-        center: center['功能键前景文字偏移'],
-      }
-    ),
-    enterButtonForegroundStyle6: utils.makeTextStyle(
-      params={
-        text: 'Search',
-        normalColor: color[theme]['长按选中字体颜色'],
-        highlightColor: color[theme]['长按非选中字体颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-        center: center['功能键前景文字偏移'],
-      }
-    ),
-    enterButtonForegroundStyle7: utils.makeTextStyle(
-      params={
-        text: 'Send',
-        normalColor: color[theme]['长按选中字体颜色'],
-        highlightColor: color[theme]['长按非选中字体颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-        center: center['功能键前景文字偏移'],
-      }
-    ),
-    enterButtonForegroundStyle14: utils.makeTextStyle(
-      params={
-        text: 'Go',
-        normalColor: color[theme]['长按选中字体颜色'],
-        highlightColor: color[theme]['长按非选中字体颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-        center: center['功能键前景文字偏移'],
-      }
-    ),
-    enterButtonForegroundStyle9: utils.makeTextStyle(
-      params={
-        text: 'Done',
-        normalColor: color[theme]['长按选中字体颜色'],
-        highlightColor: color[theme]['长按非选中字体颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-        center: center['功能键前景文字偏移'],
-      }
-    ),
-    enterButtonBlueBackgroundStyle: utils.makeGeometryStyle(
-      params={
-        buttonStyleType: 'geometry',
-        insets: { top: 5, left: 3, bottom: 5, right: 3 },
-        normalColor: color[theme]['enter键背景(蓝色)'],
-        highlightColor: color[theme]['功能键背景颜色-高亮'],
-        cornerRadius: 7,
-        normalLowerEdgeColor: color[theme]['底边缘颜色-普通'],
-        highlightLowerEdgeColor: color[theme]['底边缘颜色-高亮'],
-      }
-    ),
-
+    alphabeticBackgroundStyle: utils.makeGeometryStyle(params={
+      insets: { top: 5, left: 3, bottom: 5, right: 3 },
+      normalColor: color[theme]['字母键背景颜色-普通'],
+      highlightColor: color[theme]['字母键背景颜色-高亮'],
+      cornerRadius: 7,
+      normalLowerEdgeColor: color[theme]['底边缘颜色-普通'],
+      highlightLowerEdgeColor: color[theme]['底边缘颜色-高亮'],
+    }),
+    systemButtonBackgroundStyle: utils.makeGeometryStyle(params={
+      insets: { top: 4, left: 3, bottom: 4, right: 3 },
+      normalColor: color[theme]['功能键背景颜色-普通'],
+      highlightColor: color[theme]['功能键背景颜色-高亮'],
+      cornerRadius: 7,
+      normalLowerEdgeColor: color[theme]['底边缘颜色-普通'],
+      highlightLowerEdgeColor: color[theme]['底边缘颜色-高亮'],
+    }),
     ButtonScaleAnimation: animation['26键按键动画'],
-  } + symbolCells(theme, ButtonSize);
+  } + symbolButtons(theme, ButtonSize) + legacyChrome(theme);
 
 {
-  new(theme): keyboard(theme) + collectionData.symbolicDataSource,
-  getKeyboard(theme): keyboard(theme),
+  new(theme, orientation='portrait'):
+    keyboard(theme, orientation) +
+    keyboardLayout.getPinyinLayout(theme, orientation) +
+    swipeStyles.makeSwipeStyles(theme, {
+      swipe_up: swipe_up,
+      swipe_down: swipe_down,
+      type: 'pinyin',
+    }) +
+    collectionData.symbolicDataSource,
+  getKeyboard(theme): keyboard(theme, 'portrait'),
+  legacy(theme): legacyChrome(theme) + collectionData.symbolicDataSource,
 }

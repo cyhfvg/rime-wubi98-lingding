@@ -556,7 +556,7 @@ local keyboard(theme, orientation) =
     ),
     // 英文布局角标. 此页本身就是英文键盘, 不跟 ascii_mode 走.
     spaceAsciiBadgeForegroundStyle: utils.makeTextStyle({
-      text: '英',
+        text: 'EN',
       fontSize: 8,
       center: { x: 0.83, y: 0.8 },
       normalColor: color[theme]['划动字符颜色'],
@@ -650,7 +650,7 @@ local keyboard(theme, orientation) =
 
     enterButtonForegroundStyle0: utils.makeTextStyle(
       params={
-        text: '回车',
+        text: 'Return',
         normalColor: color[theme]['按键前景颜色'],
         highlightColor: color[theme]['按键前景颜色'],
         fontSize: fontSize['按键前景文字大小'] - 3,

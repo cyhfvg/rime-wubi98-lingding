@@ -40,11 +40,11 @@ local config = {
   symbolic: {
     phone: {
       portrait: 'symbolic_portrait',
-      landscape: 'numeric_9_landscape',
+      landscape: 'symbolic_landscape',
     },
     pad: {
       portrait: 'symbolic_portrait',
-      landscape: 'numeric_9_landscape',
+      landscape: 'symbolic_landscape',
       floating: 'symbolic_portrait',
     },
   },
@@ -75,8 +75,10 @@ local lightNumericLandscape = numericLandscape.new('light');
 local darkNumericLandscape = numericLandscape.new('dark');
 
 // 符号
-local lightSymbolicPortrait = symbolic.new('light');
-local darkSymbolicPortrait = symbolic.new('dark');
+local lightSymbolicPortrait = symbolic.new('light', 'portrait');
+local darkSymbolicPortrait = symbolic.new('dark', 'portrait');
+local lightSymbolicLandscape = symbolic.new('light', 'landscape');
+local darkSymbolicLandscape = symbolic.new('dark', 'landscape');
 
 {
   'config.yaml': std.manifestYamlDoc(config, indent_array_in_object=true, quote_keys=false),
@@ -101,5 +103,7 @@ local darkSymbolicPortrait = symbolic.new('dark');
   // 符号
   'light/symbolic_portrait.yaml': std.toString(lightSymbolicPortrait),
   'dark/symbolic_portrait.yaml': std.toString(darkSymbolicPortrait),
+  'light/symbolic_landscape.yaml': std.toString(lightSymbolicLandscape),
+  'dark/symbolic_landscape.yaml': std.toString(darkSymbolicLandscape),
 
 }

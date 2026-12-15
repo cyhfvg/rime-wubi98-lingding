@@ -288,7 +288,7 @@ local keyboard(theme) =
 {
   new(theme):
     numeric_9_portrit.keyboard(theme) +
-    symbolic_portrait.new(theme) +
+    symbolic_portrait.legacy(theme) +
     keyboard(theme) +
     swipeStyles.makeSwipeStyles(theme, {
       swipe_up: swipe_up,
