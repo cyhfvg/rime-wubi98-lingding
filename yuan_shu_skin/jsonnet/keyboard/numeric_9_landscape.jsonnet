@@ -1,11 +1,9 @@
 // 数字九键-横屏
-// 尝试直接引用九键竖屏配置，再用横屏的进行patch
+// 左半沿用竖屏数字键盘, 右半是常用字符和光标.
 
 local numeric_9_portrit = import 'numeric_9_portrait.jsonnet';
 local symbolic_portrait = import 'symbolic_portrait.jsonnet';
 
-local animation = import '../lib/animation.libsonnet';
-local collectionData = import '../lib/collectionData.libsonnet';
 local color = import '../lib/color.libsonnet';
 local fontSize = import '../lib/fontSize.libsonnet';
 local _hintSymbolsData = import '../lib/hintSymbolsData.libsonnet';
@@ -17,24 +15,20 @@ local utils = import '../lib/utils.libsonnet';
 local hintSymbolsStyles = import '../lib/hintSymbolsStyles.libsonnet';
 local swipeStyles = import '../lib/swipeStyles2.libsonnet';
 
-// 上下和下划的数据
 local swipe_up = std.get(swipeData, 'number_swipe_up', {});
 local swipe_down = std.get(swipeData, 'number_swipe_down', {});
 local hintSymbolsData = std.get(_hintSymbolsData, 'number', {});
 
-// 暂时这里应该是没什么用了，该键盘直接引用了竖屏的数字键盘和竖屏的符号键盘
 local createButton(params={}) =
   local isNumber = std.get(params, 'isNumber', true);
   std.prune({
     size: std.get(params, 'size'),
     bounds: std.get(params, 'bounds'),
-    // params中没有isNumber: falsa和背景时，就是数字键背景，非数字键时，设置了背景就用设置的，没设置就默认 key+ButtonBackgroundStyle
     backgroundStyle: if isNumber then 'numberButtonBackgroundStyle' else std.get(params, 'backgroundStyle', 'systemButtonBackgroundStyle'),
-    // 和背景是差不多的逻辑
     foregroundStyle:
       if isNumber then
         std.prune([
-          if isNumber then 'number' + params.key + 'ButtonForegroundStyle' else params.key + 'ButtonForegroundStyle',
+          'number' + params.key + 'ButtonForegroundStyle',
           if std.objectHas(swipe_up, params.key) then 'number' + params.key + 'ButtonUpForegroundStyle' else null,
           if std.objectHas(swipe_down, params.key) then 'number' + params.key + 'ButtonDownForegroundStyle' else null,
         ])
@@ -46,14 +40,87 @@ local createButton(params={}) =
 
     [if std.objectHas(swipe_up, params.key) then 'swipeUpAction']: swipe_up[params.key].action,
     [if std.objectHas(swipe_down, params.key) then 'swipeDownAction']: swipe_down[params.key].action,
-    // [if isNumber then 'hintSymbolsStyle']: 'number' + params.key + 'ButtonHintSymbolsStyle',
     [if std.objectHas(hintSymbolsData, 'number' + params.key) then 'hintSymbolsStyle']: params.key + 'ButtonHintSymbolsStyle',
 
-    // 动画
     animation: [
       'ButtonScaleAnimation',
     ],
   });
+
+local landText(theme, text, delta) = utils.makeTextStyle(params={
+  text: text,
+  normalColor: color[theme]['按键前景颜色'],
+  highlightColor: color[theme]['按键前景颜色'],
+  fontSize: fontSize['按键前景文字大小'] - delta,
+});
+
+// zhLabel/enLabel 只影响键面. 提交仍用 zh/en.
+local landSpecs = [
+  { id: 'landSymComma', zh: '，', en: ',' },
+  { id: 'landSymPeriod', zh: '。', en: '.' },
+  { id: 'landSymQuestion', zh: '？', en: '?' },
+  { id: 'landSymExclaim', zh: '！', en: '!' },
+  { id: 'landSymDun', zh: '、', en: '\\' },
+  { id: 'landSymColon', zh: '：', en: ':' },
+  { id: 'landSymSemicolon', zh: '；', en: ';' },
+  { id: 'landSymOpenQuote', zh: '“', en: '"' },
+  { id: 'landSymCloseQuote', zh: '”', en: "'" },
+  { id: 'landSymEllipsis', zh: '……', en: '^', zhLabel: '…', enLabel: '^' },
+  { id: 'landSymLParen', zh: '（', en: '(' },
+  { id: 'landSymRParen', zh: '）', en: ')' },
+  { id: 'landSymLBook', zh: '《', en: '<' },
+  { id: 'landSymRBook', zh: '》', en: '>' },
+  { id: 'landSymYuan', zh: '￥', en: '$' },
+  { id: 'landSymAt', zh: '@', en: '@' },
+  { id: 'landSymHash', zh: '#', en: '#' },
+  { id: 'landSymPercent', zh: '%', en: '%' },
+  { id: 'landSymStar', zh: '*', en: '*' },
+  { id: 'landSymSlash', zh: '/', en: '/' },
+];
+
+local landSymbolCells(theme) =
+  std.foldl(
+    function(acc, spec)
+      local zhLabel = std.get(spec, 'zhLabel', spec.zh);
+      local enLabel = std.get(spec, 'enLabel', spec.en);
+      local changed = spec.zh != spec.en;
+      acc + {
+        [spec.id + 'Button']: createButton(params={
+          key: spec.id,
+          isNumber: false,
+          backgroundStyle: 'symbolicBackgroundStyle',
+          foregroundStyle: spec.id + 'ForegroundStyle',
+          action: { symbol: spec.zh },
+          size: { width: { percentage: 0.2 } },
+        }) + (
+          if changed then {
+            states: [
+              {
+                when: { skinState: 'symbolLang' },
+                action: { symbol: spec.en },
+                foregroundStyle: spec.id + 'EnForegroundStyle',
+              },
+            ],
+          } else {}
+        ),
+        [spec.id + 'ForegroundStyle']: landText(theme, zhLabel, 3),
+        [if changed then spec.id + 'EnForegroundStyle']: landText(theme, enLabel, 3),
+      },
+    landSpecs,
+    {}
+  );
+
+local fnButton(theme, id, action, text) = {
+  [id]: createButton(params={
+    key: id,
+    isNumber: false,
+    backgroundStyle: 'systemButtonBackgroundStyle',
+    foregroundStyle: id + 'ForegroundStyle',
+    action: action,
+    size: { width: { percentage: 1 / 7 } },
+  }),
+  [id + 'ForegroundStyle']: landText(theme, text, 5),
+};
 
 local keyboard(theme) =
   {
@@ -133,22 +200,66 @@ local keyboard(theme) =
           style: 'columnStyle3',
           subviews: [
             {
-              HStack: {
-                style: 'HStackStyle1',
+              VStack: {
+                style: 'landSymbolGridStyle',
                 subviews: [
-                  { Cell: 'categoryCollection' },
-                  { Cell: 'descriptionCollection' },
+                  {
+                    HStack: {
+                      subviews: [
+                        { Cell: 'landSymCommaButton' },
+                        { Cell: 'landSymPeriodButton' },
+                        { Cell: 'landSymQuestionButton' },
+                        { Cell: 'landSymExclaimButton' },
+                        { Cell: 'landSymDunButton' },
+                      ],
+                    },
+                  },
+                  {
+                    HStack: {
+                      subviews: [
+                        { Cell: 'landSymColonButton' },
+                        { Cell: 'landSymSemicolonButton' },
+                        { Cell: 'landSymOpenQuoteButton' },
+                        { Cell: 'landSymCloseQuoteButton' },
+                        { Cell: 'landSymEllipsisButton' },
+                      ],
+                    },
+                  },
+                  {
+                    HStack: {
+                      subviews: [
+                        { Cell: 'landSymLParenButton' },
+                        { Cell: 'landSymRParenButton' },
+                        { Cell: 'landSymLBookButton' },
+                        { Cell: 'landSymRBookButton' },
+                        { Cell: 'landSymYuanButton' },
+                      ],
+                    },
+                  },
+                  {
+                    HStack: {
+                      subviews: [
+                        { Cell: 'landSymAtButton' },
+                        { Cell: 'landSymHashButton' },
+                        { Cell: 'landSymPercentButton' },
+                        { Cell: 'landSymStarButton' },
+                        { Cell: 'landSymSlashButton' },
+                      ],
+                    },
+                  },
                 ],
               },
             },
             {
               HStack: {
-                style: 'HStackStyle2',
+                style: 'landSymbolFnStyle',
                 subviews: [
-                  { Cell: 'symbolreturnButton' },
-                  { Cell: 'pageUpButton' },
-                  { Cell: 'pageDownButton' },
-                  { Cell: 'lockButton' },
+                  { Cell: 'landSymbolLangButton' },
+                  { Cell: 'landCursorLeftButton' },
+                  { Cell: 'landCursorRightButton' },
+                  { Cell: 'landLineHeadButton' },
+                  { Cell: 'landLineTailButton' },
+                  { Cell: 'landBackButton' },
                   { Cell: 'symbolbackspaceButton' },
                 ],
               },
@@ -169,7 +280,6 @@ local keyboard(theme) =
     keyboardBackgroundStyle: {
       buttonStyleType: 'geometry',
       normalColor: color[theme]['键盘背景颜色'],
-
     },
     columnStyle1: {
       size: {
@@ -186,14 +296,14 @@ local keyboard(theme) =
         width: '9/20',
       },
     },
-    HStackStyle1: {
+    landSymbolGridStyle: {
       size: {
-        height: '227/281',
+        height: '3/4',
       },
     },
-    HStackStyle2: {
+    landSymbolFnStyle: {
       size: {
-        height: '54/281',
+        height: '1/4',
       },
     },
     VStackStyle1: {
@@ -206,13 +316,43 @@ local keyboard(theme) =
         width: '125/549',
       },
     },
-    // ButtonScaleAnimation: animation['26键按键动画'],
 
-  };
+    // 横屏 symbolic 就是本页, #+= 不能再切回 symbolic.
+    symbolButton+: {
+      action: 'returnPrimaryKeyboard',
+    },
+    symbolButtonForegroundStyle: landText(theme, '拼音', 3),
+
+    landSymbolLangButton: createButton(params={
+      key: 'landSymbolLang',
+      isNumber: false,
+      backgroundStyle: 'systemButtonBackgroundStyle',
+      foregroundStyle: 'landSymbolLangButtonForegroundStyle',
+      action: { toggleSkinState: 'symbolLang' },
+      size: { width: { percentage: 1 / 7 } },
+    }) + {
+      states: [
+        {
+          when: { skinState: 'symbolLang' },
+          foregroundStyle: 'landSymbolLangButtonEnForegroundStyle',
+        },
+      ],
+    },
+    landSymbolLangButtonForegroundStyle: landText(theme, '中符', 5),
+    landSymbolLangButtonEnForegroundStyle: landText(theme, '英符', 5),
+    // 与底栏其余键等分. 竖屏符号页里这个键原来是 10% 宽.
+    symbolbackspaceButton+: {
+      size: { width: { percentage: 1 / 7 } },
+    },
+  } + landSymbolCells(theme)
+  + fnButton(theme, 'landCursorLeftButton', 'moveCursorBackward', '←')
+  + fnButton(theme, 'landCursorRightButton', 'moveCursorForward', '→')
+  + fnButton(theme, 'landLineHeadButton', { shortcut: '#行首' }, '行首')
+  + fnButton(theme, 'landLineTailButton', { shortcut: '#行尾' }, '行尾')
+  + fnButton(theme, 'landBackButton', 'returnLastKeyboard', '返回');
 
 {
   new(theme):
-    // 先用竖屏的，后面的拼接后会覆盖
     numeric_9_portrit.keyboard(theme) +
     symbolic_portrait.new(theme) +
     keyboard(theme) +
@@ -221,7 +361,7 @@ local keyboard(theme) =
       swipe_down: swipe_down,
       type: 'number',
     }) +
-    hintSymbolsStyles.getStyle(theme, hintSymbolsData) +  // 长按
-    toolbar.getToolBar(theme) +  // 工具栏
-    utils.genNumberStyles(theme),  // 批量生成前景
+    hintSymbolsStyles.getStyle(theme, hintSymbolsData) +
+    toolbar.getToolBar(theme) +
+    utils.genNumberStyles(theme),
 }

@@ -72,7 +72,7 @@ local getToolBar(theme) = {
   toolbarMainButton: {
     backgroundStyle: 'toolbarButtonBackgroundStyle',
     foregroundStyle: 'toolbarMainButtonForegroundStyle',
-    // action: { shortcutCommand: '#noop' },
+    // action: { shortcut: '#noop' },
   },
   toolbarMainButtonForegroundStyle: {
     buttonStyleType: 'systemImage',
@@ -89,7 +89,7 @@ local getToolBar(theme) = {
     backgroundStyle: 'toolbarButtonBackgroundStyle',
     foregroundStyle: 'toolbarPlaceholderButtonForegroundStyle',
     // 不需要action， 仅做占位
-    // action: { shortcutCommand: '#noop', },
+    // action: { shortcut: '#noop', },
   },
   toolbarPlaceholderButtonForegroundStyle: {
     buttonStyleType: 'text',
@@ -106,7 +106,7 @@ local getToolBar(theme) = {
     backgroundStyle: 'toolbarButtonBackgroundStyle',
     foregroundStyle: 'toolbarPhraseeButtonForegroundStyle',
     action: {
-      shortcutCommand: '#showPhraseView',
+      shortcut: '#showPhraseView',
     },
   },
   toolbarPhraseeButtonForegroundStyle: {
@@ -123,7 +123,7 @@ local getToolBar(theme) = {
     backgroundStyle: 'toolbarButtonBackgroundStyle',
     foregroundStyle: 'toolbarPasteboardButtonForegroundStyle',
     action: {
-      shortcutCommand: '#showPasteboardView',
+      shortcut: '#showPasteboardView',
     },
   },
   toolbarPasteboardButtonForegroundStyle: {
@@ -141,7 +141,7 @@ local getToolBar(theme) = {
     backgroundStyle: 'toolbarButtonBackgroundStyle',
     foregroundStyle: 'toolbarScriptButtonForegroundStyle',
     action: {
-      shortcutCommand: '#toggleScriptView',
+      shortcut: '#toggleScriptView',
     },
   },
   toolbarScriptButtonForegroundStyle: {

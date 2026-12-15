@@ -42,8 +42,11 @@ local custom = {  // 同字母但是不同设置的，在这里加上，会覆�
   },
 };
 
-// 下面的不要动
+// 中文专用划动不进英文层. 隐藏字段对 objectHas 不可见.
+local hide(obj, keys) =
+  std.foldl(function(acc, key) acc + { [key]:: null }, keys, obj);
+
 {
-  swipe_up: swipeData.swipe_up + custom.swipe_up,
-  swipe_down: swipeData.swipe_down + custom.swipe_down,
+  swipe_up: hide(swipeData.swipe_up + custom.swipe_up, ['h', 'j', 'o', 'p', '^_^']),
+  swipe_down: hide(swipeData.swipe_down + custom.swipe_down, ['b', '^_^']),
 }

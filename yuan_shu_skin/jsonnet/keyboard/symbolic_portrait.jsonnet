@@ -39,11 +39,99 @@ local createButton(params={}) =
     ],
   });
 
+// 默认中符, symbolLang 为真时切英符. 字形不变的键也走 symbol, 不再经 RIME.
+local symbolSpecs = [
+  { id: 'one', zh: '1', en: '1', isNumber: true },
+  { id: 'two', zh: '2', en: '2', isNumber: true },
+  { id: 'three', zh: '3', en: '3', isNumber: true },
+  { id: 'four', zh: '4', en: '4', isNumber: true },
+  { id: 'five', zh: '5', en: '5', isNumber: true },
+  { id: 'six', zh: '6', en: '6', isNumber: true },
+  { id: 'seven', zh: '7', en: '7', isNumber: true },
+  { id: 'eight', zh: '8', en: '8', isNumber: true },
+  { id: 'nine', zh: '9', en: '9', isNumber: true },
+  { id: 'zero', zh: '0', en: '0', isNumber: true },
+  { id: 'exclamation', zh: '！', en: '!' },
+  { id: 'at_sign', zh: '@', en: '@' },
+  { id: 'pound_sign', zh: '#', en: '#' },
+  { id: 'dollar_sign', zh: '￥', en: '$' },
+  { id: 'percent_sign', zh: '%', en: '%' },
+  { id: 'caret', zh: '……', en: '^' },
+  { id: 'ampersand', zh: '&', en: '&' },
+  { id: 'star', zh: '*', en: '*' },
+  { id: 'left_parentheses', zh: '（', en: '(' },
+  { id: 'right_parentheses', zh: '）', en: ')' },
+  { id: 'left_brackets', zh: '【', en: '[' },
+  { id: 'right_brackets', zh: '】', en: ']' },
+  { id: 'left_braces', zh: '『', en: '{' },
+  { id: 'right_braces', zh: '』', en: '}' },
+  { id: 'backslash', zh: '、', en: '\\' },
+  { id: 'vertical_bar', zh: '｜', en: '|' },
+  { id: 'colon', zh: '：', en: ':' },
+  { id: 'semicolon', zh: '；', en: ';' },
+  { id: 'single_quote', zh: '’', en: "'" },
+  { id: 'double_quote', zh: '”', en: '"' },
+  { id: 'less_than_sign', zh: '《', en: '<' },
+  { id: 'greater_than_sign', zh: '》', en: '>' },
+  { id: 'comma', zh: '，', en: ',' },
+  { id: 'period', zh: '。', en: '.' },
+  { id: 'question_mark', zh: '？', en: '?' },
+  { id: 'forward_slash', zh: '/', en: '/' },
+  { id: 'hyphen', zh: '—', en: '-' },
+  { id: 'underscore', zh: '——', en: '_' },
+  { id: 'plus', zh: '+', en: '+' },
+  { id: 'equals_sign', zh: '=', en: '=' },
+];
+
+local symbolText(theme, text) = utils.makeTextStyle(params={
+  text: text,
+  normalColor: color[theme]['按键前景颜色'],
+  highlightColor: color[theme]['按键前景颜色'],
+  fontSize: fontSize['按键前景文字大小'] - 3,
+});
+
+local symbolCells(theme, buttonSize) =
+  std.foldl(
+    function(acc, spec)
+      local isNumber = std.get(spec, 'isNumber', false);
+      local changed = spec.zh != spec.en;
+      acc + {
+        [spec.id + '_Button']: createButton(params={
+          key: spec.zh,
+          size: std.get(buttonSize, '普通键size'),
+          isNumber: isNumber,
+          isSymbolic: !isNumber,
+          foregroundStyle: spec.id + '_ButtonForegroundStyle',
+          action: { symbol: spec.zh },
+        }) + (
+          if changed then {
+            states: [
+              {
+                when: { skinState: 'symbolLang' },
+                action: { symbol: spec.en },
+                foregroundStyle: spec.id + '_ButtonEnForegroundStyle',
+              },
+            ],
+          } else {}
+        ),
+        [spec.id + '_ButtonForegroundStyle']: symbolText(theme, spec.zh),
+        [if changed then spec.id + '_ButtonEnForegroundStyle']: symbolText(theme, spec.en),
+      },
+    symbolSpecs,
+    {}
+  );
+
+local fnText(theme, text, delta) = utils.makeTextStyle(params={
+  text: text,
+  normalColor: color[theme]['按键前景颜色'],
+  highlightColor: color[theme]['按键前景颜色'],
+  fontSize: fontSize['按键前景文字大小'] - delta,
+});
+
 local keyboard(theme) =
+  local ButtonSize = keyboardLayout.getSymbolicButtonSize(theme);
   {
-    local ButtonSize = keyboardLayout.getSymbolicButtonSize(theme),
     keyboardHeight: others['竖屏']['键盘总高度'],
-    // "toolbarHeight": others["竖屏"]["toolbar高度"],
     keyboardLayout:
       [
         {
@@ -112,6 +200,16 @@ local keyboard(theme) =
         {
           HStack: {
             subviews: [
+              { Cell: 'symCursorLeftButton' },
+              { Cell: 'symCursorRightButton' },
+              { Cell: 'symLineHeadButton' },
+              { Cell: 'symLineTailButton' },
+            ],
+          },
+        },
+        {
+          HStack: {
+            subviews: [
               { Cell: 'symbol_return_Button' },
               { Cell: 'hyphen_Button' },
               { Cell: 'underscore_Button' },
@@ -137,7 +235,6 @@ local keyboard(theme) =
       normalColor: color[theme]['键盘背景颜色'],
     },
 
-    // 普通字符键背景样式
     alphabeticBackgroundStyle: utils.makeGeometryStyle(
       params={
         insets: { top: 5, left: 3, bottom: 5, right: 3 },
@@ -148,7 +245,6 @@ local keyboard(theme) =
         highlightLowerEdgeColor: color[theme]['底边缘颜色-高亮'],
       }
     ),
-    // 数字键背景样式
     numericBackgroundStyle: utils.makeGeometryStyle(
       params={
         insets: { top: 4, left: 3, bottom: 4, right: 3 },
@@ -159,7 +255,6 @@ local keyboard(theme) =
         highlightLowerEdgeColor: color[theme]['底边缘颜色-高亮'],
       }
     ),
-    // 普通符号键背景样式
     symbolicBackgroundStyle: utils.makeGeometryStyle(
       params={
         insets: { top: 5, left: 3, bottom: 5, right: 3 },
@@ -170,7 +265,6 @@ local keyboard(theme) =
         highlightLowerEdgeColor: color[theme]['底边缘颜色-高亮'],
       }
     ),
-    // 系统功能键背景样式
     systemButtonBackgroundStyle: utils.makeGeometryStyle(
       params={
         insets: { top: 4, left: 3, bottom: 4, right: 3 },
@@ -182,597 +276,42 @@ local keyboard(theme) =
       }
     ),
 
-    // ================= 数字键 样式 ================
-    one_Button: createButton(
-      params={
-        key: '1',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: true,
-        foregroundStyle: 'one_ButtonForegroundStyle',
-      }
-    ),
-    one_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '1',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    two_Button: createButton(
-      params={
-        key: '2',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: true,
-        foregroundStyle: 'two_ButtonForegroundStyle',
-      }
-    ),
-    two_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '2',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    three_Button: createButton(
-      params={
-        key: '3',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: true,
-        foregroundStyle: 'three_ButtonForegroundStyle',
-      }
-    ),
-    three_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '3',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    four_Button: createButton(
-      params={
-        key: '4',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: true,
-        foregroundStyle: 'four_ButtonForegroundStyle',
-      }
-    ),
-    four_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '4',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    five_Button: createButton(
-      params={
-        key: '5',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: true,
-        foregroundStyle: 'five_ButtonForegroundStyle',
-      }
-    ),
-    five_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '5',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    six_Button: createButton(
-      params={
-        key: '6',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: true,
-        foregroundStyle: 'six_ButtonForegroundStyle',
-      }
-    ),
-    six_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '6',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    seven_Button: createButton(
-      params={
-        key: '7',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: true,
-        foregroundStyle: 'seven_ButtonForegroundStyle',
-      }
-    ),
-    seven_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '7',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    eight_Button: createButton(
-      params={
-        key: '8',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: true,
-        foregroundStyle: 'eight_ButtonForegroundStyle',
-      }
-    ),
-    eight_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '8',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    nine_Button: createButton(
-      params={
-        key: '9',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: true,
-        foregroundStyle: 'nine_ButtonForegroundStyle',
-      }
-    ),
-    nine_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '9',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    zero_Button: createButton(
-      params={
-        key: '0',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: true,
-        foregroundStyle: 'zero_ButtonForegroundStyle',
-      }
-    ),
-    zero_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '0',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-    // ================= 字符键 样式 ================
-    exclamation_Button: createButton(
-      params={
-        key: '!',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'exclamation_ButtonForegroundStyle',
-      }
-    ),
-    exclamation_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '!',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    at_sign_Button: createButton(
-      params={
-        key: '@',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'at_sign_ButtonForegroundStyle',
-      }
-    ),
-    at_sign_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '@',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    pound_sign_Button: createButton(
-      params={
-        key: '#',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'pound_sign_ButtonForegroundStyle',
-      }
-    ),
-    pound_sign_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '#',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    dollar_sign_Button: createButton(
-      params={
-        key: '$',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'dollar_sign_ButtonForegroundStyle',
-      }
-    ),
-    dollar_sign_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '$',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    percent_sign_Button: createButton(
-      params={
-        key: 'percent_sign',
-        action: { character: '%' },
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'percent_sign_ButtonForegroundStyle',
-      }
-    ),
-    percent_sign_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '%',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    caret_Button: createButton(
-      params={
-        key: '^',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'caret_ButtonForegroundStyle',
-      }
-    ),
-    caret_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '^',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    ampersand_Button: createButton(
-      params={
-        key: '&',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'ampersand_ButtonForegroundStyle',
-      }
-    ),
-    ampersand_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '&',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    star_Button: createButton(
-      params={
-        key: '*',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'star_ButtonForegroundStyle',
-      }
-    ),
-    star_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '*',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    left_parentheses_Button: createButton(
-      params={
-        key: '(',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'left_parentheses_ButtonForegroundStyle',
-      }
-    ),
-    left_parentheses_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '(',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    right_parentheses_Button: createButton(
-      params={
-        key: ')',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'right_parentheses_ButtonForegroundStyle',
-      }
-    ),
-    right_parentheses_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: ')',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    left_brackets_Button: createButton(
-      params={
-        key: '[',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'left_brackets_ButtonForegroundStyle',
-      }
-    ),
-    left_brackets_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '[',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    right_brackets_Button: createButton(
-      params={
-        key: ']',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'right_brackets_ButtonForegroundStyle',
-      }
-    ),
-    right_brackets_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: ']',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    left_braces_Button: createButton(
-      params={
-        key: 'left_braces',
-        action: { character: '{' },
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'left_braces_ButtonForegroundStyle',
-      }
-    ),
-    left_braces_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '{',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    right_braces_Button: createButton(
-      params={
-        key: '}',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'right_braces_ButtonForegroundStyle',
-      }
-    ),
-    right_braces_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '}',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    backslash_Button: createButton(
-      params={
-        key: '\\',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'backslash_ButtonForegroundStyle',
-      }
-    ),
-    backslash_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '\\',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    vertical_bar_Button: createButton(
-      params={
-        key: '|',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'vertical_bar_ButtonForegroundStyle',
-      }
-    ),
-    vertical_bar_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '|',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    colon_Button: createButton(
-      params={
-        key: ':',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'colon_ButtonForegroundStyle',
-      }
-    ),
-    colon_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: ':',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    semicolon_Button: createButton(
-      params={
-        key: ';',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'semicolon_ButtonForegroundStyle',
-      }
-    ),
-    semicolon_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: ';',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    single_quote_Button: createButton(
-      params={
-        key: "'",
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'single_quote_ButtonForegroundStyle',
-      }
-    ),
-    single_quote_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: "'",
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    double_quote_Button: createButton(
-      params={
-        key: '"',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'double_quote_ButtonForegroundStyle',
-      }
-    ),
-    double_quote_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '"',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
     shift_Button: createButton(
       params={
         key: 'shift',
-        action: { shortcutCommand: '#中英切换' },
+        action: { toggleSkinState: 'symbolLang' },
         size: std.get(ButtonSize, 'shift键size'),
         isLetter: false,
       },
-    ),
-    shiftButtonForegroundStyle: utils.makeSystemImageStyle(
-      params={
-        systemImageName: 'shift',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'],
-      }
-    ),
+    ) + {
+      states: [
+        {
+          when: { skinState: 'symbolLang' },
+          foregroundStyle: 'shiftButtonEnForegroundStyle',
+        },
+      ],
+    },
+    shiftButtonForegroundStyle: fnText(theme, '中符', 5),
+    shiftButtonEnForegroundStyle: fnText(theme, '英符', 5),
+
     lock_Button: createButton(
       params={
         key: 'lock',
         size: std.get(ButtonSize, 'lock键size'),
-        foregroundStyle: [
-          {
-            styleName: 'unlock_ButtonForegroundStyle',
-            conditionKey: '$symbolicKeyboardLockState',
-            conditionValue: false,
-          },
-          {
-            styleName: 'lock_ButtonForegroundStyle',
-            conditionKey: '$symbolicKeyboardLockState',
-            conditionValue: true,
-          },
-        ],
+        foregroundStyle: 'unlock_ButtonForegroundStyle',
         action: 'symbolicKeyboardLockStateToggle',
         isNumber: false,
         isLetter: false,
         isSymbolic: false,
       }
-    ),
+    ) + {
+      states: [
+        {
+          when: { symbolicKeyboardLocked: true },
+          foregroundStyle: 'lock_ButtonForegroundStyle',
+        },
+      ],
+    },
     lock_ButtonForegroundStyle: utils.makeSystemImageStyle(
       params={
         systemImageName: 'lock',
@@ -789,120 +328,6 @@ local keyboard(theme) =
         highlightColor: color[theme]['按键前景颜色'],
         fontSize: fontSize['按键前景sf符号大小'],
         center: { y: 0.53 },
-      }
-    ),
-
-    less_than_sign_Button: createButton(
-      params={
-        key: '<',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'less_than_sign_ButtonForegroundStyle',
-      }
-    ),
-    less_than_sign_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '<',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    greater_than_sign_Button: createButton(
-      params={
-        key: '>',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'greater_than_sign_ButtonForegroundStyle',
-      }
-    ),
-    greater_than_sign_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '>',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    comma_Button: createButton(
-      params={
-        key: ',',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'comma_ButtonForegroundStyle',
-      }
-    ),
-    comma_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: ',',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    period_Button: createButton(
-      params={
-        key: '.',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'period_ButtonForegroundStyle',
-      }
-    ),
-    period_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '.',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    question_mark_Button: createButton(
-      params={
-        key: '?',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'question_mark_ButtonForegroundStyle',
-      }
-    ),
-    question_mark_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '?',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    forward_slash_Button: createButton(
-      params={
-        key: '/',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'forward_slash_ButtonForegroundStyle',
-      }
-    ),
-    forward_slash_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '/',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
       }
     ),
 
@@ -926,6 +351,35 @@ local keyboard(theme) =
       }
     ),
 
+    symCursorLeftButton: createButton(params={
+      key: 'symCursorLeft',
+      action: 'moveCursorBackward',
+      size: { width: { percentage: 0.25 } },
+      foregroundStyle: 'symCursorLeftButtonForegroundStyle',
+    }),
+    symCursorLeftButtonForegroundStyle: fnText(theme, '←', 3),
+    symCursorRightButton: createButton(params={
+      key: 'symCursorRight',
+      action: 'moveCursorForward',
+      size: { width: { percentage: 0.25 } },
+      foregroundStyle: 'symCursorRightButtonForegroundStyle',
+    }),
+    symCursorRightButtonForegroundStyle: fnText(theme, '→', 3),
+    symLineHeadButton: createButton(params={
+      key: 'symLineHead',
+      action: { shortcut: '#行首' },
+      size: { width: { percentage: 0.25 } },
+      foregroundStyle: 'symLineHeadButtonForegroundStyle',
+    }),
+    symLineHeadButtonForegroundStyle: fnText(theme, '行首', 5),
+    symLineTailButton: createButton(params={
+      key: 'symLineTail',
+      action: { shortcut: '#行尾' },
+      size: { width: { percentage: 0.25 } },
+      foregroundStyle: 'symLineTailButtonForegroundStyle',
+    }),
+    symLineTailButtonForegroundStyle: fnText(theme, '行尾', 5),
+
     symbol_return_Button: createButton(
       params={
         key: 'symbolreturn',
@@ -934,90 +388,7 @@ local keyboard(theme) =
         isNumber: false,
       }
     ),
-    symbolreturnButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: 'Back',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    hyphen_Button: createButton(
-      params={
-        key: '-',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'hyphen_ButtonForegroundStyle',
-      }
-    ),
-    hyphen_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '-',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    underscore_Button: createButton(
-      params={
-        key: '_',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'underscore_ButtonForegroundStyle',
-      }
-    ),
-    underscore_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '_',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    plus_Button: createButton(
-      params={
-        key: '+',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'plus_ButtonForegroundStyle',
-      }
-    ),
-    plus_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '+',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
-
-    equals_sign_Button: createButton(
-      params={
-        key: '=',
-        size: std.get(ButtonSize, '普通键size'),
-        isNumber: false,
-        isLetter: false,
-        isSymbolic: true,
-        foregroundStyle: 'equals_sign_ButtonForegroundStyle',
-      }
-    ),
-    equals_sign_ButtonForegroundStyle: utils.makeTextStyle(
-      params={
-        text: '=',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'] - 3,
-      }
-    ),
+    symbolreturnButtonForegroundStyle: fnText(theme, 'Back', 3),
 
     spaceButton: createButton(
       params={
@@ -1042,8 +413,6 @@ local keyboard(theme) =
         center: center['功能键前景文字偏移'],
       }
     ),
-
-    // 显示方案名
     spaceButtonForegroundStyle2: utils.makeTextStyle({
       text: 'char',
       fontSize: 8,
@@ -1060,54 +429,29 @@ local keyboard(theme) =
         isLetter: false,
       }
     ) + {
-      backgroundStyle: [
+      backgroundStyle: 'systemButtonBackgroundStyle',
+      foregroundStyle: 'enterButtonForegroundStyle0',
+      states: [
         {
-          styleName: 'systemButtonBackgroundStyle',
-          conditionKey: '$returnKeyType',
-          conditionValue: [0, 2, 3, 5, 8, 10, 11],
+          when: { returnKeyType: [1, 4] },
+          backgroundStyle: 'enterButtonBlueBackgroundStyle',
+          foregroundStyle: 'enterButtonForegroundStyle14',
         },
         {
-          styleName: 'enterButtonBlueBackgroundStyle',
-          conditionKey: '$returnKeyType',
-          conditionValue: [1, 4, 6, 7, 9],
-        },
-      ],
-      foregroundStyle: [
-        {
-          styleName: 'enterButtonForegroundStyle0',
-          conditionKey: '$returnKeyType',
-          conditionValue: [0, 2, 3, 5, 8, 10, 11],
+          when: { returnKeyType: [6] },
+          backgroundStyle: 'enterButtonBlueBackgroundStyle',
+          foregroundStyle: 'enterButtonForegroundStyle6',
         },
         {
-          styleName: 'enterButtonForegroundStyle14',
-          conditionKey: '$returnKeyType',
-          conditionValue: [1, 4],
+          when: { returnKeyType: [7] },
+          backgroundStyle: 'enterButtonBlueBackgroundStyle',
+          foregroundStyle: 'enterButtonForegroundStyle7',
         },
         {
-          styleName: 'enterButtonForegroundStyle6',
-          conditionKey: '$returnKeyType',
-          conditionValue: [6],
+          when: { returnKeyType: [9] },
+          backgroundStyle: 'enterButtonBlueBackgroundStyle',
+          foregroundStyle: 'enterButtonForegroundStyle9',
         },
-        {
-          styleName: 'enterButtonForegroundStyle7',
-          conditionKey: '$returnKeyType',
-          conditionValue: [7],
-        },
-        {
-          styleName: 'enterButtonForegroundStyle9',
-          conditionKey: '$returnKeyType',
-          conditionValue: [9],
-        },
-      ],
-      action: 'enter',
-
-      // 按键通知
-      notification: [
-        'garyReturnKeyTypeNotification',
-        'blueReturnKeyTypeNotification14',
-        'blueReturnKeyTypeNotification6',
-        'blueReturnKeyTypeNotification7',
-        'blueReturnKeyTypeNotification9',
       ],
     },
 
@@ -1129,7 +473,6 @@ local keyboard(theme) =
         center: center['功能键前景文字偏移'],
       }
     ),
-
     enterButtonForegroundStyle7: utils.makeTextStyle(
       params={
         text: 'Send',
@@ -1139,7 +482,6 @@ local keyboard(theme) =
         center: center['功能键前景文字偏移'],
       }
     ),
-
     enterButtonForegroundStyle14: utils.makeTextStyle(
       params={
         text: 'Go',
@@ -1149,7 +491,6 @@ local keyboard(theme) =
         center: center['功能键前景文字偏移'],
       }
     ),
-
     enterButtonForegroundStyle9: utils.makeTextStyle(
       params={
         text: 'Done',
@@ -1159,7 +500,6 @@ local keyboard(theme) =
         center: center['功能键前景文字偏移'],
       }
     ),
-
     enterButtonBlueBackgroundStyle: utils.makeGeometryStyle(
       params={
         buttonStyleType: 'geometry',
@@ -1171,43 +511,11 @@ local keyboard(theme) =
         highlightLowerEdgeColor: color[theme]['底边缘颜色-高亮'],
       }
     ),
-    // 灰色回车通知（前景 0）
-    garyReturnKeyTypeNotification: {
-      notificationType: 'returnKeyType',
-      returnKeyType: [0, 2, 3, 5, 8, 10, 11],
-      backgroundStyle: 'systemButtonBackgroundStyle',
-      foregroundStyle: 'enterButtonForegroundStyle0',
-    },
-
-    // 蓝色回车通知（按前景细分）
-    blueReturnKeyTypeNotification14: {
-      notificationType: 'returnKeyType',
-      returnKeyType: [1, 4],
-      backgroundStyle: 'enterButtonBlueBackgroundStyle',
-      foregroundStyle: 'enterButtonForegroundStyle14',
-    },
-    blueReturnKeyTypeNotification6: {
-      notificationType: 'returnKeyType',
-      returnKeyType: [6],
-      backgroundStyle: 'enterButtonBlueBackgroundStyle',
-      foregroundStyle: 'enterButtonForegroundStyle6',
-    },
-    blueReturnKeyTypeNotification7: {
-      notificationType: 'returnKeyType',
-      returnKeyType: [7],
-      backgroundStyle: 'enterButtonBlueBackgroundStyle',
-      foregroundStyle: 'enterButtonForegroundStyle7',
-    },
-    blueReturnKeyTypeNotification9: {
-      notificationType: 'returnKeyType',
-      returnKeyType: [9],
-      backgroundStyle: 'enterButtonBlueBackgroundStyle',
-      foregroundStyle: 'enterButtonForegroundStyle9',
-    },
 
     ButtonScaleAnimation: animation['26键按键动画'],
-  };
+  } + symbolCells(theme, ButtonSize);
+
 {
-  new(theme): keyboard(theme) + collectionData.symbolicDataSource,  // 符号数据源
-  getKeyboard(theme): keyboard(theme),  // 给emoji键盘使用，提供无符号数据源的键盘配置
+  new(theme): keyboard(theme) + collectionData.symbolicDataSource,
+  getKeyboard(theme): keyboard(theme),
 }

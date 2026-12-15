@@ -24,6 +24,11 @@ local isBindSchema = std.objectHas(others, '英文键盘方案');
 
 local createButton(params={}) =
   local isLetter = std.get(params, 'isLetter', true);
+  local upperForeground = std.prune([
+    params.key + 'ButtonUppercasedStateForegroundStyle',
+    if std.objectHas(swipe_up, params.key) then params.key + 'ButtonUpForegroundStyle' else null,
+    if std.objectHas(swipe_down, params.key) then params.key + 'ButtonDownForegroundStyle' else null,
+  ]);
   std.prune({
     size: std.get(params, 'size'),
     bounds: std.get(params, 'bounds'),
@@ -38,17 +43,17 @@ local createButton(params={}) =
       else
         std.get(params, 'foregroundStyle', params.key + 'ButtonForegroundStyle'),
 
-    [if isLetter then 'uppercasedStateForegroundStyle']: std.prune([
-      params.key + 'ButtonUppercasedStateForegroundStyle',
-      if std.objectHas(swipe_up, params.key) then params.key + 'ButtonUpForegroundStyle' else null,
-      if std.objectHas(swipe_down, params.key) then params.key + 'ButtonDownForegroundStyle' else null,
-    ]),
-    [if isLetter then 'capsLockedStateForegroundStyle']: self.uppercasedStateForegroundStyle,  // 同uppercaseStateForegroundStyle
+    [if isLetter then 'uppercased']: {
+      foregroundStyle: upperForeground,
+      action: {
+        [if isBindSchema then 'character' else 'symbol']: std.asciiUpper(params.key),
+      },
+    },
+    [if isLetter then 'capsLocked']: {
+      foregroundStyle: upperForeground,
+    },
     hintStyle: params.key + 'ButtonHintStyle',
     action: std.get(params, 'action', { [if isBindSchema then 'character' else 'symbol']: params.key }),
-    [if isLetter then 'uppercasedStateAction']: {
-      [if isBindSchema then 'character' else 'symbol']: std.asciiUpper(params.key),
-    },
     repeatAction: std.get(params, 'repeatAction'),
     [if std.objectHas(swipe_up, params.key) then 'swipeUpAction']: swipe_up[params.key].action,
     [if std.objectHas(swipe_down, params.key) then 'swipeDownAction']: swipe_down[params.key].action,
@@ -341,9 +346,13 @@ local keyboard(theme, orientation) =
         isLetter: false,
       },
     ) + {
-      uppercasedStateAction: 'shift',
-      capsLockedStateForegroundStyle: 'shiftButtonCapsLockedForegroundStyle',
-      uppercasedStateForegroundStyle: 'shiftButtonUppercasedForegroundStyle',
+      uppercased: {
+        action: 'shift',
+        foregroundStyle: 'shiftButtonUppercasedForegroundStyle',
+      },
+      capsLocked: {
+        foregroundStyle: 'shiftButtonCapsLockedForegroundStyle',
+      },
     },
 
     shiftButtonForegroundStyle: utils.makeSystemImageStyle(
@@ -523,10 +532,18 @@ local keyboard(theme, orientation) =
         key: 'space',
         size: ButtonSize['space键size'],
         backgroundStyle: 'alphabeticBackgroundStyle',
+        foregroundStyle: [
+          'spaceButtonForegroundStyle',
+          'spaceAsciiBadgeForegroundStyle',
+        ],
         action: 'space',
         isLetter: false,
       }
-    ),
+    ) + {
+      preediting: {
+        foregroundStyle: 'spaceCommitForegroundStyle',
+      },
+    },
 
     spaceButtonForegroundStyle: utils.makeTextStyle(
       params={
@@ -537,6 +554,21 @@ local keyboard(theme, orientation) =
         center: center['功能键前景文字偏移'],
       }
     ),
+    // 英文布局角标. 此页本身就是英文键盘, 不跟 ascii_mode 走.
+    spaceAsciiBadgeForegroundStyle: utils.makeTextStyle({
+      text: '英',
+      fontSize: 8,
+      center: { x: 0.83, y: 0.8 },
+      normalColor: color[theme]['划动字符颜色'],
+      highlightColor: color[theme]['划动字符颜色'],
+    }),
+    spaceCommitForegroundStyle: utils.makeTextStyle({
+      text: '选定',
+      normalColor: color[theme]['按键前景颜色'],
+      highlightColor: color[theme]['按键前景颜色'],
+      fontSize: fontSize['按键前景文字大小'] - 3,
+      center: center['功能键前景文字偏移'],
+    }),
     //    spaceRightButton: createButton(
     //      params={
     //        key: 'spaceRight',
@@ -590,54 +622,29 @@ local keyboard(theme, orientation) =
         isLetter: false,
       }
     ) + {
-      backgroundStyle: [
+      backgroundStyle: 'systemButtonBackgroundStyle',
+      foregroundStyle: 'enterButtonForegroundStyle0',
+      states: [
         {
-          styleName: 'systemButtonBackgroundStyle',
-          conditionKey: '$returnKeyType',
-          conditionValue: [0, 2, 3, 5, 8, 10, 11],
+          when: { returnKeyType: [1, 4] },
+          backgroundStyle: 'enterButtonBlueBackgroundStyle',
+          foregroundStyle: 'enterButtonForegroundStyle14',
         },
         {
-          styleName: 'enterButtonBlueBackgroundStyle',
-          conditionKey: '$returnKeyType',
-          conditionValue: [1, 4, 6, 7, 9],
-        },
-      ],
-      foregroundStyle: [
-        {
-          styleName: 'enterButtonForegroundStyle0',
-          conditionKey: '$returnKeyType',
-          conditionValue: [0, 2, 3, 5, 8, 10, 11],
+          when: { returnKeyType: [6] },
+          backgroundStyle: 'enterButtonBlueBackgroundStyle',
+          foregroundStyle: 'enterButtonForegroundStyle6',
         },
         {
-          styleName: 'enterButtonForegroundStyle14',
-          conditionKey: '$returnKeyType',
-          conditionValue: [1, 4],
+          when: { returnKeyType: [7] },
+          backgroundStyle: 'enterButtonBlueBackgroundStyle',
+          foregroundStyle: 'enterButtonForegroundStyle7',
         },
         {
-          styleName: 'enterButtonForegroundStyle6',
-          conditionKey: '$returnKeyType',
-          conditionValue: [6],
+          when: { returnKeyType: [9] },
+          backgroundStyle: 'enterButtonBlueBackgroundStyle',
+          foregroundStyle: 'enterButtonForegroundStyle9',
         },
-        {
-          styleName: 'enterButtonForegroundStyle7',
-          conditionKey: '$returnKeyType',
-          conditionValue: [7],
-        },
-        {
-          styleName: 'enterButtonForegroundStyle9',
-          conditionKey: '$returnKeyType',
-          conditionValue: [9],
-        },
-      ],
-      action: 'enter',
-
-      // 按键通知
-      notification: [
-        'garyReturnKeyTypeNotification',
-        'blueReturnKeyTypeNotification14',
-        'blueReturnKeyTypeNotification6',
-        'blueReturnKeyTypeNotification7',
-        'blueReturnKeyTypeNotification9',
       ],
     },
 
@@ -701,39 +708,6 @@ local keyboard(theme, orientation) =
         highlightLowerEdgeColor: color[theme]['底边缘颜色-高亮'],
       }
     ),
-    // 灰色回车通知（前景 0）
-    garyReturnKeyTypeNotification: {
-      notificationType: 'returnKeyType',
-      returnKeyType: [0, 2, 3, 5, 8, 10, 11],
-      backgroundStyle: 'systemButtonBackgroundStyle',
-      foregroundStyle: 'enterButtonForegroundStyle0',
-    },
-
-    // 蓝色回车通知（按前景细分）
-    blueReturnKeyTypeNotification14: {
-      notificationType: 'returnKeyType',
-      returnKeyType: [1, 4],
-      backgroundStyle: 'enterButtonBlueBackgroundStyle',
-      foregroundStyle: 'enterButtonForegroundStyle14',
-    },
-    blueReturnKeyTypeNotification6: {
-      notificationType: 'returnKeyType',
-      returnKeyType: [6],
-      backgroundStyle: 'enterButtonBlueBackgroundStyle',
-      foregroundStyle: 'enterButtonForegroundStyle6',
-    },
-    blueReturnKeyTypeNotification7: {
-      notificationType: 'returnKeyType',
-      returnKeyType: [7],
-      backgroundStyle: 'enterButtonBlueBackgroundStyle',
-      foregroundStyle: 'enterButtonForegroundStyle7',
-    },
-    blueReturnKeyTypeNotification9: {
-      notificationType: 'returnKeyType',
-      returnKeyType: [9],
-      backgroundStyle: 'enterButtonBlueBackgroundStyle',
-      foregroundStyle: 'enterButtonForegroundStyle9',
-    },
 
     alphabeticBackgroundStyle: utils.makeGeometryStyle(
       params={

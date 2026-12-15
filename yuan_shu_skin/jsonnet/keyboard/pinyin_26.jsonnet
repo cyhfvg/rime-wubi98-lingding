@@ -22,6 +22,11 @@ local hintSymbolsData = std.get(_hintSymbolsData, 'pinyin', {});
 
 local createButton(params={}) =
   local isLetter = std.get(params, 'isLetter', true);
+  local upperForeground = std.prune([
+    params.key + 'ButtonUppercasedStateForegroundStyle',
+    if std.objectHas(swipe_up, params.key) then params.key + 'ButtonUpForegroundStyle' else null,
+    if std.objectHas(swipe_down, params.key) then params.key + 'ButtonDownForegroundStyle' else null,
+  ]);
   std.prune({
     size: std.get(params, 'size'),
     bounds: std.get(params, 'bounds'),
@@ -36,17 +41,17 @@ local createButton(params={}) =
       else
         std.get(params, 'foregroundStyle', params.key + 'ButtonForegroundStyle'),
 
-    [if isLetter then 'uppercasedStateForegroundStyle']: std.prune([
-      params.key + 'ButtonUppercasedStateForegroundStyle',
-      if std.objectHas(swipe_up, params.key) then params.key + 'ButtonUpForegroundStyle' else null,
-      if std.objectHas(swipe_down, params.key) then params.key + 'ButtonDownForegroundStyle' else null,
-    ]),
-    [if isLetter then 'capsLockedStateForegroundStyle']: self.uppercasedStateForegroundStyle,  // 同uppercaseStateForegroundStyle
+    [if isLetter then 'uppercased']: {
+      foregroundStyle: upperForeground,
+      action: {
+        character: std.asciiUpper(params.key),
+      },
+    },
+    [if isLetter then 'capsLocked']: {
+      foregroundStyle: upperForeground,
+    },
     hintStyle: params.key + 'ButtonHintStyle',
     action: std.get(params, 'action', { character: params.key }),
-    [if isLetter then 'uppercasedStateAction']: {
-      character: std.asciiUpper(params.key),
-    },
     repeatAction: std.get(params, 'repeatAction'),
     [if std.objectHas(swipe_up, params.key) then 'swipeUpAction']: swipe_up[params.key].action,
     [if std.objectHas(swipe_down, params.key) then 'swipeDownAction']: swipe_down[params.key].action,
@@ -335,41 +340,35 @@ local keyboard(theme, orientation) =
     shiftButton: createButton(
       params={
         key: 'shift',
-        action: 'shift',
+        action: { shortcut: '#中英切换' },
         size: std.get(ButtonSize, 'shift键size'),
         isLetter: false,
       },
     ) + {
-      uppercasedStateAction: 'shift',
-      capsLockedStateForegroundStyle: 'shiftButtonCapsLockedForegroundStyle',
-      uppercasedStateForegroundStyle: 'shiftButtonUppercasedForegroundStyle',
+      states: [
+        {
+          when: { rimeOption: 'ascii_mode', value: true },
+          foregroundStyle: 'shiftButtonAsciiForegroundStyle',
+        },
+      ],
     },
 
-    shiftButtonForegroundStyle: utils.makeSystemImageStyle(
+    shiftButtonForegroundStyle: utils.makeTextStyle(
       params={
-        systemImageName: 'shift',
+        text: '中',
         normalColor: color[theme]['按键前景颜色'],
         highlightColor: color[theme]['按键前景颜色'],
         fontSize: fontSize['按键前景文字大小'],
-        // center: { y: 0.53 },
+        center: center['功能键前景文字偏移'] { y: 0.5 },
       }
     ),
-    shiftButtonUppercasedForegroundStyle: utils.makeSystemImageStyle(
+    shiftButtonAsciiForegroundStyle: utils.makeTextStyle(
       params={
-        systemImageName: 'shift.fill',
+        text: '英',
         normalColor: color[theme]['按键前景颜色'],
         highlightColor: color[theme]['按键前景颜色'],
         fontSize: fontSize['按键前景文字大小'],
-        // center: { y: 0.53 },
-      }
-    ),
-    shiftButtonCapsLockedForegroundStyle: utils.makeSystemImageStyle(
-      params={
-        systemImageName: 'capslock.fill',
-        normalColor: color[theme]['按键前景颜色'],
-        highlightColor: color[theme]['按键前景颜色'],
-        fontSize: fontSize['按键前景文字大小'],
-        // center: { y: 0.53 },
+        center: center['功能键前景文字偏移'] { y: 0.5 },
       }
     ),
 
@@ -443,6 +442,7 @@ local keyboard(theme, orientation) =
       params={
         key: '^_^',
         size: std.get(ButtonSize, '普通键size'),
+        action: { symbol: '……' },
       }
     ),
     '^_^ButtonHintStyle': {
@@ -452,7 +452,7 @@ local keyboard(theme, orientation) =
     },
     '^_^ButtonForegroundStyle': utils.makeTextStyle(
       params={
-        text: '^_^',
+        text: '……',
         normalColor: color[theme]['按键前景颜色'],
         highlightColor: color[theme]['按键前景颜色'],
         fontSize: fontSize['按键前景文字大小'] - 3,
@@ -505,11 +505,15 @@ local keyboard(theme, orientation) =
       params={
         key: '123',
         size: ButtonSize['123键size'],
-        // action: { keyboardType: if orientation == 'portrait' then 'numeric' else 'symbolic' },
         action: { keyboardType: 'symbolic' },
         isLetter: false,
       }
-    ),
+    ) + {
+      // 编码未上屏时下划改为重输. 平时下划仍是方案切换.
+      preediting: {
+        swipeDownAction: { shortcut: '#重输' },
+      },
+    },
 
     '123ButtonForegroundStyle': utils.makeTextStyle(
       params={
@@ -529,11 +533,26 @@ local keyboard(theme, orientation) =
         foregroundStyle: [
           'spaceButtonForegroundStyle',
           'spaceButtonForegroundStyle2',
+          'spaceAsciiBadgeForegroundStyle',
         ],
         action: 'space',
         isLetter: false,
       }
-    ),
+    ) + {
+      states: [
+        {
+          when: { rimeOption: 'ascii_mode', value: true },
+          foregroundStyle: [
+            'spaceButtonForegroundStyle',
+            'spaceButtonForegroundStyle2',
+            'spaceAsciiBadgeEnForegroundStyle',
+          ],
+        },
+      ],
+      preediting: {
+        foregroundStyle: 'spaceCommitForegroundStyle',
+      },
+    },
 
     // spaceButtonBackgroundStyle: utils.makeGeometryStyle(
     //   params = {
@@ -567,6 +586,27 @@ local keyboard(theme, orientation) =
       normalColor: color[theme]['划动字符颜色'],
       highlightColor: color[theme]['划动字符颜色'],
     }),
+    spaceAsciiBadgeForegroundStyle: utils.makeTextStyle({
+      text: '中',
+      fontSize: 8,
+      center: { x: 0.83, y: 0.8 },
+      normalColor: color[theme]['划动字符颜色'],
+      highlightColor: color[theme]['划动字符颜色'],
+    }),
+    spaceAsciiBadgeEnForegroundStyle: utils.makeTextStyle({
+      text: '英',
+      fontSize: 8,
+      center: { x: 0.83, y: 0.8 },
+      normalColor: color[theme]['划动字符颜色'],
+      highlightColor: color[theme]['划动字符颜色'],
+    }),
+    spaceCommitForegroundStyle: utils.makeTextStyle({
+      text: '选定',
+      normalColor: color[theme]['按键前景颜色'],
+      highlightColor: color[theme]['按键前景颜色'],
+      fontSize: fontSize['按键前景文字大小'] - 3,
+      center: center['功能键前景文字偏移'],
+    }),
 
     zButton: createButton(
       params={
@@ -589,52 +629,29 @@ local keyboard(theme, orientation) =
         isLetter: false,
       }
     ) + {
-      backgroundStyle: [
+      backgroundStyle: 'systemButtonBackgroundStyle',
+      foregroundStyle: 'enterButtonForegroundStyle0',
+      states: [
         {
-          styleName: 'systemButtonBackgroundStyle',
-          conditionKey: '$returnKeyType',
-          conditionValue: [0, 2, 3, 5, 8, 10, 11],
+          when: { returnKeyType: [1, 4] },
+          backgroundStyle: 'enterButtonBlueBackgroundStyle',
+          foregroundStyle: 'enterButtonForegroundStyle14',
         },
         {
-          styleName: 'enterButtonBlueBackgroundStyle',
-          conditionKey: '$returnKeyType',
-          conditionValue: [1, 4, 6, 7, 9],
-        },
-      ],
-      foregroundStyle: [
-        {
-          styleName: 'enterButtonForegroundStyle0',
-          conditionKey: '$returnKeyType',
-          conditionValue: [0, 2, 3, 5, 8, 10, 11],
+          when: { returnKeyType: [6] },
+          backgroundStyle: 'enterButtonBlueBackgroundStyle',
+          foregroundStyle: 'enterButtonForegroundStyle6',
         },
         {
-          styleName: 'enterButtonForegroundStyle14',
-          conditionKey: '$returnKeyType',
-          conditionValue: [1, 4],
+          when: { returnKeyType: [7] },
+          backgroundStyle: 'enterButtonBlueBackgroundStyle',
+          foregroundStyle: 'enterButtonForegroundStyle7',
         },
         {
-          styleName: 'enterButtonForegroundStyle6',
-          conditionKey: '$returnKeyType',
-          conditionValue: [6],
+          when: { returnKeyType: [9] },
+          backgroundStyle: 'enterButtonBlueBackgroundStyle',
+          foregroundStyle: 'enterButtonForegroundStyle9',
         },
-        {
-          styleName: 'enterButtonForegroundStyle7',
-          conditionKey: '$returnKeyType',
-          conditionValue: [7],
-        },
-        {
-          styleName: 'enterButtonForegroundStyle9',
-          conditionKey: '$returnKeyType',
-          conditionValue: [9],
-        },
-      ],
-      // 按键通知
-      notification: [
-        'garyReturnKeyTypeNotification',
-        'blueReturnKeyTypeNotification14',
-        'blueReturnKeyTypeNotification6',
-        'blueReturnKeyTypeNotification7',
-        'blueReturnKeyTypeNotification9',
       ],
     },
 
@@ -711,39 +728,6 @@ local keyboard(theme, orientation) =
         highlightLowerEdgeColor: color[theme]['底边缘颜色-高亮'],
       }
     ),
-    // 灰色回车通知（前景 0）
-    garyReturnKeyTypeNotification: {
-      notificationType: 'returnKeyType',
-      returnKeyType: [0, 2, 3, 5, 8, 10, 11],
-      backgroundStyle: 'systemButtonBackgroundStyle',
-      foregroundStyle: 'enterButtonForegroundStyle0',
-    },
-
-    // 蓝色回车通知（按前景细分）
-    blueReturnKeyTypeNotification14: {
-      notificationType: 'returnKeyType',
-      returnKeyType: [1, 4],
-      backgroundStyle: 'enterButtonBlueBackgroundStyle',
-      foregroundStyle: 'enterButtonForegroundStyle14',
-    },
-    blueReturnKeyTypeNotification6: {
-      notificationType: 'returnKeyType',
-      returnKeyType: [6],
-      backgroundStyle: 'enterButtonBlueBackgroundStyle',
-      foregroundStyle: 'enterButtonForegroundStyle6',
-    },
-    blueReturnKeyTypeNotification7: {
-      notificationType: 'returnKeyType',
-      returnKeyType: [7],
-      backgroundStyle: 'enterButtonBlueBackgroundStyle',
-      foregroundStyle: 'enterButtonForegroundStyle7',
-    },
-    blueReturnKeyTypeNotification9: {
-      notificationType: 'returnKeyType',
-      returnKeyType: [9],
-      backgroundStyle: 'enterButtonBlueBackgroundStyle',
-      foregroundStyle: 'enterButtonForegroundStyle9',
-    },
     alphabeticBackgroundStyle: utils.makeGeometryStyle(
       params={
         insets: { top: 5, left: 3, bottom: 5, right: 3 },

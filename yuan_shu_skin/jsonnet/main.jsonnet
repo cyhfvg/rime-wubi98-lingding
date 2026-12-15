@@ -3,45 +3,46 @@
 local config = {
   author: 'cyhfvg',
   name: '灵定',
+  schemaVersion: 2,
   pinyin: {
-    iPhone: {
+    phone: {
       portrait: 'pinyin_26_portrait',
       landscape: 'pinyin_26_landscape',
     },
-    iPad: {
+    pad: {
       portrait: 'pinyin_26_landscape',
       landscape: 'pinyin_26_landscape',
       floating: 'pinyin_26_portrait',
     },
   },
   alphabetic: {
-    iPhone: {
+    phone: {
       portrait: 'alphabetic_26_portrait',
       landscape: 'alphabetic_26_landscape',
     },
-    iPad: {
+    pad: {
       portrait: 'alphabetic_26_landscape',
       landscape: 'alphabetic_26_landscape',
       floating: 'alphabetic_26_portrait',
     },
   },
   numeric: {
-    iPhone: {
+    phone: {
       portrait: 'numeric_9_portrait',
       landscape: 'numeric_9_landscape',
     },
-    iPad: {
+    pad: {
       portrait: 'numeric_9_portrait',
       landscape: 'numeric_9_landscape',
       floating: 'numeric_9_portrait',
     },
   },
   symbolic: {
-    iPhone: {
+    phone: {
       portrait: 'symbolic_portrait',
       landscape: 'numeric_9_landscape',
     },
-    iPad: {
+    pad: {
       portrait: 'symbolic_portrait',
       landscape: 'numeric_9_landscape',
       floating: 'symbolic_portrait',

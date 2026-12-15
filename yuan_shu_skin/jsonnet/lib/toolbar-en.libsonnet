@@ -7,7 +7,7 @@ local custom(theme) = {  // 中英键盘有不同，在这里加上，会覆盖�
   //   backgroundStyle: 'toolbarButtonBackgroundStyle',
   //   foregroundStyle: 'toolbarButton4ForegroundStyle',
   //   action: {
-  //     shortcutCommand: '#showPasteboardView',
+  //     shortcut: '#showPasteboardView',
   //   },
   // },
 
