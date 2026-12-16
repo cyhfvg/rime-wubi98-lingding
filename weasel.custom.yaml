@@ -11,7 +11,8 @@ customization:
 patch:
   style:
     inline_preedit: true
-    color_scheme: MacRoseo                 # 匹配正文的颜色方案，对应正文的颜色方案名
+    color_scheme: qinghua_light              # macOS 浅色。高亮色为系统蓝 #007AFF
+    color_scheme_dark: qinghua_dark          # 跟随 Windows 深色模式，高亮色为 #0A84FF
     display_tray_icon: false
     horizontal: true                        # 横向排列候选
     font_point: 12                          # 候选词 字号
@@ -33,28 +34,28 @@ patch:
     layout:
       align_type: "center"        # string  "top" | "center" | "bottom" 序号、候选词、注释对齐方式
 
-      corner_radius: 8            # number  圆角大小 候选面板
+      corner_radius: 10           # number  圆角大小 候选面板
       enhanced_position: false    # bool 允许光标位置获取失败时，在当空窗口左上角绘制候选框（而不是桌面左上角）
 #      max_width: 10              # number  超出部分自动换行，如果显示有问题，请重启小狼毫算法服务程序
 #      max_height: 10             # number  超出部分自动换行
 
       # 阴影
       shadow_radius: 8
-      shadow_offset_x: 2          # number 阴影横向偏移量
-      shadow_offset_y: 2          # number 阴影纵向偏移量
+      shadow_offset_x: 0          # number 阴影横向偏移量
+      shadow_offset_y: 3          # number 阴影纵向偏移量
 
       min_width: 160
       min_height: 30
 
       border_width: 1            # number 边框宽度 候选边框、面板边框
-      margin_x: 0                # number 内容离边框的，左右边界  当 margin_x 和 margin_y 设置为负值时，将不显示候选窗口，但不影响方案选择
-      margin_y: 0                # number 内容离边框的，上下边界  当 margin_x 和 margin_y 设置为负值时，将不显示候选窗口，但不影响方案选择
+      margin_x: 12               # number 内容离边框的，左右边界  当 margin_x 和 margin_y 设置为负值时，将不显示候选窗口，但不影响方案选择
+      margin_y: 8                # number 内容离边框的，上下边界  当 margin_x 和 margin_y 设置为负值时，将不显示候选窗口，但不影响方案选择
       spacing: 10                # number 候选词之间的间隔
 
       candidate_spacing: 10      # number 候选之间的间隔
       hilite_spacing: 5          # number 序号与候选词之间的间隔 宽度
       hilite_padding: 10         # number 候选词边界值 宽度
-      round_corner: 0            # number 候选词的圆角
+      round_corner: 8            # number 候选词的圆角。macOS 选中项是圆角胶囊
 
   preset_color_schemes:   # 主题：颜色方案
     MacRoseo: # 玫红字体
@@ -135,5 +136,90 @@ patch:
       hilited_candidate_label_color: 0x4C4C4C
       hilited_candidate_text_color: 0x000000
 
-  style/layout/border_width: 1
+    # 由 https://tom2almighty.github.io/rime-theme/ 导出。
+    # 浅色对齐 macOS 浅色外观：白底、systemGray 序号与注释、系统蓝 #007AFF 选中白字。
+    # 深色对齐 macOS 深色外观：#2C2C2E 底、系统蓝 #0A84FF 选中白字。
+    # 颜色为 ABGR（0xAABBGGRR）。
+    macos_light:
+      name: "macOS（亮）"
+      author: "rime-theme"
+      back_color: 0xFFFFFF                        # 候选窗整体背景色
+      border_color: 0xD6D1D1                      # 窗口边框颜色  #D1D1D6
+      shadow_color: 0x33000000                    # 窗口阴影颜色
+      text_color: 0x000000                        # 编码文字
+      hilited_text_color: 0x000000                # 编码行选中段文字
+      hilited_back_color: 0xF7F2F2                # 编码行选中段背景  #F2F2F7
+      label_color: 0x938E8E                       # 序号  #8E8E93
+      candidate_text_color: 0x000000              # 候选文字
+      comment_text_color: 0x938E8E                # 注释  #8E8E93
+      candidate_back_color: 0xFFFFFF              # 候选背景
+      candidate_border_color: 0x00000000          # 候选边框
+      candidate_shadow_color: 0x00000000          # 候选阴影
+      hilited_candidate_text_color: 0xFFFFFF      # 选中候选文字
+      hilited_candidate_back_color: 0xFF7A00      # 选中候选背景  #007AFF
+      hilited_candidate_border_color: 0xFF7A00    # 选中候选边框
+      hilited_candidate_shadow_color: 0x00000000  # 选中候选阴影
+      hilited_label_color: 0xFFFFFF               # 选中序号
+      hilited_comment_text_color: 0xD9FFFFFF      # 选中注释，白字 85%
+      hilited_mark_color: 0xFFFFFF                # 选中标记
 
+    macos_dark:
+      name: "macOS（暗）"
+      author: "rime-theme"
+      back_color: 0x2E2C2C                        # 候选窗整体背景色  #2C2C2E
+      border_color: 0x4A4848                      # 窗口边框颜色  #48484A
+      shadow_color: 0x66000000                    # 窗口阴影颜色
+      text_color: 0xFFFFFF                        # 编码文字
+      hilited_text_color: 0xFFFFFF                # 编码行选中段文字
+      hilited_back_color: 0x3C3A3A                # 编码行选中段背景  #3A3A3C
+      label_color: 0x9D9898                       # 序号  #98989D
+      candidate_text_color: 0xFFFFFF              # 候选文字
+      comment_text_color: 0x9D9898                # 注释  #98989D
+      candidate_back_color: 0x2E2C2C              # 候选背景
+      candidate_border_color: 0x00000000          # 候选边框
+      candidate_shadow_color: 0x00000000          # 候选阴影
+      hilited_candidate_text_color: 0xFFFFFF      # 选中候选文字
+      hilited_candidate_back_color: 0xFF840A      # 选中候选背景  #0A84FF
+      hilited_candidate_border_color: 0xFF840A    # 选中候选边框
+      hilited_candidate_shadow_color: 0x00000000  # 选中候选阴影
+      hilited_label_color: 0xFFFFFF               # 选中序号
+      hilited_comment_text_color: 0xD9FFFFFF      # 选中注释，白字 85%
+      hilited_mark_color: 0xFFFFFF                # 选中标记
+
+    qinghua_light:
+      name: "青花（亮）"
+      author: "rime-theme"
+      back_color: 0xFDFAF8                        # 候选窗整体背景色
+      border_color: 0xF6EDE7                      # 窗口边框颜色
+      shadow_color: 0x33933A1F                    # 窗口阴影颜色（仅小狼毫）
+      text_color: 0x4D3325                        # 已输入编码的文字颜色
+      hilited_text_color: 0x933A1F                # 编码行中被选中/转换段的文字颜色
+      hilited_back_color: 0xF9EDE6                # 编码行中被选中/转换段的背景色
+      label_color: 0xC4A38F                       # 普通候选项的序号颜色
+      candidate_text_color: 0x4D3325              # 普通候选词的文字颜色
+      comment_text_color: 0xCFB3A3                # 候选词的注释文字（如全拼、繁体提示）
+      hilited_candidate_text_color: 0x5F2916      # 被选中候选词的文字颜色
+      hilited_candidate_back_color: 0xF6E6DB      # 被选中候选项的背景色
+      hilited_label_color: 0xB85E3E               # 被选中候选项的序号颜色
+      hilited_comment_text_color: 0xC97B5F        # 被选中候选项的注释文字颜色
+      hilited_mark_color: 0xB85E3E                # 选中项左侧的小标记（Win11 风格竖条，仅小狼毫）
+
+    qinghua_dark:
+      name: "青花（暗）"
+      author: "rime-theme"
+      back_color: 0x301C15                        # 候选窗整体背景色
+      border_color: 0x42291F                      # 窗口边框颜色
+      shadow_color: 0x73000000                    # 窗口阴影颜色（仅小狼毫）
+      text_color: 0xF2E1D9                        # 已输入编码的文字颜色
+      hilited_text_color: 0xFFFFFF                # 编码行中被选中/转换段的文字颜色
+      hilited_back_color: 0x4F3022                # 编码行中被选中/转换段的背景色
+      label_color: 0xAD8673                       # 普通候选项的序号颜色
+      candidate_text_color: 0xF2E1D9              # 普通候选词的文字颜色
+      comment_text_color: 0x96705F                # 候选词的注释文字（如全拼、繁体提示）
+      hilited_candidate_text_color: 0xFFF4EF      # 被选中候选词的文字颜色
+      hilited_candidate_back_color: 0x6B3D2B      # 被选中候选项的背景色
+      hilited_label_color: 0xE0AA93               # 被选中候选项的序号颜色
+      hilited_comment_text_color: 0xE0AA93        # 被选中候选项的注释文字颜色
+      hilited_mark_color: 0xE0AA93                # 选中项左侧的小标记（Win11 风格竖条，仅小狼毫）
+
+  style/layout/border_width: 1
