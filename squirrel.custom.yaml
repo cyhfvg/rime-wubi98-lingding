@@ -1,6 +1,7 @@
 patch:
   style:
-    color_scheme: apathy               # 写当前名，也就是下面皮肤的 name 内容
+    color_scheme: qinghua_light        # 系统浅色
+    color_scheme_dark: qinghua_dark    # 跟随系统深色
 
   #-----------------#
   #    颜色使用说明   #
@@ -136,6 +137,58 @@ patch:
       comment_text_color: 0x6D6D6D             # 拼音等提示文字颜色
       hilited_comment_text_color: 0xEBC6B0     # 注解文字高亮
       hilited_candidate_label_color: 0xfafafa  # 第一候选项编号颜色
+
+    # 自 weasel.custom.yaml 移植。色值同为 BGR，无需对调通道。
+    # shadow_color、hilited_mark_color 仅小狼毫支持，这里不写。
+    qinghua_light:
+      name: "青花（亮）"
+      author: "rime-theme"
+      candidate_list_layout: linear          # 横排。horizontal 自鼠须管 1.0.1 起已移除
+      inline_preedit: true
+      candidate_format: "%c %@ "
+      corner_radius: 10                       # 候选面板圆角
+      hilited_corner_radius: 8                # 选中项圆角，对应小狼毫 round_corner
+      border_width: 1
+      border_height: 1
+      line_spacing: 10
+      spacing: 10
+      back_color: 0xFDFAF8                    # 候选窗整体背景色
+      border_color: 0xF6EDE7                  # 窗口边框颜色
+      text_color: 0x4D3325                    # 已输入编码的文字颜色
+      hilited_text_color: 0x933A1F            # 编码行中被选中/转换段的文字颜色
+      hilited_back_color: 0xF9EDE6            # 编码行中被选中/转换段的背景色
+      label_color: 0xC4A38F                   # 普通候选项的序号颜色
+      candidate_text_color: 0x4D3325          # 普通候选词的文字颜色
+      comment_text_color: 0xCFB3A3            # 候选词的注释文字
+      hilited_candidate_text_color: 0x5F2916  # 被选中候选词的文字颜色
+      hilited_candidate_back_color: 0xF6E6DB  # 被选中候选项的背景色
+      hilited_candidate_label_color: 0xB85E3E # 被选中候选项的序号颜色（小狼毫键名为 hilited_label_color）
+      hilited_comment_text_color: 0xC97B5F    # 被选中候选项的注释文字颜色
+
+    qinghua_dark:
+      name: "青花（暗）"
+      author: "rime-theme"
+      candidate_list_layout: linear
+      inline_preedit: true
+      candidate_format: "%c %@ "
+      corner_radius: 10
+      hilited_corner_radius: 8
+      border_width: 1
+      border_height: 1
+      line_spacing: 10
+      spacing: 10
+      back_color: 0x301C15                    # 候选窗整体背景色
+      border_color: 0x42291F                  # 窗口边框颜色
+      text_color: 0xF2E1D9                    # 已输入编码的文字颜色
+      hilited_text_color: 0xFFFFFF            # 编码行中被选中/转换段的文字颜色
+      hilited_back_color: 0x4F3022            # 编码行中被选中/转换段的背景色
+      label_color: 0xAD8673                   # 普通候选项的序号颜色
+      candidate_text_color: 0xF2E1D9          # 普通候选词的文字颜色
+      comment_text_color: 0x96705F            # 候选词的注释文字
+      hilited_candidate_text_color: 0xFFF4EF  # 被选中候选词的文字颜色
+      hilited_candidate_back_color: 0x6B3D2B  # 被选中候选项的背景色
+      hilited_candidate_label_color: 0xE0AA93 # 被选中候选项的序号颜色（小狼毫键名为 hilited_label_color）
+      hilited_comment_text_color: 0xE0AA93    # 被选中候选项的注释文字颜色
 
 # --- 特定程序定义初始状态的英文输入 ---
   app_options:
