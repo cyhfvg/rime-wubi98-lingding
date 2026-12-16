@@ -23,8 +23,6 @@ switches:
     states: [ 简体, 繁体 ]
   - name: full_shape
     states: [ 半角, 全角 ]
-  - name: extended_charset
-    states: [ 常用, 扩展 ]
   - name: ascii_punct
     states: [ 。，, ．， ]
   - name: extra_dict
@@ -75,7 +73,7 @@ speller:
 
 translator:
   dictionary: wubi98             # 翻译器将调取此字典文件
-  enable_charset_filter: true           # 开启字符集过滤
+  enable_charset_filter: false          # 菜单已去掉「常用/扩展」，避免扩展区的字被无声滤掉
   enable_completion: false              # 精确匹配，简码和全码不重复出现
   enable_sentence: false                # 句子输入模式
   enable_user_dict: false               # 是否开启用户词典（用户词典记录动态字词频，用户词）
@@ -92,7 +90,7 @@ translator_extra_dict:
   tag: ext # 给额外词库打ext标签tag，rime只处理带 ext 标签的段
   enable_sentence: false
   enable_completion: false
-  enable_charset_filter: false          # 扩词单独放出生僻字和 emoji
+  enable_charset_filter: false          # 生僻字和 emoji 由「常词/扩词」控制，不按字符集过滤
   enable_user_dict: false
   initial_quality: -2
   always_show_comments: true           # 强制显示候选注释

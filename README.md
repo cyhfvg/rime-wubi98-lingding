@@ -59,7 +59,7 @@ ubuntu 的配置文件目录在
 本配置词库选用至善词库，分为单字、词语。
 针对至善单字词库按GB2312划分，以GB2312的6763字为基本词库，非GB2312的单字词库为额外词库。
 本配置使用的词库划分方式，主要使用`wubi98_gb2312`、`wubi98_ci`，提供常用单字、词语输入。
-以`wubi98_non_gb2312`、`wubi98_extra`作为额外补充词库，可以使用[ 常词/扩词 ]开关进行调整(默认为常词)。打开扩词后，生僻字和 emoji 会直接出现，不必再开「扩展」。
+以`wubi98_non_gb2312`、`wubi98_extra`作为额外补充词库，可以使用[ 常词/扩词 ]开关进行调整(默认为常词)。打开扩词后，生僻字和 emoji 会出现。
 
 词库引入方式：主方案`wubi98.schema.yaml`中配置使用词库`wubi98`，`wubi98`中引入基础词库`wubi98_gb2312`、`wubi98_ci`、`wubi98_user`。
 建立了一个空配置`none.schema`作为额外词库的挂载位置，在`wubi98.schema`中引入。在`none.schema`中引入额外词库`extra_dict`，在`extra_dict`中引入`wubi98_non_gb2312`、`wubi98_extra`
