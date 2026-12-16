@@ -36,7 +36,7 @@ engine:
     - ascii_composer
     - recognizer
     - key_binder
-    - lua_processor@wubi98_speller # 四码唯一上屏、空码清空、第五码顶字；放行 z / coco / month / datetime
+    - lua_processor@*wubi98_speller # 四码唯一上屏、空码清空、第五码顶字；放行 z / coco / month / datetime
     - speller
     - punctuator
     - selector
@@ -46,7 +46,7 @@ engine:
     - ascii_segmentor
     - matcher
     - abc_segmentor
-    - lua_segmentor@*gate_extra_dict
+    - lua_segmentor@gate_extra_dict # rime.lua 里的函数。加上 * 会去加载 lua/gate_extra_dict.lua，文件不存在，开关失效
     - punct_segmentor
     - fallback_segmentor
   translators:
@@ -54,8 +54,8 @@ engine:
     - reverse_lookup_translator
     - table_translator
     - table_translator@translator_extra_dict
-    - lua_translator@wubi86_jidian_date_translator # 日期、时间、星期
-    - lua_translator@wubi86_jidian_calculator # 计算器：二元运算，coco 开头，如 coco56*34 coco24/1024
+    - lua_translator@*wubi86_jidian_date_translator # 日期、时间、星期
+    - lua_translator@*wubi86_jidian_calculator # 计算器：二元运算，coco 开头，如 coco56*34 coco24/1024
     - history_translator@repeat_last_input # 重复上一次输入，zz
   filters:
     - simplifier@tradition
